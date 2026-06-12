@@ -1383,12 +1383,12 @@
     \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}
     \vspace*{-15pt}
     \renewcommand{\ULdepth}{4pt}
-    \renewcommand{\ULthickness}{1.0pt} 
-    \if@ingilizce
-    \hfill{\bfseries\uline{Page}}
-    \else
-    \hfill{\bfseries\uline{Sayfa}}
-    \fi
+    \renewcommand{\ULthickness}{1.5pt} 
+    \if@ingilizce%
+    \hfill{\bfseries\uline{Page}}%
+    \else%
+    \hfill{\bfseries\uline{Sayfa}}%
+    \fi%
     \vspace*{-7pt}} \\
 
     \setlength{\oldparskip}{\parskip}
@@ -1436,12 +1436,12 @@
     \@mkboth{\MakeUppercase\listtablename}{\MakeUppercase\listtablename}
     \vspace*{-15pt}
     \renewcommand{\ULdepth}{4pt}
-    \renewcommand{\ULthickness}{1.0pt} 
-    \if@ingilizce
-    \hfill{\bfseries\uline{Page}}
-    \else
-    \hfill{\bfseries\uline{Sayfa}}
-    \fi
+    \renewcommand{\ULthickness}{1.5pt} 
+    \if@ingilizce%
+    \hfill{\bfseries\uline{Page}}%
+    \else%
+    \hfill{\bfseries\uline{Sayfa}}%
+    \fi%
     \vspace*{-7pt}} \\
 
     \setlength{\oldparskip}{\parskip}
@@ -1463,12 +1463,12 @@
     \@mkboth{\MakeUppercase\listfigurename}{\MakeUppercase\listfigurename}
     \vspace*{-15pt}
     \renewcommand{\ULdepth}{4pt}
-    \renewcommand{\ULthickness}{1.0pt}
-    \if@ingilizce
-    \hfill{\bfseries\uline{Page}}
-    \else
-    \hfill{\bfseries\uline{Sayfa}}
-    \fi
+    \renewcommand{\ULthickness}{1.5pt}
+    \if@ingilizce%
+    \hfill{\bfseries\uline{Page}}%
+    \else%
+    \hfill{\bfseries\uline{Sayfa}}%
+    \fi%
     \vspace*{-7pt}} \\
 
     \setlength{\oldparskip}{\parskip}
