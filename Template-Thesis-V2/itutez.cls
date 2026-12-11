@@ -847,7 +847,6 @@
     \ifodd\c@page
     \else
       \null
-      \thispagestyle{empty} % Blank filler page: no page number
       \newpage
       \if@twocolumn
         \null
