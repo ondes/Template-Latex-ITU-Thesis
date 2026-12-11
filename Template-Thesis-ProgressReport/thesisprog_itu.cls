@@ -1274,4 +1274,9 @@ LİSTESİ\fi\normalfont}
     \renewcommand*{\thepage}{\normalsize{\arabic{page}}} % Page number font size set to 12 pt = normalsize (same as the body text) - SBÖ
 }
 
+%=================================== TURKISH HYPHENATION PATTERNS ===================================
+% Without a language package the Turkish text would be hyphenated with the default (English) patterns. In the Turkish
+% version, use the Turkish patterns (and Turkish hyphenation minimums). The hyphenation penalties set above still apply.
+\AtBeginDocument{\if@Ingilizce\else\ifx\l@turkish\@undefined\else\language=\l@turkish \lefthyphenmin=2 \righthyphenmin=2 \fi\fi}
+
 \endinput
