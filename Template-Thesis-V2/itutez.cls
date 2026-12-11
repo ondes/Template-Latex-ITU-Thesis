@@ -88,6 +88,9 @@
 \RequirePackage{pdflscape} 
 \RequirePackage{graphicx}
 \RequirePackage[absolute]{textpos}
+% Unique PDF page anchors: name them by printed page number (roman front matter vs arabic body). The covers are counted
+% A, B, ... in \th@makethesisprologue; otherwise hyperref names them alike (page.1, ...) and pdfTeX warns about duplicates.
+\hypersetup{plainpages=false}
 \RequirePackage[normalem]{ulem}
 \RequirePackage[hang]{caption}
 \RequirePackage[list=true]{subcaption} 
@@ -1538,6 +1541,7 @@
 
 %========================================= ALL PAGES CALLED ===========================================
 \newcommand{\th@makethesisprologue}{
+  \pagenumbering{Alph} % Unnumbered cover pages counted A, B, ...: unique PDF page anchors (see plainpages above)
   \th@coverpage
   \pagenumbering{roman}								
   \setcounter{page}{\if@onluarkali 5 \else 3 \fi}

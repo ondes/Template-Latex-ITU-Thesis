@@ -1057,6 +1057,7 @@ LİSTESİ\fi\normalfont}
     \newpage
     \singlespacing
     \setcounter{chapter}{#1}
+    \renewcommand{\theHchapter}{A\arabic{chapter}} % Unique PDF anchors, so appendix chapters/equations do not repeat those of the main chapters
     \setcounter{section}{0}
 	%\renewcommand{\theequation}{{\bf A.\arabic{equation}}} 			% Removed - SBÖ
 	\renewcommand{\theequation}{{\bf \thechapter.\arabic{equation}}}
