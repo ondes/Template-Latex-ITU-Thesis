@@ -442,8 +442,8 @@
         \setlength{\oddsidemargin}{14.6mm}      %% Sayfa Solu = 1 in (25.4 mm) + 14.6mm = 40 mm %% [A4 297mm X 210mm] - SBÖ
         \setlength{\evensidemargin}{-0.4mm}     %% Sayfa Solu = 1 in (25.4 mm) - 0.4mm = 25 mm - SBÖ
         %\setlength{\topmargin}{-3.0mm}   
-        \setlength{\topmargin}{0mm}             %% To set the bottom text not to be less than 25mm from the bottom - SBÖ  
-        \setlength{\headheight}{0mm}         	%% Sayfa Başlığı (Numarası) = 0 mm
+        \setlength{\topmargin}{-14.5pt}        %% 0mm minus \headheight, so the text block stays where it was - fancyhdr needs \headheight >= 14.5pt
+        \setlength{\headheight}{14.5pt}     	%% Sayfa Başlığı (Numarası) - fancyhdr needs at least 14.5pt (balanced by \topmargin)
         \setlength{\headsep}{0mm}               %% Sayfa Başlığı ile Sayfa Metni Arası Boşluk
         \setlength{\textheight}{247mm}          %% Sayfa Metni Yüksekliği = 297mm - 25mm - 25mm = 247mm - SBÖ     
         \setlength{\textwidth}{145mm}           %% Sayfa Metni Genişliği = 210mm - 25mm - 40mm = 145mm
@@ -709,6 +709,7 @@ KISALTMALAR\fi\normalfont}
 \renewcommand*\l@subsection{\@tocline{2}{2.2em}{2.3em}}  		    % {2}{2.1em}{2.5em}} - SBÖ  		
 \renewcommand*\l@subsubsection{\@tocline{3}{3.3em}{3.0em}} 			
 \newcommand*\l@subsubsubsection{\@tocline{4}{4.3em}{4.9em}}         % {4}{4.4em}{4.9em}} - SBÖ
+\def\toclevel@subsubsubsection{4} % Bookmark level for hyperref
 \renewcommand*\l@table{\@lofline{1}{0em}{5.5em}}  					
 %\renewcommand*\l@figure\l@table									% Removed - SBÖ
 \renewcommand*\l@figure{\@lofline{1}{0em}{6em}}  					% {1}{0em}{5.5em}} - SBÖ
@@ -1182,7 +1183,7 @@ KISALTMALAR\fi\normalfont}
     \begin{textblock*}{\textwidth}[0,0](40mm,235mm)
 	    \centering
 	    %\th@titleFtSz\DanismanBaslik : \th@titleFtSz \th@TezYoneticisi \\
-	    \ifthenelse{\equal{\th@esdanisman}{}}{}{ \bf{Thesis Co-Advisor:} \bf{\th@esdanisman} \\}
+	    \ifthenelse{\equal{\th@esdanisman}{}}{}{ \bf{\if@Ingilizce Thesis Co-Advisor:\else Eş Danışman:\fi} \bf{\th@esdanisman} \\}
     \end{textblock*}
 	
 	\begin{textblock*}{\textwidth}[0,0](40mm,260mm)
