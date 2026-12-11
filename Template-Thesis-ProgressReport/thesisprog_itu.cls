@@ -272,6 +272,8 @@
   \th@StoreIn{\th@Titleiki}{#2}
   \th@StoreIn{\th@Titleuc}{#3}
 }
+% \trentext{Turkish text}{English text}: language-dependent text (Turkish version / English version)
+\newcommand*{\trentext}[2]{\if@Ingilizce #2\else #1\fi}
 \newcommand*{\tarih}[2]{
   \th@StoreIn{\th@tarih}{#1}
   \th@StoreIn{\th@date}{#2}
