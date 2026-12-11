@@ -1632,6 +1632,8 @@ KISALTMALAR\fi\normalfont}
 %   \setcounter{page}{\if@Bez 3\else 1\fi}%{\if@Ingilizce\if@Bez 3\else 1\fi\else 1\fi}
     \setcounter{page}{\if@Ingilizce \if@Onluarkali 5 \else 3 \fi \else 
        \if@Onluarkali 3 \else 2 \fi \fi}
+    % Turkish, two-sided: the approval page and its blank back (counted iii, iv) carry no page number, so numbering shows from v, as in English
+    \if@Ingilizce\else\if@Onluarkali\cfoot{\ifnum\c@page<5 \else\thepage\fi}\fi\fi
     \singlespacing
 	\renewcommand{\ttdefault}{pcr}   % MS Times fontu için
 	\normalfont\selectfont	      	 % MS Times fontu için
@@ -1675,6 +1677,7 @@ KISALTMALAR\fi\normalfont}
     \th@MakeThesisPrologue
     %\oneandonehalf          % Seems like no need that (it is defined above) - SBÖ
     \pagenumbering{arabic}
+    \cfoot{\thepage} % Restore the footer (hidden for the first Turkish front-matter pages above)
     \renewcommand*{\thepage}{\normalsize{\arabic{page}}} % Page number font size set to 12 pt = normalsize (same as the body text) - SBÖ
 }
 
