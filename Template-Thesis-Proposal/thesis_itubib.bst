@@ -135,6 +135,12 @@ FUNCTION {output.check.nocomma}
     'output.nonnull.nocomma
   if$
 }
+FUNCTION {output.nocomma}
+{ duplicate$ empty$
+    'pop$
+    'output.nonnull.nocomma
+  if$
+}
 FUNCTION {fin.entry}
 { add.period$
   write$
@@ -1183,8 +1189,9 @@ FUNCTION {mthesis}
 
 FUNCTION {misc}
 { output.bibitem
-  format.authors output
-  format.date output
+  format.authors output.nocomma
+  format.date output.nocomma
+  date.block
   format.title output
   howpublished "howpublished" bibinfo.check output
   format.url output
