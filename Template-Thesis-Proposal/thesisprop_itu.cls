@@ -1218,7 +1218,7 @@ LİSTESİ\fi\normalfont}
     \fontfamily{ptm}
     \selectfont
     \pagenumbering{roman}								
-    \renewcommand*{\thepage}{\small{\roman{page}}}  	% Page number font size set to 11 pt for roman pages - SBÖ
+    \renewcommand*{\thepage}{\normalsize{\roman{page}}}  	% Page number font size set to 12 pt (= normalsize, same as the body text) for roman pages - SBÖ
     \th@Kapak
     \fontfamily{cmr}
     \selectfont
@@ -1249,7 +1249,7 @@ LİSTESİ\fi\normalfont}
     \th@OldBeginDocument
     \th@MakeThesisPrologue
     \pagenumbering{arabic}
-    \renewcommand*{\thepage}{\small{\arabic{page}}} % Page number font size set to 11 pt = small - SBÖ
+    \renewcommand*{\thepage}{\normalsize{\arabic{page}}} % Page number font size set to 12 pt = normalsize (same as the body text) - SBÖ
 }
 
 \endinput

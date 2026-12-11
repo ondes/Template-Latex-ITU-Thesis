@@ -1628,7 +1628,7 @@ KISALTMALAR\fi\normalfont}
     \fontfamily{cmr}
     \selectfont
     \pagenumbering{roman}								
-    \renewcommand*{\thepage}{\small{\roman{page}}}  	% Page number font size set to 11 pt for roman pages - SBÖ
+    \renewcommand*{\thepage}{\normalsize{\roman{page}}}  	% Page number font size set to 12 pt (= normalsize, same as the body text) for roman pages - SBÖ
 %   \setcounter{page}{\if@Bez 3\else 1\fi}%{\if@Ingilizce\if@Bez 3\else 1\fi\else 1\fi}
     \setcounter{page}{\if@Ingilizce \if@Onluarkali 5 \else 3 \fi \else 
        \if@Onluarkali 3 \else 2 \fi \fi}
@@ -1675,7 +1675,7 @@ KISALTMALAR\fi\normalfont}
     \th@MakeThesisPrologue
     %\oneandonehalf          % Seems like no need that (it is defined above) - SBÖ
     \pagenumbering{arabic}
-    \renewcommand*{\thepage}{\small{\arabic{page}}} % Page number font size set to 11 pt = small - SBÖ
+    \renewcommand*{\thepage}{\normalsize{\arabic{page}}} % Page number font size set to 12 pt = normalsize (same as the body text) - SBÖ
 }
 
 \endinput
