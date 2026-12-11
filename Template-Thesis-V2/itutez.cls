@@ -1588,6 +1588,7 @@
 %====================================== BIBTEX ICIN TANIMLAMALAR =====================================
 \if@ingilizce
   \gdef\baglac{and}
+  \gdef\continuedname{(continued)}
   \gdef\etal{et~al.}
   \gdef\icinde{In}
   \gdef\olan{of}
@@ -1605,6 +1606,7 @@
   \gdef\doktoratezi{Doctoral Dissertation}
 \else
   \gdef\baglac{ve}
+  \gdef\continuedname{(devam)}
   \gdef\etal{vd.}
   \gdef\icinde{}
   \gdef\olan{}

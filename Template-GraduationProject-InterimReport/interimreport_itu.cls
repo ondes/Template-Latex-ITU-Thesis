@@ -351,6 +351,7 @@
 %====================================== BIBTEX ICIN TANIMLAMALAR =====================================
 \if@Ingilizce
   \def\baglac{and}
+  \def\continuedname{(continued)}
   \def\etal{et~al.}
   \def\duzenciler{editors}
   \def\duzenci{editor}
@@ -368,6 +369,7 @@
   \def\doktoratezi{Ph.D. Dissertation}
 \else
   \def\baglac{ve}
+  \def\continuedname{(devam)}
   \def\etal{vd.}
   \def\duzenciler{(Dzl.)}
   \def\duzenci{(Dzl.)}
