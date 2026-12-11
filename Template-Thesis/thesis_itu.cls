@@ -219,6 +219,8 @@
   \th@StoreIn{\th@Programme}{#2}
 }
 
+% \trentext{Turkish text}{English text}: language-dependent text (Turkish version / English version), e.g. \ithaf{\trentext{Aileme,}{To my family,}}
+\newcommand*{\trentext}[2]{\if@Ingilizce #2\else #1\fi}
 \newcommand*{\ithaf}[1]{\th@StoreIn{\th@Ithaf}{#1}}
 
 \newcommand*{\unvan}[1]{\th@StoreIn{\th@Unvan}{#1}}

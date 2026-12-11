@@ -182,6 +182,8 @@
 
 \newcommand*{\ogrencino}[1]{\gdef\th@ogrencino{#1}}
 
+% \trentext{Turkish text}{English text}: language-dependent text (Turkish version / English version), e.g. \ithaf{\trentext{Aileme,}{To my family,}}
+\newcommand*{\trentext}[2]{\if@ingilizce #2\else #1\fi}
 \newcommand*{\unvan}[1]{\gdef\th@unvan{#1}}
 
 \newcommand*{\anabilimdali}[2]{
