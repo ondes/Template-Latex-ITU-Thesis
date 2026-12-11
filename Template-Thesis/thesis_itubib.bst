@@ -1038,8 +1038,8 @@ FUNCTION {book}
 }
 FUNCTION {booklet}
 { output.bibitem
-  format.authors output
-  format.date output
+  format.authors output.nocomma
+  format.date output.nocomma
   date.block
   format.title "title" output.check
   howpublished "howpublished" bibinfo.check output
@@ -1053,16 +1053,16 @@ FUNCTION {booklet}
 FUNCTION {inbook}
 { output.bibitem
   author empty$
-    { format.editors "author and editor" output.check
+    { format.editors "author and editor" output.check.nocomma
     }
-    { format.authors output.nonnull
+    { format.authors output.nonnull.nocomma
       crossref missing$
         { "author and editor" editor either.or.check }
         'skip$
       if$
     }
   if$
-  format.date "year" output.check
+  format.date "year" output.check.nocomma
   date.block
   format.btitle "title" output.check
   crossref missing$
@@ -1087,8 +1087,8 @@ FUNCTION {inbook}
 
 FUNCTION {incollection}
 { output.bibitem
-  format.authors "author" output.check
-  format.date "year" output.check
+  format.authors "author" output.check.nocomma
+  format.date "year" output.check.nocomma
   date.block
   format.title "title" output.check
   crossref missing$
@@ -1146,9 +1146,9 @@ FUNCTION {manual}
         }
       if$
     }
-    { format.authors output.nonnull }
+    { format.authors output.nonnull.nocomma }
   if$
-  format.date output
+  format.date output.nocomma
   date.block
   format.btitle "title" output.check
   author empty$
@@ -1173,8 +1173,8 @@ FUNCTION {manual}
 
 FUNCTION {mthesis}
 { output.bibitem
-  format.authors "author" output.check
-  format.date "year" output.check
+  format.authors "author" output.check.nocomma
+  format.date "year" output.check.nocomma
   date.block
   format.title
   "title" output.check
@@ -1218,8 +1218,8 @@ FUNCTION {phdthesis}
 
 FUNCTION {presentation}
 { output.bibitem
-  format.authors output
-  format.date "year" output.check
+  format.authors output.nocomma
+  format.date "year" output.check.nocomma
   date.block
   format.title output
   format.organization.address "organization and address" output.check
@@ -1239,7 +1239,7 @@ FUNCTION {proceedings}
     }
     { format.editors output.nonnull }
   if$
-  format.date "year" output.check
+  format.date "year" output.check.nocomma
   date.block
   format.btitle "title" output.check
   format.bvolume output
@@ -1285,8 +1285,8 @@ FUNCTION {techreport}
 
 FUNCTION {unpublished}
 { output.bibitem
-  format.authors "author" output.check
-  format.date output
+  format.authors "author" output.check.nocomma
+  format.date output.nocomma
   date.block
   format.title "title" output.check
   format.url output

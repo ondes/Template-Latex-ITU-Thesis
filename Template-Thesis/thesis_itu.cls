@@ -403,15 +403,15 @@
   \def\doktoratezi{Ph.D. Dissertation}
 \else
   \def\baglac{ve}
-  \def\etal{ve diğerleri}
-  \def\duzenciler{(düzenleyenler)}
-  \def\duzenci{(düzenleyen)}
+  \def\etal{vd.}
+  \def\duzenciler{(Dzl.)}
+  \def\duzenci{(Dzl.)}
   \def\duzenleyen{düzenleyen}
-  \def\surum{sürüm}
+  \def\surum{bs.}
   \def\cilt{cilt}
   \def\kisasayi{sayı}
   \def\sayi{sayı}
-  \def\ssayfa{s.}
+  \def\ssayfa{ss.}
   \def\sayfa{s.}
   \def\bolum{bölüm}
   \def\teknikrapor{Teknik Rapor}
