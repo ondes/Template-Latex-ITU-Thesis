@@ -75,7 +75,9 @@
 \LoadClass[12pt]{report}
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc} % Türkçe karakter girebiliriz
-\RequirePackage{mathptmx} % MS Times font
+\RequirePackage{amsmath}
+\renewcommand{\rmdefault}{ptm} % Times text font (as with mathptmx)
+\RequirePackage{newtxmath} % Times math font, incl. symbols and AMS fonts
 \RequirePackage{titlesec}
 % \RequirePackage[showframe,showcrop]{geometry}
 \RequirePackage{geometry}
@@ -89,7 +91,7 @@
 \RequirePackage[normalem]{ulem}
 \RequirePackage[hang]{caption}
 \RequirePackage[list=true]{subcaption} 
-\RequirePackage{amssymb,amsmath,amsbsy}
+\RequirePackage{amsbsy} % amssymb is not needed: newtxmath provides its symbols
 \RequirePackage{bm} % bold math symbols
 \RequirePackage{enumitem}
 \RequirePackage{longtable}
@@ -596,12 +598,12 @@
 %========================================= CAPTION SETTINGS =========================================
 
 \DeclareCaptionLabelSeparator{colon}{\bfseries~:~}
-\DeclareCaptionListFormat{itutable}{\begin{tabular}{@{}p{5.3em}@{}r}
+\DeclareCaptionListFormat{itutable}{\begin{tabular}{@{}p{5.3em}@{}r@{}}
   \bfseries\tablename#1~\thetable & \bfseries : \\ \end{tabular}}
-\DeclareCaptionListFormat{itufigure}{\begin{tabular}{@{}p{5.3em}@{}r}
+\DeclareCaptionListFormat{itufigure}{\begin{tabular}{@{}p{5.3em}@{}r@{}}
 \bfseries\figurename#1~\thefigure & \bfseries : \\ \end{tabular}}
 \DeclareCaptionLabelFormat{subfigure}{\figurename#1~\thefigure\alph{subfigure}}
-\DeclareCaptionListFormat{itusubfigure}{\begin{tabular}{@{}p{5.3em}@{}r}
+\DeclareCaptionListFormat{itusubfigure}{\begin{tabular}{@{}p{5.3em}@{}r@{}}
   \bfseries\figurename~#1\alph{subfigure} & \bfseries : \\ \end{tabular}}
 \captionsetup[table]{listformat=itutable,labelfont=bf,labelsep=colon,position=top,justification=centerlast,skip=6pt}
 \captionsetup[figure]{listformat=itufigure,labelfont=bf,labelsep=colon,position=bottom,justification=centerlast,skip=6pt}
@@ -752,7 +754,7 @@
     \if@appendix									
       \addcontentsline{toc}{section}{\appendixname\ \thechapter}										
 	  \else
-      \addcontentsline{toc}{chapter}{\thechapter.\hbox{ }#1}
+      \addcontentsline{toc}{chapter}{\thechapter.\texorpdfstring{\hbox{ }}{ }#1}
 	  \fi
   \else
     \relax

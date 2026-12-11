@@ -108,7 +108,7 @@ FUNCTION {bbl.page}
 { "\sayfa" }
 
 FUNCTION {bbl.chapter}
-{ "\bolum" }
+{ "\bolum{}" }
 
 FUNCTION {bbl.techrep}
 { "\teknikrapor" }
