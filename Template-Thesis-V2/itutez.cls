@@ -81,6 +81,7 @@
 \RequirePackage{geometry}
 \RequirePackage{fancyhdr}
 \RequirePackage{hyperref}\hypersetup{hidelinks}
+\urlstyle{same} % URLs in the body font (Times), avoids bitmap typewriter fonts
 \RequirePackage{xcolor}
 \RequirePackage{pdflscape} 
 \RequirePackage{graphicx}
@@ -1202,7 +1203,7 @@
   \end{textblock*}
  
   \begin{textblock*}{\textwidth}[0,0](40mm,100.5mm)
-	\begin{tabular}{@{}p{33mm} l l}
+	\begin{tabular*}{\textwidth}{@{}p{33mm} l @{\extracolsep{\fill}} r@{}}
 		\bf{Thesis Advisor :}& \bf{\th@advisor} & 
 		\hspace*{44pt} \hfill........................  \\	
 		& \th@advisoruni  &  \\
@@ -1250,7 +1251,7 @@
     \fi
 		&  &  \\
 		&  &  \\
-	\end{tabular}
+	\end{tabular*}
   \end{textblock*}
 
   \begin{textblock*}{\textwidth}[0,0](40mm,260mm)
@@ -1268,7 +1269,7 @@
   \end{textblock*}
 
 \begin{textblock*}{\textwidth}[0,0](40mm,100.5mm)
-	\begin{tabular}{@{}p{33mm} l l}
+	\begin{tabular*}{\textwidth}{@{}p{33mm} l @{\extracolsep{\fill}} r@{}}
 		\bf{Tez Dan\i\c{s}man\i\ :}& \bf{\th@danisman} & 
 		\hspace*{44pt}\hfill........................ \\
 		& \th@danismanuni  &  \\
@@ -1316,7 +1317,7 @@
     \fi
 		&  &  \\
 		&  &  \\
-	\end{tabular}
+	\end{tabular*}
 \end{textblock*}	
 
 \begin{textblock*}{\textwidth}[0,0](40mm,260mm)
