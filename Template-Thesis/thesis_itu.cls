@@ -279,7 +279,7 @@
 \newcommand*{\th@titleFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont}             %% Title Font Boyutu
 \newcommand*{\th@titleAnaBilimDaliFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont} %% Anabilimdalı Font Boyutu
 \newcommand*{\th@DestekFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont}            %% Destek Font Boyutu
-\newcommand*{\th@HdFnt}{\fontfamily{ptm}\selectfont\bfseries}                       %% Başlıklar Kalın (Bold) olacak
+\newcommand*{\th@HdFnt}{\fontfamily{qtm}\selectfont\bfseries}                       %% Başlıklar Kalın (Bold) olacak
 \newcommand*{\th@ChSz}{\normalsize\fontsize{12}{12}\selectfont}                     %% Chapter Font Boyutu 
 \newcommand*{\th@ScSz}{\normalsize\fontsize{12}{12}\selectfont}                     %% Section Font Boyutu
 
@@ -488,24 +488,24 @@
 \newcommand*{\th@DoChapCenter}{}
 \newcommand*{\th@ChapHead}[1]{\protect\th@ChapterStyle \protect\th@DoChapCenter #1}
 
-\newcommand*{\chapternameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce CHAPTER\else BÖLÜM\fi\normalfont}
-\newcommand*{\contentsnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce TABLE OF CONTENTS\else
+\newcommand*{\chapternameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce CHAPTER\else BÖLÜM\fi\normalfont}
+\newcommand*{\contentsnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce TABLE OF CONTENTS\else
 İÇİNDEKİLER\fi\normalfont}
-\newcommand*{\listtablenameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce LIST OF TABLES\else ÇİZELGE
+\newcommand*{\listtablenameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce LIST OF TABLES\else ÇİZELGE
 LİSTESİ\fi\normalfont}
-\newcommand*{\listfigurenameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce LIST OF FIGURES\else ŞEKİL
+\newcommand*{\listfigurenameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce LIST OF FIGURES\else ŞEKİL
 LİSTESİ\fi\normalfont}
-\newcommand*{\abstractnameToC}{\fontfamily{ptm}\normalsize\selectfont SUMMARY\normalfont}
-\newcommand*{\onaynameToC}{\fontfamily{ptm}\normalsize\selectfont KABUL VE ONAY\normalfont}
-\newcommand*{\ozetnameToC}{\fontfamily{ptm}\normalsize\selectfont ÖZET\normalfont}
-\newcommand*{\onsoznameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce FOREWORD\else ÖNSÖZ\fi\normalfont}
-\newcommand*{\ozgecmisnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce CURRICULUM VITAE\else
+\newcommand*{\abstractnameToC}{\fontfamily{qtm}\normalsize\selectfont SUMMARY\normalfont}
+\newcommand*{\onaynameToC}{\fontfamily{qtm}\normalsize\selectfont KABUL VE ONAY\normalfont}
+\newcommand*{\ozetnameToC}{\fontfamily{qtm}\normalsize\selectfont ÖZET\normalfont}
+\newcommand*{\onsoznameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce FOREWORD\else ÖNSÖZ\fi\normalfont}
+\newcommand*{\ozgecmisnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce CURRICULUM VITAE\else
 ÖZGEÇMİŞ\fi\normalfont}
-\newcommand*{\appendixnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce APPENDICES\else EKLER\fi\normalfont}
-\newcommand*{\symbolnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce SYMBOLS\else SEMBOLLER\fi\normalfont}
-\newcommand*{\bibnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce REFERENCES\else KAYNAKLAR\fi\normalfont}
+\newcommand*{\appendixnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce APPENDICES\else EKLER\fi\normalfont}
+\newcommand*{\symbolnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce SYMBOLS\else SEMBOLLER\fi\normalfont}
+\newcommand*{\bibnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce REFERENCES\else KAYNAKLAR\fi\normalfont}
 \newcommand*{\symbolname}{\th@ChapHead{\if@Ingilizce SYMBOLS\else SEMBOLLER\fi}}
-\newcommand*{\kisaltmanameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce ABBREVIATIONS\else
+\newcommand*{\kisaltmanameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce ABBREVIATIONS\else
 KISALTMALAR\fi\normalfont}
 \newcommand*{\kisaltmaname}{\th@ChapHead{\if@Ingilizce ABBREVIATIONS\else KISALTMALAR\fi}} 
 
@@ -1622,7 +1622,7 @@ KISALTMALAR\fi\normalfont}
 %========================================= ALL PAGES CALLED =========================================== - SBÖ
 \newcommand{\th@MakeThesisPrologue}{
     \thispagestyle{empty}
-    \fontfamily{ptm}
+    \fontfamily{qtm}
     \selectfont
     \th@Kapak
     \fontfamily{cmr}

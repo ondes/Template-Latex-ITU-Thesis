@@ -76,7 +76,7 @@
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc} % Türkçe karakter girebiliriz
 \RequirePackage{amsmath}
-\renewcommand{\rmdefault}{ptm} % Times text font (as with mathptmx)
+\renewcommand{\rmdefault}{qtm} % Times text font (as with mathptmx)
 \RequirePackage{newtxmath} % Times math font, incl. symbols and AMS fonts
 \RequirePackage{titlesec}
 % \RequirePackage[showframe,showcrop]{geometry}
