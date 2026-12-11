@@ -328,11 +328,12 @@
     \def\TezSeviyesi{YÜKSEK LİSANS TEZ ÖNERİSİ}
   \fi
   \if@Lisans
-    \def\TezSeviyesi{BİTİRME TASARIM PROJESİ ARA RAPOR}
+    \def\TezSeviyesi{BİTİRME TASARIM PROJESİ \par ARA RAPOR}
   \fi
   % Modified the size and placement of the bigstar - SBÖ
   %\def\th@EnstituUpper{İSTANBUL TEKNİK ÜNİVERSİTESİ \raisebox{1pt}{\footnotesize$\bigstar$} \MakeUppercase{\th@Enstitu}}
   %\def\th@EnstituUpper{İSTANBUL TEKNİK ÜNİVERSİTESİ $\bigstar$ FEN BİLİMLERİ ENSTİTÜSÜ}
+  \def\th@UniversityUpper{\.ISTANBUL TEKN\.IK \"UN\.IVERS\.ITES\.I} % Front cover part of the top portion (Turkish)
   \def\Baslikbir{\th@baslikbir}
   \def\Baslikiki{\th@baslikiki}
   \def\Baslikuc{\th@baslikuc}
@@ -406,8 +407,8 @@
         \setlength{\oddsidemargin}{-0.4mm}      %% Sayfa Solu = 1 in (25.4 mm) - 0.4 mm = 25 mm %% [A4 297mm X 210mm] - SBÖ
         \setlength{\evensidemargin}{-0.4mm}     %% Sayfa Solu = 1 in (25.4 mm) - 0.4 mm = 25 mm - SBÖ
         %\setlength{\topmargin}{-3.0mm}   
-        \setlength{\topmargin}{0mm}             %% To set the bottom text not to be less than 25mm from the bottom - SBÖ  
-        \setlength{\headheight}{0mm}         	%% Sayfa Başlığı (Numarası) = 0 mm
+        \setlength{\topmargin}{-14.5pt}        %% 0mm minus \headheight, so the text block stays where it was - fancyhdr needs \headheight >= 14.5pt
+        \setlength{\headheight}{14.5pt}     	%% Sayfa Başlığı (Numarası) - fancyhdr needs at least 14.5pt (balanced by \topmargin)
         \setlength{\headsep}{0mm}               %% Sayfa Başlığı ile Sayfa Metni Arası Boşluk
         \setlength{\textheight}{247mm}          %% Sayfa Metni Yüksekliği = 297mm - 25mm - 25mm = 247mm - SBÖ     
         \setlength{\textwidth}{160mm}           %% Sayfa Metni Genişliği = 210mm - 25mm - 25mm = 160mm
@@ -659,6 +660,7 @@ LİSTESİ\fi\normalfont}
 \renewcommand*\l@subsection{\@tocline{2}{2.2em}{2.3em}}  		    % {2}{2.1em}{2.5em}} - SBÖ  		
 \renewcommand*\l@subsubsection{\@tocline{3}{3.3em}{3.0em}} 			
 \newcommand*\l@subsubsubsection{\@tocline{4}{4.3em}{4.9em}}         % {4}{4.4em}{4.9em}} - SBÖ
+\def\toclevel@subsubsubsection{4} % Bookmark level for hyperref
 \renewcommand*\l@table{\@lofline{1}{0em}{5.5em}}  					
 %\renewcommand*\l@figure\l@table									% Removed - SBÖ
 \renewcommand*\l@figure{\@lofline{1}{0em}{6em}}  					% {1}{0em}{5.5em}} - SBÖ
@@ -960,14 +962,13 @@ LİSTESİ\fi\normalfont}
 	\vspace*{0pt}
 	\bf\th@UniversityUpper \\
 	\vskip 12\p@ 
-	\MakeUppercase{\bf\th@Institute~\th@Instituteiki} \\
-	\vskip 50\p@ 
+	\if@Ingilizce\MakeUppercase{\bf\th@Institute~\th@Instituteiki}\else\MakeUppercase{\bf\th@Enstitu}\fi \\
+	\vskip 50\p@
 	\TezSeviyesi \\
 	\vskip 50\p@
 	\begin{textblock*}{\textwidth}[0,0](25mm,90.5mm)
-		\if@Ingilizce 
-		\th@titleFtSz\Baslikspacing \Baslikbir~\Baslikiki~\Baslikuc \\
-		%\vskip 24\p@ 
+		\th@titleFtSz\Baslikspacing \Baslikbir~\Baslikiki~\Baslikuc \\ % \Baslik... follow the language option
+		%\vskip 24\p@
 	\end{textblock*}
 	%\vspace*{168pt}
 	\vskip 140\p@ 
@@ -978,8 +979,8 @@ LİSTESİ\fi\normalfont}
     \th@titleAnaBilimDaliFtSz \Anabilim\\
     \vskip 12\p@ 
     \th@titleAnaBilimDaliFtSz \Program \\
-	\vskip 175\p@ 
-	\th@titleFtSz Interim Report Date (\TarihKucuk) \\
+	\vskip 155\p@ % 175pt minus the extra line of the two-line report title, so the date stays on the cover
+	\th@titleFtSz \if@Ingilizce Interim Report Date\else Ara Rapor Tarihi\fi\ (\TarihKucuk) \\
 	\newpage
 %\vspace*{\fill}
 }
@@ -1113,8 +1114,7 @@ LİSTESİ\fi\normalfont}
     \th@Kapak
     \fontfamily{cmr}
     \selectfont
-    \setcounter{page}{\if@Ingilizce \if@Onluarkali 2 \else 3 \fi \else 
-       \if@Onluarkali 3 \else 2 \fi \fi}
+    \setcounter{page}{\if@Onluarkali 2 \else 3 \fi} % Same in English and Turkish: both versions have the same front pages
     \singlespacing
 	\renewcommand{\ttdefault}{pcr}   % MS Times fontu için
 	\normalfont\selectfont	      	 % MS Times fontu için
