@@ -64,7 +64,7 @@ The folder names in parentheses are the ones used in the Turkish templates.
    - `\anabilimdali{...}{...}` and `\programi{...}{...}`. The first argument is Turkish, the second is English. Capitalise only the first letter of each word.
    - `\tarih` and `\tarihKucuk`: the faculty submission date for the paperback version, or the defense date for the hardcover version.
    - `\tezyoneticisi` / `\tezyoneticisiTR` (advisor) and `\esdanismani` / `\esdanismaniTR` (co-advisor). The `TR` versions are required for the Turkish cover page.
-   - `\title`, `\baslikENG`, `\baslik` (up to three lines each) and `\onaybaslik` (title on the approval page, in title case).
+   - `\title`, `\baslikENG`, `\baslik` (up to three lines each), `\subtitle` and `\altbaslik` (subtitle, if there is one: first as on the covers, then as in the abstract title) and `\onaybaslik` (title on the approval page, in title case).
    - `\tezvermetarih`, `\tezsavunmatarih` and the jury members `\juriBir` … `\juriBes`.
    - `\ithaf{...}` for the dedication page.
 3. **Letter case matters.** `{Name}{SURNAME}` means the name starts with a capital letter and the surname is all capitals.
@@ -185,7 +185,7 @@ Parantez içindeki klasör adları İngilizce şablonlarda kullanılanlardır.
    - `\anabilimdali{...}{...}` ve `\programi{...}{...}`. İlk argüman Türkçe, ikincisi İngilizcedir. Yalnızca kelimelerin ilk harfi büyük olmalıdır.
    - `\tarih` ve `\tarihKucuk`: karton kapak için fakülteye teslim tarihi, ciltli sürüm için savunma tarihi.
    - `\tezyoneticisi` / `\tezyoneticisiTR` (danışman) ve `\esdanismani` / `\esdanismaniTR` (eş danışman). `TR` sürümleri Türkçe kapak için gereklidir.
-   - `\title`, `\baslikENG`, `\baslik` (her biri en fazla üç satır) ve `\onaybaslik` (onay sayfasındaki başlık, kelimelerin ilk harfleri büyük).
+   - `\title`, `\baslikENG`, `\baslik` (her biri en fazla üç satır), `\subtitle` ve `\altbaslik` (varsa alt başlık: önce kapaklardaki, sonra özet başlığındaki yazılış) ve `\onaybaslik` (onay sayfasındaki başlık, kelimelerin ilk harfleri büyük).
    - `\tezvermetarih`, `\tezsavunmatarih` ve jüri üyeleri `\juriBir` … `\juriBes`.
    - İthaf sayfası için `\ithaf{...}`.
 3. **Büyük/küçük harf önemlidir.** `{Ad}{SOYAD}`: adın ilk harfi büyük, soyadın tamamı büyük harf.

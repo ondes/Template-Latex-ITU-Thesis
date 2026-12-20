@@ -413,6 +413,14 @@
   \th@StoreIn{\th@Titleiki}{#2}
   \th@StoreIn{\th@Titleuc}{#3}
 }
+% Subtitle, if there is one (manual, sections 2.7.1 and 3.6): \subtitle for the English title,
+% \altbaslik for the Turkish one. First argument: as on the covers (title case; set in regular
+% weight on a new line, without a colon). Second argument: as in the abstract title (capitals;
+% set in the font of the title, after a colon).
+\newcommand*{\th@SubtitleCover}{}\newcommand*{\th@SubtitleAbs}{}
+\newcommand*{\th@altbaslikKapak}{}\newcommand*{\th@altbaslikOzet}{}
+\newcommand*{\subtitle}[2]{\th@StoreIn{\th@SubtitleCover}{#1}\th@StoreIn{\th@SubtitleAbs}{#2}}
+\newcommand*{\altbaslik}[2]{\th@StoreIn{\th@altbaslikKapak}{#1}\th@StoreIn{\th@altbaslikOzet}{#2}}
 \newcommand*{\tarih}[2]{
       \th@StoreIn{\th@tarih}{#1}
       \th@StoreIn{\th@date}{#2}
@@ -1067,6 +1075,7 @@ KISALTMALAR\fi\normalfont}
     \vskip 12\p@ %birinci derece başlık alt boşluk
   }}
 \newcommand*{\th@SatirVarsa}[1]{\ifthenelse{\equal{#1}{}}{}{\\#1}}
+\newcommand*{\th@AltVarsa}[1]{\ifthenelse{\equal{#1}{}}{}{: #1}}% subtitle in an abstract title
 
 \def\@schapter#1{\BolumSagdaKalsinNolu
     \@makeschapterhead{#1}
@@ -1110,6 +1119,7 @@ KISALTMALAR\fi\normalfont}
   \ifnum\pdfstrcmp{#1}{tr}=0
     \def\th@K@Univ{İSTANBUL TEKNİK ÜNİVERSİTESİ}%
     \th@KLet\th@K@BaslikA{th@baslikbir} \th@KLet\th@K@BaslikB{th@baslikiki} \th@KLet\th@K@BaslikC{th@baslikuc}
+    \th@KLet\th@K@AltBaslik{th@altbaslikKapak}
     \th@KLet\th@K@Danisman{\th@KAdvTR} \th@KLet\th@K@EsDanisman{\th@KCoTR}
     \def\th@K@Yazar{Yazar}\def\th@K@DanismanEt{Danışman}\def\th@K@EsDanismanEt{Eş Danışman}%
     \def\th@K@Tur{\if@Doktora DOKTORA TEZİ\else YÜKSEK LİSANS TEZİ\fi}%
@@ -1120,6 +1130,7 @@ KISALTMALAR\fi\normalfont}
   \else
     \def\th@K@Univ{ISTANBUL TECHNICAL UNIVERSITY}%
     \th@KLet\th@K@BaslikA{th@Titlebir} \th@KLet\th@K@BaslikB{th@Titleiki} \th@KLet\th@K@BaslikC{th@Titleuc}
+    \th@KLet\th@K@AltBaslik{th@SubtitleCover}
     \th@KLet\th@K@Danisman{\th@KAdvEN} \th@KLet\th@K@EsDanisman{\th@KCoEN}
     \def\th@K@Yazar{Author}\def\th@K@DanismanEt{Advisor}\def\th@K@EsDanismanEt{Co-Advisor}%
     \def\th@K@Tur{\if@Doktora DOCTORAL DISSERTATION\else MASTER'S THESIS\fi}%
@@ -1141,7 +1152,8 @@ KISALTMALAR\fi\normalfont}
   \th@KBlok{1}{130}{\th@KOndort\bfseries
     \th@KStrut\th@K@BaslikA
     \th@KDolu\th@K@BaslikB{\\\th@KStrut\th@K@BaslikB}%
-    \th@KDolu\th@K@BaslikC{\\\th@KStrut\th@K@BaslikC}\par\kern0pt}}% kern: alt kenar = son satırın alt sınırı
+    \th@KDolu\th@K@BaslikC{\\\th@KStrut\th@K@BaslikC}%
+    \th@KDolu\th@K@AltBaslik{\\\mdseries\th@KStrut\th@K@AltBaslik}\par\kern0pt}}% kern: alt kenar = son satırın alt sınırı
 
 % \th@KapakDis{tr|en}: dış kapak
 \newcommand*{\th@KapakDis}[1]{%
@@ -1312,7 +1324,7 @@ KISALTMALAR\fi\normalfont}
      \addtocontents{toc}{\protect\addvspace{0\p@}} %AKC
      \addcontentsline{toc}{chapter}{\bf{\protect\ozetnameToC}} %AKC
      \vspace*{\ChapterUstenBosluk}
-     {\parskip\z@\centering\th@titleFtSz\singlespacing \th@baslikbir\th@SatirVarsa{\th@baslikiki}\th@SatirVarsa{\th@baslikuc}\par}
+     {\parskip\z@\centering\th@titleFtSz\singlespacing\lineskiplimit-\maxdimen \th@baslikbir\th@SatirVarsa{\th@baslikiki}\th@SatirVarsa{\th@baslikuc}\th@AltVarsa{\th@altbaslikOzet}\par}
      \vspace{36pt}  % tez adından sonra 18 pt, başlıktan önce 18 pt (the heading line itself is 1.5-line spaced)
      {\parskip\z@\centering\th@titleFtSz \abstractname\par}
      \vspace{12pt}  % başlıktan sonra 18 pt, paragraftan önce 6 pt
@@ -1332,7 +1344,7 @@ KISALTMALAR\fi\normalfont}
      \addtocontents{toc}{\protect\addvspace{0\p@}} %AKC
      \addcontentsline{toc}{chapter}{\bf{\protect\abstractnameToC}} %AKC
      \vspace*{\ChapterUstenBosluk}
-     {\parskip\z@\centering\th@titleFtSz\singlespacing \th@Titlebir\th@SatirVarsa{\th@Titleiki}\th@SatirVarsa{\th@Titleuc}\par}
+     {\parskip\z@\centering\th@titleFtSz\singlespacing\lineskiplimit-\maxdimen \th@Titlebir\th@SatirVarsa{\th@Titleiki}\th@SatirVarsa{\th@Titleuc}\th@AltVarsa{\th@SubtitleAbs}\par}
      \vspace{36pt}  % tez adından sonra 18 pt, başlıktan önce 18 pt (the heading line itself is 1.5-line spaced)
      {\parskip\z@\centering\th@titleFtSz \summaryname\par}
      \vspace{12pt}  % başlıktan sonra 18 pt, paragraftan önce 6 pt

@@ -110,9 +110,14 @@
 \esdanismaniENG{Title Name Surname}{Istanbul Technical University}  
 
 %Adjust the your thesis title
-\baslik{TEZ BAŞLIĞI BU METİN KUTUSUNA YAZILACAKTIR}{GEREKLİ İSE İKİNCİ SATIR}{GEREKLİYSE ÜÇÜNCÜ SATIR ya da Alt Başlık (Üç Satıra Sığmalı)}
+\baslik{TEZ BAŞLIĞI BU METİN KUTUSUNA YAZILACAKTIR}{GEREKLİ İSE İKİNCİ SATIR}{}
+% Alt başlık varsa (yoksa satırı silin); başlık ve alt başlık birlikte en fazla üç satır.
+% Birinci argüman: kapaklardaki yazılış (kelimelerin ilk harfleri büyük). İkinci argüman: özet başlığındaki yazılış (büyük harf).
+\altbaslik{Gerekliyse Alt Başlık (Üç Satıra Sığmalı)}{GEREKLİYSE ALT BAŞLIK (ÜÇ SATIRA SIĞMALI)}
 
-\title{THESIS TITLE WILL BE WRITTEN IN THIS TEXT BOX}{SECOND LINE IF NECESSARY}{THIRD LINE IF NECESSARY or Subtitle (Must Fit on Three Lines)}
+\title{THESIS TITLE WILL BE WRITTEN IN THIS TEXT BOX}{SECOND LINE IF NECESSARY}{}
+% İngilizce başlığın alt başlığı: önce kapaklardaki, sonra özet başlığındaki yazılış.
+\subtitle{Subtitle If Necessary (Must Fit on Three Lines)}{SUBTITLE IF NECESSARY (MUST FIT ON THREE LINES)}
 
 % Title as written in the sentence on the approval page (title case)
 \onaybaslik{Tez Başlığı Buraya Yazılmalıdır: Alt Başlık Varsa İki Noktadan Sonra Yazılmalıdır}
