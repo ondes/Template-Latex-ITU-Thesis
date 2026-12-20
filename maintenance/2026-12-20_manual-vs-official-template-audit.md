@@ -2,7 +2,7 @@
 
 Date: 2026-12-20. For repo maintainers. Related: [2026 update plan](2026-12-20_lee-2026-update-plan.md).
 
-The audit describes **O** as downloaded. Eight deviations are fixed in our copy, `Template-Thesis-2026`: A1 (`048de52`), A2 (`a84cfbb`), A4 (`66aa5d9`), A5 (`ddc9558`), A6 (`dbd4768`), A12 (`3f6b085`), A20 (`ca0f28f`), A23 (`7b7024e`). The other twenty are open.
+The audit describes **O** as downloaded. In our copy, `Template-Thesis-2026`, 27 of the 28 deviations are fixed and one (A21) is fixed in part: see [Status in our copy](#status-in-our-copy). The tables G1 to G6 below still describe **O**.
 
 ## Sources
 
@@ -72,6 +72,69 @@ Severity: **High** = breaks a stated rule in ordinary use and the author cannot 
 | U4 | Confirmed and extended (A6). The effective Turkish width is `tez.tex` L210 (5.5em), not L184. Turkish labels already touch the caption from table x.10; the overlap starts at x.100 (1.75 mm). English "Table 3.100:" and "Figure 3.100:" touch as well |
 | U5 | Confirmed (I2) |
 | U6 | Confirmed with a separate test: L2 followed by L3, 7 of 34; L3 followed by L4, 7 of 34. Part of A12 |
+
+## Status in our copy
+
+`Template-Thesis-2026`, branch `bar/itu_lee_updates_2026march`. Each fix is made in the four folders and listed in [CHANGES.md](../Template-Thesis-2026/CHANGES.md). Values are measured on the English APA sample or on a test build unless marked. Pitch = bottom edge to bottom edge.
+
+| ID | Status | Commit | Before → after |
+|---|---|---|---|
+| A1 | Fixed | `048de52` | Inner covers centred at 105.0 → 112.5 mm |
+| A2 | Fixed | `a84cfbb` | Date of defense at 190 mm with four signature rows → 250.0 mm with four and with seven |
+| A3 | Fixed | `061939e` | Covers: subtitle bold, as a title line → own line in regular 14 pt, title block still ends at 130.0 mm. Abstract titles: no colon → "TITLE: SUBTITLE" in the title font. New commands `\subtitle`, `\altbaslik`. The author types the capitals of the abstract form (see Decisions) |
+| A4 | Fixed | `66aa5d9` | Dedication line centre 138.0 → 148.5 mm |
+| A5 | Fixed | `ddc9558` | Section numbers from x.10 overprint the title → pushed clear |
+| A6 | Fixed | `dbd4768` | List labels overlap the caption at x.100 → fit |
+| A7 | Fixed | `2c9cbb4` | Leader dots of L1 entries regular (16 runs on p. 15) → bold |
+| A8 | Fixed | `3cee2c1` | "TABLE OF CONTENTS" → "CONTENTS", heading and entry |
+| A9 | Fixed | `16f3294` | Right edge of the author name 178.5 → 185.0 mm |
+| A10 | Fixed | `ae32c5e` | Colon attached to the term → colon at 65.0 mm, definition at 67.5 mm, as in the list of **M** itself |
+| A11 | Fixed | `ae6bef0` | Right edge of "Page" in the two lists 183.9 → 185.0 mm |
+| A12 | Fixed | `3f6b085` | Headings as the last line of a page: 12 and 25 positions → 0 |
+| A13 | Fixed | `9bdfaa8` | Pitch of a two-line heading 12.0 → 20.6 pt. Text to L2 35.8 → 44.4 pt (rule 44.7); text to L3 and L4 29.8 → 38.5 (38.7); L1 to L2 47.8 → 56.5 (56.7); L2 to L3 29.9 → 44.5 (44.7); L3 to L4 29.9 → 38.6 (38.7). Position of L1 headings unchanged |
+| A14 | Fixed | `b2811e8` | Text to equation 53.2 → 32.6 pt, equation to text 36.8 → 32.6 pt (rule 32.7) |
+| A15 | Fixed | `f108a63` | Text to caption 26.6 → 31.7 pt (rule 31.8) |
+| A16 | Fixed | `230bc13` | Text to list and list to text 32.6 → 26.6 pt (rule 26.7); block quote 44.5 → 32.6 pt above and below |
+| A17 | Fixed | `2b681d3` | "Equation 3.1" → "Equation (3.1)"; landscape table: `\cline` and the vertical rule removed |
+| A18 | Fixed | `e79bd7d` | Page number 25.2, 14.2 and 38.5 mm from the long edge (ink, pp. 38, 41, 42; G4 gives the line box: 24.3, 13.3, 37.5) → 13.4 to 13.5 mm on all three (line box 12.5 mm), the values of the upright pages, placed by the class. Needs LaTeX 2020-10 or later; with an older format the number stays at the foot of the page (not tested) |
+| A19 | Fixed | `2a2b3bb` | `tekyonlu`: "Unused global option" → declared, with a warning that **M** requires duplex |
+| A20 | Fixed | `ca0f28f` | Split reference entries in 5 (APA) and 4 (numeric) of 13 positions → 0 |
+| A21 | Fixed in part | `35b90f4` | "Yılmaz and Johnson (2004)" → "Yılmaz & Johnson (2004)"; first citation "Grady, Her, Moreno, Perez, and Yelinek (2019)" → "Grady et al. (2019)"; list: 8 to 20 authors cut to six, dots and the last → all named, from 21 the first 19, dots and the last; "Chicago: Example Press" → "Example Press"; theses as "[Doctoral dissertation, University]". What remains is listed below |
+| A22 | Fixed | `af17277` | "[1] Pope, J.P. & Wall, H. (2025). …, 57(3), 239–248." → "[1] Pope, J. P., & Wall, H. (2025). … 57(3), 239–248. https://doi.org/10.1037/cbs0000411", the form of the example list of **M** (p. 57). Numbered by first citation; citation forms unchanged. The remaining points of A21 that concern entries apply here too |
+| A23 | Fixed | `7b7024e` | "[1,3]" → "[1], [3]" |
+| A24 | Fixed | `5f5b567` | "[1]" at 42.1 mm, "[10]" at 40.0 mm, text at 51.0 mm → numbers at 40.0 mm, text at 52.5 mm |
+| A25 | Fixed | `f390ed9` | 21 of the 48 example citations change, for example "(Alfredson, T., 2008)" → "(Alfredson, 2008)", "(3458, 1938)" → the name of the law, "(Wiskunde, B. and others, 2019)" → "(Wiskunde et al., 2019)". "Regulation 3456b …" listed first → under R; the Turkish "3458 Sayılı …" under "üç bin …". Notes say APA 7 only |
+| A26 | Fixed | `3306e09` | Appendix text: line pitch 20.6 → 13.7 pt, paragraph pitch 32.6 → 25.7 pt |
+| A27 | Fixed | `8d0fba7` | "( A.1)" in Appendix B and C → "(B.1)", "(C.1)", the form of §2.6.3. The form "(A 1.1)" of §3.11 is not implemented (I3) |
+| A28 | Fixed | `dc65131` | Commented photo, birth and e-mail lines and four copies of `fig/photo.png` removed; output unchanged |
+
+Page counts of the samples: 57, 55, 57, 55 → 57 in all four (the numeric folders now list the 48 example entries of the APA folders). `maintenance/checks/run.sh`: 32 checks pass, four of them new (`check_cite.py`, citation forms and list of the four folders).
+
+### A21 and A22: approach and what remains
+
+- **Approach.** pdfLaTeX and BibTeX are kept. `apacite` 6.03 (APA 6) still writes the entries. The class turns its output into APA 7 where `apacite` offers a macro (`\th@APAAyar` in the class). One rule sits inside the style file: the number of authors in the list. `ituapa7.bst` is `apacite.bst` with that number changed from 7 to 20; `ituapa7num.bst` also switches `apacite`'s own `unsorted` flag on, for the numeric folders. Both carry a header that names the changes and stay under the LPPL. In the numeric folders `apacite` is loaded with `nocitation`; the class keeps its numbered list and the `cite` package.
+- **Not needed.** `biblatex` with `biber` (`biblatex-apa` is installed) would give full APA 7, but changes the build, the `.bib` fields and the class's list code. The rules that **M** states are met without it.
+- **Tested** with a purpose-built file of 32 entries, 39 in Turkish (`.tmp/apa7/`; a subset is in `maintenance/checks/snippets/citations.bib`): 1, 2, 3, 5, 6, 7, 8, 20, 21 and 25 authors; narrative and parenthetical citations; first and repeated citation; pages and chapters; several sources in one citation; same author and year; same author, two years; same surname with different initials; "et al." forms that would be ambiguous; corporate author, no author, no date; DOI and URL; article, book, edited book, chapter, doctoral and master's thesis, proceedings paper, conference paper, report, web page, unpublished manuscript; Turkish names and strings. The three entries of the example list of **M** (p. 55, p. 57) come out character for character.
+- **APA 7 points still not met** (measured, unless marked):
+  1. Conference presentation (`@lecture`): "Title. In Meeting, Place." APA 7: "Title [Paper presentation]. Meeting, Place."
+  2. Unpublished manuscript (`@unpublished`): "Title. (Unpublished manuscript)". APA 7: "Title [Unpublished manuscript]. Department, University."
+  3. An article or web page without author is cited as (“Television”, 2020); APA 7 puts the comma inside the quotation marks.
+  4. A report whose publisher is its author prints the publisher again, unless the `institution` field is left out.
+  5. A month given as a number prints as a number; `month = mar` prints "March" ("Mart").
+  6. Alphabetical order follows BibTeX: Ç, Ğ, İ, Ö, Ş, Ü are filed as C, G, I, O, S, U. A name typed in UTF-8 in `author` or `editor` gets a broken initial (LaTeX error "Invalid UTF-8 byte sequence") and a wrong place in the list; such letters must be typed as LaTeX commands (`{\"O}`, `{\c S}`). Same as **O**.
+  7. Films, laws, apps, songs, patents and similar sources have no entry type; they are typed by hand as `literal` entries, as in **O**.
+  8. Not tested: translated and reprinted works beyond the sample ("Coelho, 1988/1993" works), legal references, secondary sources ("as cited in"), personal communications.
+
+### Decisions for the maintainers or the Graduate School
+
+| # | Decision | For |
+|---|---|---|
+| 1 | Two style files in each folder are modified copies of `apacite.bst` under the LPPL, inside a folder with an MIT licence file. `CHANGES.md` records the exception; upstream's `itubib.bst` is LPPL too. Accept, or fall back to `apacite.bst` (loses the 20-author rule and the numeric folders' citation order) | Maintainers |
+| 2 | Appendix equations: "(B.1)" as in §2.6.3, or "(A 1.1)" as in §3.11 (I3) | Graduate School |
+| 3 | Subtitle in an abstract title: capitals, as the title, or title case, as on the cover. **M** says only "the same font as the title" (§3.6). The template prints what the author types | Graduate School |
+| 4 | Paragraph spacing: every spacing fix here follows the text of **M** (6 pt + 6 pt = 12 pt), not the pages of **M** (I1) | Graduate School |
+| 5 | The numeric folders now ship the example entries of the APA folders; upstream's 21 older examples for `itubib.bst` are gone from `thesis.bib` and `tez.bib`. `itubib.bst` stays in the folders, unused | Maintainers |
+| 6 | Whether to send these fixes upstream (plan, D5) | Maintainers |
 
 ## G1 Front matter
 
@@ -182,7 +245,7 @@ Severity: **High** = breaks a stated rule in ordinary use and the author cannot 
 |---|---|---|---|
 | I1 | §2.6.3 (p. 23) vs the pages of **M** | The text says 6 pt after plus 6 pt before gives 12 pt. **M** itself has 6 pt between its paragraphs (pitch 26.7 pt, p. 15). **O** follows the text (12 pt) | Every spacing verdict here assumes the text is right |
 | I2 | Contents pp. 5–6 vs body | Contents: 2.6 Tables and Figures, 2.7 Equations, 2.8 Covers, 2.9 Approval Page, 2.10 Declaration. Body: 2.6.3 Equations, 2.7, 2.8, 2.9. "See subsection 2.8.1.2" (pp. 31, 32) follows the contents | U5 |
-| I3 | §3.11 (p. 58) vs §2.6.3 (p. 23) | Appendix equations: "(A 1.1)" in one place, letter and number "separated by a period" in the other | A27 cannot be fixed without a decision |
+| I3 | §3.11 (p. 58) vs §2.6.3 (p. 23) | Appendix equations: "(A 1.1)" in one place, letter and number "separated by a period" in the other | Our copy follows §2.6.3: "(B.1)" (A27). The other form needs a decision |
 | I4 | §2.7.1.2 (p. 28) vs Fig. 2.7b | Text: "Yüksek Lisans" and a final period. Figure: "Yüksek lisans", no period | **O** follows the figure |
 | I5 | §2.7.1.2 (p. 27), §2.7.2.1 (p. 30) | The Turkish inner cover and the outer cover are described by "the top edge of the English inner cover page" | None |
 | I6 | §2.9 (p. 37) | The author is told to choose "master's" or "doctoral" in the advisor statement; the quoted statement has only "thesis/dissertation" | None |
