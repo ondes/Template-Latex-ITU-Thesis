@@ -55,7 +55,7 @@ The folder names in parentheses are the ones used in the Turkish templates.
 1. **Choose a folder** from the table above and copy it to where you'll write your thesis. Work only in that copy.
 2. **Fill in your details** at the top of the main file (`thesis.tex` or `tez.tex`):
    - `\documentclass[...]` options. Pick one from each group:
-     - `onluarkali` (two-sided) or `tekyonlu` (one-sided)
+     - `onluarkali` (two-sided, required for the submitted thesis) or `tekyonlu` (one-sided, drafts only)
      - `turkce` or `ingilizce` (thesis language)
      - `yukseklisans` (master's) or `doktora` (PhD)
      - `bez` (hardcover) or `karton` (paperback)
@@ -176,7 +176,7 @@ Parantez içindeki klasör adları İngilizce şablonlarda kullanılanlardır.
 1. Yukarıdaki tablodan **bir klasör seçin** ve tezinizi yazacağınız yere kopyalayın. Yalnızca o kopya üzerinde çalışın.
 2. Ana dosyanın (`tez.tex` veya `thesis.tex`) başındaki **bilgileri doldurun**:
    - `\documentclass[...]` seçenekleri. Her gruptan birini seçin:
-     - `onluarkali` (çift yüz) veya `tekyonlu` (tek yüz)
+     - `onluarkali` (çift yüz; teslim edilen tez için zorunlu) veya `tekyonlu` (tek yüz; yalnızca taslaklar için)
      - `turkce` veya `ingilizce` (tez dili)
      - `yukseklisans` veya `doktora`
      - `bez` (ciltli) veya `karton` (karton kapak)

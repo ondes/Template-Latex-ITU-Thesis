@@ -36,6 +36,10 @@
 \newif\if@LisansustuEgitim
 \@Bezfalse
 \DeclareOption{onluarkali}{ \PassOptionsToClass{twoside}{report} \@Onluarkalitrue}
+% One-sided is what the class produces without onluarkali. The option is declared so that it
+% is not reported as unused; the manual (section 2.1) requires duplex printing.
+\DeclareOption{tekyonlu}{\ClassWarningNoLine{itutez}{Option 'tekyonlu' (one-sided): the manual
+  requires duplex printing (section 2.1). Use 'onluarkali' for the submitted thesis}}
 \DeclareOption{ingilizce}{\@Ingilizcetrue}
 \DeclareOption{doktora}{\@Doktoratrue}
 \DeclareOption{turkce}{\@Ingilizcefalse}
