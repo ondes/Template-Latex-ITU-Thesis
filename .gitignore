@@ -6,3 +6,6 @@
 
 # macOS
 .DS_Store
+
+# Build output of the official-based template
+Template-Thesis-2026/**/out/
