@@ -111,7 +111,11 @@
 \setlength{\leftmarginv}{2.2em}
 \setlength{\leftmarginvi}{2.2em}
 % liste öğeleri arasında ek boşluk yok
-\def\@listI{\leftmargin\leftmargini \parsep\z@ \topsep\z@ \partopsep\z@ \itemsep\z@}
+% 6 pt above and below a list: 0 pt of the items plus 6 pt of the neighbouring paragraph
+% (manual, section 3.7). Paragraphs are 12 pt apart, hence -6 pt; only for lists, so that
+% center and similar environments keep the paragraph distance.
+\def\@listI{\leftmargin\leftmargini \parsep\z@ \partopsep\z@ \itemsep\z@
+  \topsep\ifnum\@listdepth=\@ne -6\p@\else\z@\fi}
 \let\@listi\@listI
 
 %======================================= HYPHENATION SETTINGS =======================================
@@ -1379,8 +1383,8 @@ KISALTMALAR\fi\normalfont}
     \addcontentsline{toc}{chapter}{\bf{\protect\symbolnameToC}} %AKC
     {\singlespacing\setlength{\parskip}{0pt}\th@symbollistStash\par}
     }
-% Blok alıntı: soldan 1,25 cm içeride
-\renewenvironment{quote}{\list{}{\leftmargin 1.25cm\rightmargin\z@\topsep\parskip\partopsep\z@\parsep 12\p@}\item\relax}{\endlist}
+% Blok alıntı: soldan 1,25 cm içeride; same distance to the text as between two paragraphs
+\renewenvironment{quote}{\list{}{\leftmargin 1.25cm\rightmargin\z@\topsep\z@\partopsep\z@\parsep 12\p@}\item\relax}{\endlist}
 % Özgeçmiş: \cvbaslik{ÖĞRENİM GEÇMİŞİ}, \cvogrenim{Lisans}{Mezuniyet yılı, ...}, \cvyayin{kaynak girdisi}
 \newcommand{\cvbaslik}[1]{\par\vspace{12\p@}\noindent\textbf{#1}\par\nobreak}
 \newcommand{\cvogrenim}[2]{\par\noindent\hangindent 30mm\hangafter\@ne\makebox[30mm][l]{\textbf{#1}}\textbf{:} #2\par}
