@@ -35,31 +35,31 @@ Severity: **High** = breaks a stated rule in ordinary use and the author cannot 
 |---|---|---|
 | A1 | Inner covers are centred on the page, not within the column: 7.5 mm too far left | High |
 | A2 | "Date of Defense" line is at 25 cm only with seven signature rows; 19 cm with four | High |
-| A12 | A heading can be the last line of a page: starred headings, and numbered headings followed directly by a sub-heading | High |
-| A20 | Reference entries are split across pages (APA 5 of 13 positions, numeric 4 of 13) | High |
-| A21 | APA folder runs `apacite` (APA 6): all authors at first citation, "and" in narrative citations, long author lists cut | High |
-| A22 | Numeric folder prints reference entries in the old `itubib.bst` form, not APA 7 | High |
-| A23 | Numeric non-consecutive citations print "[1,3]", not "[1], [3]" | High |
 | A3 | No subtitle support: bold on covers, no colon and no capitals in the abstract title | Medium |
 | A4 | Dedication sits 10.5 mm above the vertical centre of the page | Medium |
 | A5 | Contents: section numbers from x.10 touch the heading text | Medium |
 | A6 | Lists of tables and figures: label touches or overlaps the caption (Turkish from x.10, English at x.100) | Medium |
-| A13 | L1–L4 headings: 12 pt line pitch on two-line headings, and 9 pt too little space above L2–L4 | Medium |
-| A14 | Space around equations is not controlled: 20 pt too much above in the sample | Medium |
-| A18 | Page number on landscape pages is placed by hand: 24.3 and 37.5 mm from the edge on two of three sample pages | Medium |
-| A26 | Appendix text is set with 1.5-line spacing, not single | Medium |
-| A27 | Appendix equation numbers are fixed to "A" with a stray space: "( A.1)" in Appendix B | Medium |
 | A7 | Contents: leader dots of L1 entries are not bold | Low |
 | A8 | Heading and contents entry read "TABLE OF CONTENTS"; **M** has "CONTENTS" | Low |
 | A9 | Preface: author name is not right-aligned unless it is long enough | Low |
 | A10 | Abbreviations and symbols: colon follows the term, no aligned colon column | Low |
 | A11 | "Page" label in the lists of tables and figures ends 1.1 mm before the margin | Low |
+| A12 | A heading can be the last line of a page: starred headings, and numbered headings followed directly by a sub-heading | High |
+| A13 | L1–L4 headings: 12 pt line pitch on two-line headings, and 9 pt too little space above L2–L4 | Medium |
+| A14 | Space around equations is not controlled: 20 pt too much above in the sample | Medium |
 | A15 | Space above float captions is 5–9 pt short | Low |
 | A16 | 12 pt above and below lists (rule gives 6 pt); 24 pt around block quotes | Low |
 | A17 | Sample: equations cited as "Equation 3.1"; landscape table has an inner vertical rule and a `\cline` | Low |
+| A18 | Page number on landscape pages is placed by hand: 24.3 and 37.5 mm from the edge on two of three sample pages | Medium |
 | A19 | `tekyonlu` (one-sided) is documented but not declared; **M** requires duplex | Low |
+| A20 | Reference entries are split across pages (APA 5 of 13 positions, numeric 4 of 13) | High |
+| A21 | APA folder runs `apacite` (APA 6): all authors at first citation, "and" in narrative citations, long author lists cut | High |
+| A22 | Numeric folder prints reference entries in the old `itubib.bst` form, not APA 7 | High |
+| A23 | Numeric non-consecutive citations print "[1,3]", not "[1], [3]" | High |
 | A24 | Numeric list: labels right-aligned, text at 11.0 mm, not left-aligned with a 12.5 mm indent | Low |
 | A25 | Sample bibliography: hand-typed `@literal` entries cite and sort wrongly; "APA 6 or APA 7" in the documentation | Low |
+| A26 | Appendix text is set with 1.5-line spacing, not single | Medium |
+| A27 | Appendix equation numbers are fixed to "A" with a stray space: "( A.1)" in Appendix B | Medium |
 | A28 | CV sample ships commented photo, birth and e-mail lines and `fig/photo.png` | Low |
 
 ### Points already in the plan
