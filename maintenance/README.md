@@ -7,6 +7,10 @@ Tasks and reports for maintainers. One file per item, named `YYYY-MM-DD_topic.md
 | 2026-12-20 | [open-issues-review](2026-12-20_open-issues-review.md) | Report | Status of the 18 issues open after PRs #23–#25; ten are now closed |
 | 2026-12-20 | [lee-2026-update-plan](2026-12-20_lee-2026-update-plan.md) | Plan | Changes needed for the March 2026 ITU manual and LEE template v2.0.0 |
 | 2026-12-20 | [manual-vs-official-template-audit](2026-12-20_manual-vs-official-template-audit.md) | Report | Official template v2.0.0 checked against the March 2026 manual: 73 rules, 28 deviations (7 High) |
+| 2026-12-20 | [template-2026-fixes-before-after](https://github.com/ondes/Template-Latex-ITU-Thesis/blob/evidence-2026-12-20/maintenance/2026-12-20_template-2026-fixes-before-after.md) | Report, on tag `evidence-2026-12-20` | Each fix in `Template-Thesis-2026`: commit, rule, before/after screenshots, diff |
+| 2026-12-20 | [older-templates-fixes-before-after](https://github.com/ondes/Template-Latex-ITU-Thesis/blob/evidence-2026-12-20/maintenance/2026-12-20_older-templates-fixes-before-after.md) | Report, on tag `evidence-2026-12-20` | The fixes for #8 and #14 in the five older templates, same form |
+
+The two before/after reports and their 68 screenshots are kept on the tag `evidence-2026-12-20`, not on `main`: they are review evidence for the pull request, not lasting documentation.
 
 ## Checks
 
