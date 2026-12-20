@@ -31,6 +31,7 @@
 \newif\if@Bilisim
 \newif\if@Avrasya
 \newif\if@FenBilimleri
+\newif\if@Lisansustu
 \newif\if@UcakUzay
 \newif\if@ElektrikElektronik 								% Elektrik-Elektronik Fakültesi - SBÖ
 \newif\if@SosyalBilimler
@@ -44,6 +45,7 @@
 \DeclareOption{bilisim}{\@Bilisimtrue}
 \DeclareOption{avrasya}{\@Avrasyatrue}
 \DeclareOption{fenbilimleri}{\@FenBilimleritrue}
+\DeclareOption{lisansustu}{\@Lisansustutrue} % Graduate School (Lisansustu Egitim Enstitusu), as on the current LEE forms
 \DeclareOption{ucakuzay}{\@UcakUzaytrue}
 \DeclareOption{elektrikelektronik}{\@ElektrikElektroniktrue} % Elektrik-Elektronik Fakültesi - SBÖ
 \DeclareOption{sosyalbilimler}{\@SosyalBilimlertrue}
@@ -60,7 +62,18 @@
 \RequirePackage{calc}
 \RequirePackage{appendix}
 \usepackage[absolute]{textpos}
-\usepackage{lscape} 				% Landscape package
+
+% Page number of a landscape page: same distance from the sheet edge (1.5 cm) as on portrait pages,
+% centred on the long side of the page as it is read, i.e. the sheet is turned to the right.
+\newcommand{\landscapepagenumber}{%
+	\begin{textblock*}{1cm}[0,0.5](18.39cm,14.89cm)\makebox[1cm][c]{\rotatebox{90}{\thepage}}\end{textblock*}}
+\usepackage{pdflscape} 			% Landscape package (pdflscape also flags the PDF page, so screen readers see it upright)
+% The rotated text block sits 4.6 mm too far to the right when the sheet is turned; \voffset moves it back so that
+% landscape content is centred horizontally. (The page number is positioned absolutely and is corrected below.)
+\newlength{\landscapevoffset}\setlength{\landscapevoffset}{4.6mm}
+\let\ituorig@landscape\landscape
+\let\ituorig@endlandscape\endlandscape
+\renewcommand{\landscape}{\ituorig@landscape\addtolength{\voffset}{\landscapevoffset}}
 \usepackage{url}
 
 %========================================= CAPTION SETTINGS =========================================
@@ -217,6 +230,11 @@
       \def\th@Institute{Informatics Institute}
       \def\th@Instituteiki{} 									% Added for onay page/front cover page simplicity - SBÖ
     \fi
+    \if@Lisansustu
+      \def\th@Enstitu{L\. isans\"ust\"u E\u g\. it\. im Enst\. it\"us\"u}
+      \def\th@Institute{Graduate School}
+      \def\th@Instituteiki{} 									% Nothing to fill in the second line
+    \fi
     \if@FenBilimleri
       \def\th@Enstitu{Fen B\. il\. imler\. i Enst\. it\"us\"u}
       \def\th@Institute{Graduate School of Science}
@@ -257,7 +275,7 @@
 \newcommand*{\th@titleFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont}             %% Title Font Boyutu
 \newcommand*{\th@titleAnaBilimDaliFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont} %% Anabilimdalı Font Boyutu
 \newcommand*{\th@DestekFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont}            %% Destek Font Boyutu
-\newcommand*{\th@HdFnt}{\fontfamily{ptm}\selectfont\bfseries}                       %% Başlıklar Kalın (Bold) olacak
+\newcommand*{\th@HdFnt}{\fontfamily{qtm}\selectfont\bfseries}                       %% Başlıklar Kalın (Bold) olacak
 \newcommand*{\th@ChSz}{\normalsize\fontsize{12}{12}\selectfont}                     %% Chapter Font Boyutu 
 \newcommand*{\th@ScSz}{\normalsize\fontsize{12}{12}\selectfont}                     %% Section Font Boyutu
 
@@ -272,6 +290,8 @@
   \th@StoreIn{\th@Titleiki}{#2}
   \th@StoreIn{\th@Titleuc}{#3}
 }
+% \trentext{Turkish text}{English text}: language-dependent text (Turkish version / English version)
+\newcommand*{\trentext}[2]{\if@Ingilizce #2\else #1\fi}
 \newcommand*{\tarih}[2]{
   \th@StoreIn{\th@tarih}{#1}
   \th@StoreIn{\th@date}{#2}
@@ -335,6 +355,7 @@
   % Modified the size and placement of the bigstar - SBÖ
   \def\th@EnstituUpper{İSTANBUL TEKNİK ÜNİVERSİTESİ \raisebox{1pt}{\footnotesize$\bigstar$} \MakeUppercase{\th@Enstitu}}
   %\def\th@EnstituUpper{İSTANBUL TEKNİK ÜNİVERSİTESİ $\bigstar$ FEN BİLİMLERİ ENSTİTÜSÜ}
+  \def\th@UniversityUpper{\.ISTANBUL TEKN\.IK \"UN\.IVERS\.ITES\.I} % Front cover part of the top portion (Turkish)
   \def\Baslikbir{\th@baslikbir}
   \def\Baslikiki{\th@baslikiki}
   \def\Baslikuc{\th@baslikuc}
@@ -346,13 +367,14 @@
   \def\TarihKucuk{\th@tarihKucuk}
   \def\YoneticiBaslik{Tez Danışmanı}
   \def\DanismanBaslik{Tez Danışmanı}
-  \def\JuriBaslik{Jüri Üyeleri}
+  \def\JuriBaslik{J\"ur\. i \"Uyeler\. i} % dotted capital I when set in capitals (JÜRİ ÜYELERİ)
   \def\EklerinBasligi{EKLER}
   \def\ReportNumber{\th@reportno}
 \fi
 %====================================== BIBTEX ICIN TANIMLAMALAR =====================================
 \if@Ingilizce
   \def\baglac{and}
+  \def\continuedname{(continued)}
   \def\etal{et~al.}
   \def\duzenciler{editors}
   \def\duzenci{editor}
@@ -370,15 +392,16 @@
   \def\doktoratezi{Ph.D. Dissertation}
 \else
   \def\baglac{ve}
-  \def\etal{ve diğerleri}
-  \def\duzenciler{(düzenleyenler)}
-  \def\duzenci{(düzenleyen)}
+  \def\continuedname{(devam)}
+  \def\etal{vd.}
+  \def\duzenciler{(Dzl.)}
+  \def\duzenci{(Dzl.)}
   \def\duzenleyen{düzenleyen}
-  \def\surum{sürüm}
+  \def\surum{bs.}
   \def\cilt{cilt}
   \def\kisasayi{sayı}
   \def\sayi{sayı}
-  \def\ssayfa{s.}
+  \def\ssayfa{ss.}
   \def\sayfa{s.}
   \def\bolum{bölüm}
   \def\teknikrapor{Teknik Rapor}
@@ -409,8 +432,8 @@
         \setlength{\oddsidemargin}{-0.4mm}      %% Sayfa Solu = 1 in (25.4 mm) - 0.4 mm = 25 mm %% [A4 297mm X 210mm] - SBÖ
         \setlength{\evensidemargin}{-0.4mm}     %% Sayfa Solu = 1 in (25.4 mm) - 0.4 mm = 25 mm - SBÖ
         %\setlength{\topmargin}{-3.0mm}   
-        \setlength{\topmargin}{0mm}             %% To set the bottom text not to be less than 25mm from the bottom - SBÖ  
-        \setlength{\headheight}{0mm}         	%% Sayfa Başlığı (Numarası) = 0 mm
+        \setlength{\topmargin}{-14.5pt}        %% 0mm minus \headheight, so the text block stays where it was - fancyhdr needs \headheight >= 14.5pt
+        \setlength{\headheight}{14.5pt}     	%% Sayfa Başlığı (Numarası) - fancyhdr needs at least 14.5pt (balanced by \topmargin)
         \setlength{\headsep}{0mm}               %% Sayfa Başlığı ile Sayfa Metni Arası Boşluk
         \setlength{\textheight}{247mm}          %% Sayfa Metni Yüksekliği = 297mm - 25mm - 25mm = 247mm - SBÖ     
         \setlength{\textwidth}{160mm}           %% Sayfa Metni Genişliği = 210mm - 25mm - 25mm = 160mm
@@ -455,24 +478,24 @@
 \newcommand*{\th@DoChapCenter}{}
 \newcommand*{\th@ChapHead}[1]{\protect\th@ChapterStyle \protect\th@DoChapCenter #1}
 
-\newcommand*{\chapternameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce CHAPTER\else BÖLÜM\fi\normalfont}
-\newcommand*{\contentsnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce TABLE OF CONTENTS\else
+\newcommand*{\chapternameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce CHAPTER\else BÖLÜM\fi\normalfont}
+\newcommand*{\contentsnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce CONTENTS\else
 İÇİNDEKİLER\fi\normalfont}
-\newcommand*{\listtablenameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce LIST OF TABLES\else ÇİZELGE
+\newcommand*{\listtablenameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce LIST OF TABLES\else ÇİZELGE
 LİSTESİ\fi\normalfont}
-\newcommand*{\listfigurenameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce LIST OF FIGURES\else ŞEKİL
+\newcommand*{\listfigurenameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce LIST OF FIGURES\else ŞEKİL
 LİSTESİ\fi\normalfont}
-\newcommand*{\appendixnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce APPENDICES\else EKLER\fi\normalfont}
-\newcommand*{\bibnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce REFERENCES\else KAYNAKLAR\fi\normalfont}
-\newcommand*{\insidecoverToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce INSIDE COVER\else İÇ KAPAK\fi\normalfont}
-\newcommand*{\frontcoverToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce FRONT COVER\else DIŞ KAPAK\fi\normalfont}
+\newcommand*{\appendixnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce APPENDICES\else EKLER\fi\normalfont}
+\newcommand*{\bibnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce REFERENCES\else KAYNAKLAR\fi\normalfont}
+\newcommand*{\insidecoverToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce INSIDE COVER\else İÇ KAPAK\fi\normalfont}
+\newcommand*{\frontcoverToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce FRONT COVER\else DIŞ KAPAK\fi\normalfont}
 
 
 \def\refname{\th@ChapHead{\if@Ingilizce REFERENCES\else KAYNAKLAR\fi}}
 \def\bibname{\th@ChapHead{\if@Ingilizce REFERENCES\else KAYNAKLAR\fi}}
 \def\chaptername{\th@ChapHead{\if@Ingilizce CHAPTER\else BÖLÜM\fi}}
 \def\appendixname{\th@ChapHead{\if@Ingilizce APPENDIX\else EK\fi}}
-\def\contentsname{\th@ChapHead{\if@Ingilizce TABLE OF CONTENTS\else İÇİNDEKİLER\fi}}
+\def\contentsname{\th@ChapHead{\if@Ingilizce CONTENTS\else İÇİNDEKİLER\fi}}
 \def\listfigurename{\th@ChapHead{\if@Ingilizce LIST OF FIGURES\else ŞEKİL LİSTESİ\fi}}
 \def\listtablename{\th@ChapHead{\if@Ingilizce LIST OF TABLES\else ÇİZELGE LİSTESİ\fi}}
 \def\figurename{\bf \if@Ingilizce Figure\else Şekil\fi}
@@ -662,6 +685,7 @@ LİSTESİ\fi\normalfont}
 \renewcommand*\l@subsection{\@tocline{2}{2.2em}{2.3em}}  		    % {2}{2.1em}{2.5em}} - SBÖ  		
 \renewcommand*\l@subsubsection{\@tocline{3}{3.3em}{3.0em}} 			
 \newcommand*\l@subsubsubsection{\@tocline{4}{4.3em}{4.9em}}         % {4}{4.4em}{4.9em}} - SBÖ
+\def\toclevel@subsubsubsection{4} % Bookmark level for hyperref
 \renewcommand*\l@table{\@lofline{1}{0em}{5.5em}}  					
 %\renewcommand*\l@figure\l@table									% Removed - SBÖ
 \renewcommand*\l@figure{\@lofline{1}{0em}{6em}}  					% {1}{0em}{5.5em}} - SBÖ
@@ -970,6 +994,9 @@ LİSTESİ\fi\normalfont}
 	    \if@FenBilimleri
 	\begin{textblock*}{\textwidth}[0,0](25mm,30.5mm)
 		\fi
+		\if@Lisansustu
+		\begin{textblock*}{\textwidth}[0,0](25mm,30.5mm)
+			\fi
 		\if@Bilisim	
 		\begin{textblock*}{\textwidth}[0,0](25mm,30.5mm)
 			\fi
@@ -990,7 +1017,7 @@ LİSTESİ\fi\normalfont}
 					\renewcommand{\ULdepth}{2.75pt} 	% Added using ulem package for \uline command - SBÖ
 					\renewcommand{\ULthickness}{1.5pt} 	% Added for underline tickness change which was 0.4pt - SBÖ
 					\centering
-					\uline{\MakeUppercase{\bf\th@Instituteiki}}\\ % FBE ingilizce yeni baslik icin
+					\if@Ingilizce\uline{\MakeUppercase{\bf\th@Instituteiki}}\\\fi % FBE ingilizce yeni baslik icin (English only: the Turkish institute name fits on the first line)
 				\end{textblock*}
 	\vskip 72\p@ 
 	\th@titleFtSz\Baslikspacing \Baslikbir \\
@@ -1064,7 +1091,7 @@ LİSTESİ\fi\normalfont}
     		& \th@TezYoneticisiUniv  &  \\
     		\ifthenelse{\equal{\th@esdanisman}{}}{}{   &  &  \\
     			&  &  \\
-    			\bf{E\c{s} Dan\i \c{s}man\hspace*{25pt}\hfill:}& \bf{\th@esdanisman} & 
+    			\bf{E\c{s} Dan\i \c{s}man\hspace*{5pt}\hfill:}& \bf{\th@esdanisman} & 
     			\\% Matching to the word template - SBÖ
     			& \th@esdanismanuniv  &  \\}
     		&  &  \\
@@ -1102,8 +1129,13 @@ LİSTESİ\fi\normalfont}
     \makeatother
 	\begin{textblock*}{\textwidth}[0,0](25mm,265.5mm)
 	\centering
+	\if@Ingilizce
 	(THE REPORT NUMBER, PERIOD AND YEAR MUST BE WRITTEN)\\
 	\nth{\ReportNumber} \th@titleFtSz REPORT -- \TarihBuyuk \\
+	\else
+	(RAPOR NUMARASI, DÖNEMİ VE YILI YAZILMALIDIR)\\
+	\ReportNumber. \th@titleFtSz RAPOR -- \TarihBuyuk \\ % Turkish ordinal: "1." instead of "1st"
+	\fi
 	 \end{textblock*}
 	\newpage
 %\vspace*{\fill}
@@ -1179,6 +1211,7 @@ LİSTESİ\fi\normalfont}
     \newpage
     \singlespacing
     \setcounter{chapter}{#1}
+    \renewcommand{\theHchapter}{A\arabic{chapter}} % Unique PDF anchors, so appendix chapters/equations do not repeat those of the main chapters
     \setcounter{section}{0}
 	%\renewcommand{\theequation}{{\bf A.\arabic{equation}}} 			% Removed - SBÖ
 	\renewcommand{\theequation}{{\bf \thechapter.\arabic{equation}}}
@@ -1229,15 +1262,14 @@ LİSTESİ\fi\normalfont}
 %========================================= ALL PAGES CALLED ========================================== - SBÖ
 \newcommand{\th@MakeThesisPrologue}{
     \thispagestyle{empty}
-    \fontfamily{ptm}
+    \fontfamily{qtm}
     \selectfont
     \pagenumbering{roman}								
-    \renewcommand*{\thepage}{\small{\roman{page}}}  	% Page number font size set to 11 pt for roman pages - SBÖ
+    \renewcommand*{\thepage}{\normalsize{\roman{page}}}  	% Page number font size set to 12 pt (= normalsize, same as the body text) for roman pages - SBÖ
     \th@Kapak
     \fontfamily{cmr}
     \selectfont
-    \setcounter{page}{\if@Ingilizce \if@Onluarkali 2 \else 3 \fi \else 
-       \if@Onluarkali 3 \else 2 \fi \fi}
+    \setcounter{page}{\if@Onluarkali 2 \else 3 \fi} % Same in English and Turkish: both versions have the same front pages
     \singlespacing
 	\renewcommand{\ttdefault}{pcr}   % MS Times fontu için
 	\normalfont\selectfont	      	 % MS Times fontu için
@@ -1264,7 +1296,12 @@ LİSTESİ\fi\normalfont}
     \th@OldBeginDocument
     \th@MakeThesisPrologue
     \pagenumbering{arabic}
-    \renewcommand*{\thepage}{\small{\arabic{page}}} % Page number font size set to 11 pt = small - SBÖ
+    \renewcommand*{\thepage}{\normalsize{\arabic{page}}} % Page number font size set to 12 pt = normalsize (same as the body text) - SBÖ
 }
+
+%=================================== TURKISH HYPHENATION PATTERNS ===================================
+% Without a language package the Turkish text would be hyphenated with the default (English) patterns. In the Turkish
+% version, use the Turkish patterns (and Turkish hyphenation minimums). The hyphenation penalties set above still apply.
+\AtBeginDocument{\if@Ingilizce\else\ifx\l@turkish\@undefined\else\language=\l@turkish \lefthyphenmin=2 \righthyphenmin=2 \fi\fi}
 
 \endinput

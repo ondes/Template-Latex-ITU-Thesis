@@ -1,14 +1,58 @@
 # Istanbul Technical University - LaTeX Thesis Template (İstanbul Teknik Üniversitesi (İTÜ) - LaTeX Tez Şablonu)
 
-This repo includes the following documents from [ITU Graduate School of Science Engineering & Technology Website](http://www.fbe.itu.edu.tr/en/current-students/masters-degree/documents) in LaTeX format:
+This repo is unofficial! However,...
 
-- [ITU Graduate Thesis Template](https://github.com/ondes/Template-Latex-ITU-Thesis/tree/master/Template-Thesis)
-- [ITU Graduate Thesis Proposal Template](https://github.com/ondes/Template-Latex-ITU-Thesis/tree/master/Template-Thesis-Proposal)
-- [ITU Graduate Thesis Progress Report Template](https://github.com/ondes/Template-Latex-ITU-Thesis/tree/master/Template-Thesis-ProgressReport)
+This repo contains an updated version of the ITU LaTeX Thesis Template from the [ITU Graduate School Website](https://lee.itu.edu.tr/ogrenciler/belgeler).
 
-Also, [Graduation Project Interim Report Template](https://github.com/ondes/Template-Latex-ITU-Thesis/tree/master/Template-GraduationProject-InterimReport) prepared by [Dr. Salih Baris Ozturk](https://github.com/SBarisOzturk) is added.
+Volunteer contributors maintain this repository.
 
-## Useful Links & Tools:
+Contributions are welcome!
+
+Unofficial status: this is a community project, not an ITU publication. Always check the current rules and documents on the [ITU Graduate School website](https://lee.itu.edu.tr/ogrenciler/belgeler) before you submit.
+
+## What is in this repository
+
+| Folder | Purpose | Main file |
+|---|---|---|
+| `Template-Thesis` | Master's thesis / doctoral dissertation, original ITU template (English and Turkish) | `thesis.tex` |
+| `Template-Thesis-V2` | Thesis template with natbib, author-year or numbered citations and DOIs in references | `tez.tex` |
+| `Template-Thesis-Proposal` | Thesis proposal | `thesisprop.tex` |
+| `Template-Thesis-ProgressReport` | Thesis progress report | `thesisprog.tex` |
+| `Template-GraduationProject-InterimReport` | Graduation project interim report | `interimreport.tex` |
+| `folder_summary.pdf` | Two-page overview of all the folders above | |
+
+Each folder contains ready-to-read sample PDFs, in English and in Turkish (files ending in `_tr.pdf`).
+
+## What has changed since Version 2 was introduced
+
+- **Turkish version:** the Turkish and English versions were checked item by item in the templates (footnotes, equations, code listings, figures, abstracts, acknowledgments, headers and footers, spine pages, appendices, contents, and the lists of abbreviations, symbols, figures, tables and references). Turkish hyphenation patterns are loaded in the Turkish version, and "(continued)" in continued-table captions is translated.
+- **Language-dependent text:** a `\trentext{TR}{EN}` helper chooses the text for the selected language. It is used for sample content such as the dedication, the profession samples, the appendix titles and the summary-order sentence.
+- **Report templates:** the Proposal, Progress Report and Interim Report received the same Turkish fixes, and their build warnings were removed.
+- **Fonts and page numbers:** the text font is TeX Gyre Termes as a Times replacement, and page numbers are set to 12 pt in the report templates and in Template-Thesis.
+- **Proposal and Progress Report:** checked against the current LEE forms. The cover shows "Graduate School" (new `lisansustu` class option; the old `fenbilimleri` option still works), the contents page is headed "CONTENTS", and the Proposal has its own "Unique Aspect" chapter.
+- **Landscape pages:** in the Proposal, Progress Report and Interim Report they are now flagged in the PDF, so a PDF viewer shows them upright. Printed on portrait paper, they are read by turning the sheet to the right. Their page numbers sit at the same distance from the bottom as on portrait pages, and the content is centred.
+- **Page numbers and CV:** in Template-Thesis-V2 the page numbers are 1.5 cm above the bottom of the page, as in the other templates, and the CV in Template-Thesis no longer has a photo or personal data.
+- **Samples:** the sample bibliography entries were corrected (for example, entry types and punctuation), Turkish university names are used in the sample jury data, and the sample PDFs and the folder summary were rebuilt.
+- **Tooling:** a VS Code LaTeX Workshop build setup is included in `.vscode`.
+
+## Quick start
+
+1. Pick a folder from the table above and open its main `.tex` file.
+2. Choose the options in `\documentclass[...]`, for example `ingilizce` or `turkce` for the language, and `onluarkali` (two-sided) or `tekyonlu` (one-sided). The comments at the top of the main file list all options.
+3. Build with `pdflatex`, then `bibtex`, then `pdflatex` twice.
+4. Edit the main file and the chapter files, and replace the sample text with your own.
+
+
+## Version 2 of the thesis template has introduced new capabilities and improvements.
+
+1. Natbib citation. (\citet, \citep, \cite)
+2. Authoryear and numbered citation (itubib_name.bst and itubib_num.bst)
+3. DOI in references.
+4. Cleanup of redundant packages and definitions.
+5. Improvements, fixes and cleanup in itutez class file.
+6. Try and see!
+
+### Useful Links & Tools:
 
 - LaTeX: <https://www.latex-project.org/get/>
 
@@ -20,21 +64,21 @@ Also, [Graduation Project Interim Report Template](https://github.com/ondes/Temp
 
 Useful especially for literature review.
 
-- Inkscape: <https://inkscape.org/release/inkscape-1.0/>
+- Inkscape: <https://inkscape.org/release/>
 
-Inkscape is a free & open source vector graphics editor for GNU/Linux, Windows and MacOS X.
+Inkscape is a free & open source vector graphics editor for GNU/Linux, Windows and macOS X.
 
 - TexText: <https://textext.github.io/textext> || <https://inkscape.org/~jcwinkler/%E2%98%85textext>
 
-TexText 1.0 is an extension providing the possibility to add and re-edit LaTeX/ XeLaTeX/ LuaLaTeX generated SVG elements to Inkscape drawing.
+TexText 1.0 is an extension that allows adding and re-editing LaTeX/XeLaTeX/LuaLaTeX-generated SVG elements to Inkscape drawings.
 
 - GIMP: <https://www.gimp.org/>
 
-GNU Image Manipulation Program (GIMP) is a free & open source image editor with sophisticated tools for graphic designers, photographers, illustrators, and scientists.
+GNU Image Manipulation Program (GIMP) is a free & open-source image editor with sophisticated tools for graphic designers, photographers, illustrators, and scientists.
 
 - Mathpix Snip: <https://mathpix.com/>
 
-It convert equation from screenshots to LaTeX code.
+It converts equations from screenshots to LaTeX code.
 
 - GeoGebra Math Apps: <https://www.geogebra.org>
 
@@ -45,8 +89,6 @@ It convert equation from screenshots to LaTeX code.
 - Tables Generator: <https://tablesgenerator.com/>
 
 Highly recommended for LaTeX and Markdown.
-
-
 
 ### MATLAB Tools:
 
@@ -59,3 +101,37 @@ Highly recommended for LaTeX and Markdown.
 - GRABIT: <https://www.mathworks.com/matlabcentral/fileexchange/7173-grabit>
 
 Extract data points from an image file.
+
+## More tools
+
+### Free online LaTeX editors (no installation):
+
+- Overleaf: <https://www.overleaf.com> (the free plan limits compile time and collaborators)
+
+- TeXPage: <https://www.texpage.com> (the free plan limits compile time and collaborators)
+
+- LaTeX.to: <https://latex.to> (no paid plan; no login needed)
+
+- TeXlyre: <https://texlyre.github.io/texlyre/> (open source; keeps projects in the browser)
+
+Upload the whole template folder, set the main file (for example, `tez.tex` in `Template-Thesis-V2`) and compile with pdfLaTeX. Check that your editor compiles the template without errors, and keep a local copy of your project.
+
+### Editors:
+
+- VS Code with the LaTeX Workshop extension: <https://code.visualstudio.com/> (a build setup is in `.vscode`)
+
+### Reference managers:
+
+- Zotero: <https://www.zotero.org/>
+
+- JabRef: <https://www.jabref.org/>
+
+### Figures:
+
+- TikZ and PGFPlots: <https://ctan.org/pkg/pgf> and <https://ctan.org/pkg/pgfplots>
+
+- Python matplotlib: <https://matplotlib.org/> (save figures as PDF with `savefig` for sharp vector graphics)
+
+## Contributing
+
+Open an issue or a pull request. When you change a template, please keep the Turkish and English versions in sync and rebuild the sample PDFs.

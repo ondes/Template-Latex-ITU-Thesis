@@ -62,89 +62,79 @@ Stet clita kasd gub rgren, no sea takimata sanctus est Lorem ipsum dolor sit ame
 
 Stet clita kasd gub rgren, no sea takimata sanctus est Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut lab ore sit et dolore magna. 
 
-%\newpage
-%\clearpage
-%\begin{landscape}
-%\thispagestyle{empty}
-% Gantt Chart Example - SBÖ
+% Gantt chart: pgfgantt, restyled (colour-coded work packages, progress bars, milestones, "today" line, dependency arrows).
+% Edit the dates (month numbers 1-36), task names and progress values; the style settings below can stay as they are.
+\definecolor{ganttA}{HTML}{2F6DA3} % work package 1
+\definecolor{ganttB}{HTML}{2A9D8F} % work package 2
+\definecolor{ganttC}{HTML}{E08A1E} % work package 3
 
-\newganttchartelement*{mymilestone}{
-	mymilestone/.style={
-		shape=isosceles triangle,
-		inner sep=0pt,
-		draw=cyan,
-		top color=white,
-		bottom color=cyan!50
-	},
-	mymilestone incomplete/.style={
-		/pgfgantt/mymilestone,
-		draw=yellow,
-		bottom color=yellow!50
-	},
-	mymilestone label font=\slshape,
-	mymilestone left shift=0pt,
-	mymilestone right shift=0pt
+\ganttset{
+	% layout
+	x unit=0.48cm, y unit title=0.6cm, y unit chart=0.62cm,
+	canvas/.append style={draw=black!25, fill=none},
+	vgrid={*{11}{draw=black!8}, black!35},
+	% title rows
+	title/.append style={draw=white, fill=black!10, font=\small\bfseries},
+	title label font=\small, title height=1,
+	% bars, groups, milestones
+	bar/.append style={draw=black!50, rounded corners=1.2pt},
+	bar label font=\small, bar label node/.append style={text width=5.6cm, align=right},
+	group/.append style={draw=black!60, fill=black!45},
+	group label font=\small\bfseries, group label node/.append style={text width=5.6cm, align=right},
+	group peaks tip position=0,
+	milestone/.append style={draw=black!70, fill=red!70!black, shape=diamond, inner sep=0pt},
+	milestone label font=\small\itshape, milestone label node/.append style={right=2pt},
+	link/.style={-latex, black!55, thick},
+	progress label text={},
+	% one style per work package
+	wpA/.style={bar/.append style={fill=ganttA, draw=ganttA!70!black}, bar incomplete/.append style={fill=ganttA!25, draw=ganttA}, group/.append style={fill=ganttA, draw=ganttA!70!black}},
+	wpB/.style={bar/.append style={fill=ganttB, draw=ganttB!70!black}, bar incomplete/.append style={fill=ganttB!25, draw=ganttB}, group/.append style={fill=ganttB, draw=ganttB!70!black}},
+	wpC/.style={bar/.append style={fill=ganttC, draw=ganttC!70!black}, bar incomplete/.append style={fill=ganttC!25, draw=ganttC}, group/.append style={fill=ganttC, draw=ganttC!70!black}},
 }
 
-\newgantttimeslotformat{stardate}{%
-	\def\decomposestardate##1.##2\relax{%
-		\def\stardateyear{##1}\def\stardateday{##2}%
-	}%
-	\decomposestardate#1\relax%
-	\pgfcalendardatetojulian{\stardateyear-01-01}{#2}%
-	\advance#2 by-1\relax%
-	\advance#2 by\stardateday\relax%
-}
-
-	%\hspace*{10mm}
-	
-\begin{sidewaysfigure}
-	\hspace*{20mm}
-	\begin{ganttchart}[vgrid, hgrid]{1}{36}
-		\gantttitle{2020}{12} 
-		\gantttitle{2021}{12}
-		\gantttitle{2022}{12}\\
-		\gantttitlelist{1,...,36}{1}\\
-		%First Group
-		\ganttgroup{Group 1}{1}{12} \\
-		\ganttbar{Task 1}{1}{3} \\
-		\ganttbar{Task 2}{4}{10} \\
-		\ganttbar{Task 3}{9}{12}\\
-		%\ganttlink{elem0}{elem1}
-		\ganttlink{elem1}{elem2}
-		\ganttlink{elem2}{elem3}
-		%\ganttmilestone{Milestone 1}{11}
-		%Second Group
-		\ganttgroup{Group 2}{13}{24} \\
-		\ganttbar{Task 1}{13}{18} \\
-		\ganttbar{Task 2}{18}{21} \\
-		\ganttbar{Task 3}{22}{24}\\
-		%\ganttlink{elem4}{elem5}
-		\ganttlink{elem5}{elem6}
-		\ganttlink{elem6}{elem7}
-		%\ganttmilestone{Milestone 1}{11}
-		%Third Group
-		\ganttgroup{Group 3}{25}{36} \\
-		\ganttbar{Task 1}{25}{28} \\
-		\ganttbar{Task 2}{28}{32} \\
-		\ganttbar{Task 3}{32}{36}
-		%\ganttlink{elem8}{elem9}
-		\ganttlink{elem9}{elem10}
-		\ganttlink{elem10}{elem11}
-		%\ganttmilestone{Milestone 1}{11}
-		\node[fill=white,draw=none] at ([xshift=-55mm, yshift=2.25mm]current bounding box.north){THESIS TIME SCHEDULE};
-		\node[fill=white,draw=none] at ([xshift=8.2mm, yshift=65mm]current bounding box.west){\small\bf Work};
-		\node[fill=white,draw=none] at ([xshift=8.2mm, yshift=60mm]current bounding box.west){\small\bf Package};
-		\node[fill=white,draw=none] at ([xshift=8.2mm, yshift=55mm]current bounding box.west){\small\bf Name/};
-		\node[fill=white,draw=none] at ([xshift=8.2mm, yshift=50mm]current bounding box.west){\small\bf Definition};	
+% Landscape page facing to the right like the other landscape pages (the sideways environment turns the other way on even pages).
+\begin{landscape}
+	\thispagestyle{empty} % page number is set below, on the short side of the sheet
+	\vspace*{5mm}
+	\begin{center}
+	\hspace*{-7.7mm}% centres row labels + grid together (the label column is wider than the right-hand overhang)
+	\begin{ganttchart}[vgrid, hgrid, hgrid style/.style={draw=black!10, line width=.2pt}]{1}{36}
+		\gantttitle[title/.append style={fill=none, text=black}, title label font=\normalsize\bfseries]{\trentext{TEZ ZAMAN ÇİZELGESİ}{THESIS TIME SCHEDULE}}{36} \\
+		\gantttitle[title/.append style={fill=ganttA, text=white}]{2020}{12}
+		\gantttitle[title/.append style={fill=ganttB, text=white}]{2021}{12}
+		\gantttitle[title/.append style={fill=ganttC, text=white}]{2022}{12} \\
+		\gantttitlelist[title/.append style={font=\scriptsize, fill=ganttA!22}]{1,...,12}{1}
+		\gantttitlelist[title/.append style={font=\scriptsize, fill=ganttB!22}]{13,...,24}{1}
+		\gantttitlelist[title/.append style={font=\scriptsize, fill=ganttC!22}]{25,...,36}{1} \\
+		%--- Work package 1 -------------------------------------------------------
+		\ganttgroup[wpA, name=g1]{\trentext{İş Paketi 1: Literatür}{WP1: Literature review}}{1}{12} \\
+		\ganttbar[wpA, progress=100, name=t11]{\trentext{Görev 1.1}{Task 1.1}}{1}{3} \\
+		\ganttbar[wpA, progress=100, name=t12]{\trentext{Görev 1.2}{Task 1.2}}{4}{10} \\
+		\ganttbar[wpA, progress=100, name=t13]{\trentext{Görev 1.3}{Task 1.3}}{9}{12} \\
+		\ganttmilestone[name=m1]{\trentext{Kilometre taşı 1}{Milestone 1}}{12} \\
+		%--- Work package 2 -------------------------------------------------------
+		\ganttgroup[wpB, name=g2]{\trentext{İş Paketi 2: Model}{WP2: Model development}}{13}{24} \\
+		\ganttbar[wpB, progress=70, name=t21]{\trentext{Görev 2.1}{Task 2.1}}{13}{18} \\
+		\ganttbar[wpB, progress=30, name=t22]{\trentext{Görev 2.2}{Task 2.2}}{18}{21} \\
+		\ganttbar[wpB, progress=0, name=t23]{\trentext{Görev 2.3}{Task 2.3}}{22}{24} \\
+		\ganttmilestone[name=m2]{\trentext{Kilometre taşı 2}{Milestone 2}}{24} \\
+		%--- Work package 3 -------------------------------------------------------
+		\ganttgroup[wpC, name=g3]{\trentext{İş Paketi 3: Deney, yazım}{WP3: Experiments, writing}}{25}{36} \\
+		\ganttbar[wpC, progress=0, name=t31]{\trentext{Görev 3.1}{Task 3.1}}{25}{28} \\
+		\ganttbar[wpC, progress=0, name=t32]{\trentext{Görev 3.2}{Task 3.2}}{28}{32} \\
+		\ganttbar[wpC, progress=0, name=t33]{\trentext{Görev 3.3}{Task 3.3}}{33}{36} \\
+		\ganttmilestone[name=m3]{\trentext{Tez savunması}{Thesis defense}}{36}
+		% dependencies
+		\ganttlink{t11}{t12} \ganttlink{t12}{t13} \ganttlink{t13}{m1}
+		\ganttlink{t21}{t22} \ganttlink{t22}{t23} \ganttlink{t23}{m2}
+		\ganttlink{t31}{t32} \ganttlink{t32}{t33} \ganttlink{t33}{m3}
+		% "today" marker (adjust the date)
+		\ganttvrule[vrule/.append style={red!70!black, dashed, thick}, vrule label font=\small\bfseries\color{red!70!black}]{\trentext{Bugün}{Today}}{20}
 	\end{ganttchart}
-    \vspace*{3mm}
-	\caption{Schedule of activities in three years.}
+	\vspace*{3mm}
+	\captionsetup{hypcap=false}\captionof{figure}{\trentext{Üç yıllık faaliyet çizelgesi.}{Schedule of activities in three years.}}
 	\label{Figure8.2}
-\end{sidewaysfigure}
-
-
-\newpage
-
-
-%\end{landscape}
+	\end{center}
+	% Page number: bottom-middle of the sheet, on the right-hand side of the landscape page
+	\landscapepagenumber
+\end{landscape}

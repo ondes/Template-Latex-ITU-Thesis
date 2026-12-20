@@ -1,0 +1,245 @@
+% ---------------------------------------------------------------------------- %
+%                        ITU Thesis LATEX Template                             %
+%                                                                              %
+%                               UNOFFICIAL                                     %
+%                             Version 2.1.0                                    %
+%                                                                              %
+% ---------------------------------------------------------------------------- %
+
+% ---------------------------------------------------------------------------- %
+% Prepared by ITU Informatics Institute.                                       %
+% A long time ago in a galaxy far, far away....                                %
+%                                                                              %
+% Informatics Institute, ITU Ayazaga Campus                                    %
+% Maslak-34469, İstanbul, Turkey                                               %
+% http://www.be.itu.edu.tr                                                     %
+% ---------------------------------------------------------------------------- %
+
+% ---------------------------------------------------------------------------- %
+% Fortunately volunteers contributed and updated!                              %
+% Maintainers and contributors:                                                %
+% Mithat Can Özin    : ozin@itu.edu.tr                                         %
+% E. Baris Ondes     : ondes@itu.edu.tr      OR ondesalt@pm.me                 %
+% Tamer Sener        : senerta@itu.edu.tr    OR senertam@pm.me                 %
+% Berkan Kacmaz      : kacmazb@itu.edu.tr    OR kacmazberkan0@gmail.com        %
+% S. Baris Ozturk    : ozturksb@itu.edu.tr   OR salihbaris@gmail.com           %
+% O. Ozgun Altunkaya : altunkayao@itu.edu.tr OR ozgun@pm.me                    %
+% Latest update: 28-Feb-2025                                                   %
+% ---------------------------------------------------------------------------- %
+
+% ---------------------------------------------------------------------------- %
+% Please visit the following page for the current version                      %
+% https://github.com/mozinitu/Template-Latex-ITU-Thesis                        %
+% ---------------------------------------------------------------------------- %
+
+% ---------------------------------------------------------------------------- %
+%                        DOCUMENT CLASS ARGUMENTS                              %
+% [onluarkali,tekyonlu], twoside/oneside                                       %                   
+% [turkce,ingilizce], turkish/english                                          %
+% [doktora,yukseklisans,lisans], PhD/MSc/BSc                                   %
+% [bez,dijital], hardcover/softcopy                                            %
+% [numarali,yazaryil], numbered/authoryear cite                                %
+% [lisansustu,bilisim,sosyalbilimler,avrasya,enerji], institutes               %
+% ---------------------------------------------------------------------------- %
+% Sample use:                                                                  %
+% \documentclass[onluarkali,ingilizce,doktora,bez,numarali,lisansustu]{itutez} %
+%                                                                              %
+% Other sample use:                                                            % 
+% \documentclass[tekyonlu,turkce,yukseklisans,dijital,yazaryil]{itutez}        %
+%                                                                              %
+% ---------------------------------------------------------------------------- %
+%                       TANIMLAMALAR/DEFINITIONS                               %
+% onluarkali: twoside                                                          %
+% tekyonlu: oneside                                                            %
+% turkce: turkish                                                              %
+% ingilizce: english                                                           %
+% doktora: phd                                                                 %
+% yukseklisans: masters                                                        %
+% lisans: undergraduate                                                        %
+% bez: hardcover                                                               %
+% dijital: softcopy (unofficial)                                               %
+% numarali:	numbered cite                                                      %
+% yazaryil:	authoryear cite                                                    %
+%                       INSTITUES (For grad students)                          %
+% lisansustu: graduate school                                                  %
+% bilisim: informatics                                                         %
+% sosyalbilimler: social sciences                                              %
+% avrasya: eurasia                                                             %
+% enerji: energy                                                               %
+%                       FACULTIES (For undergrads)                             %
+% ucakuzay: aeronautics & astronautics                                         %
+% elektrikelektronik: electrical and electronics                               %
+% makina: mechanical engineering                                               %
+% ---------------------------------------------------------------------------- %
+
+\documentclass[bez,onluarkali,ingilizce,yukseklisans,lisansustu]{itutez}
+
+% ---------------------------------------------------------------------------- %
+%                       USER PACKAGES (Optional)                               % 
+%----------------------------------------------------------------------------- %
+
+\usepackage{tikz} % tikz
+
+% ---------------------------------------------------------------------------- %
+%                       USER DEFINITIONS (Optional)                            %   
+%----------------------------------------------------------------------------- %
+
+\input{defs.tex}
+
+% ---------------------------------------------------------------- %
+% Pay attention to letter case. The structure is case sensitive    %
+% {Name}{SURNAME} means first letter of name is capital and that   %
+% all letters of surname are capital.                              %
+% ---------------------------------------------------------------- %
+
+% ---------------------------------------------------------------- %
+% No titles, only Name and SURNAME must be written.                %
+% ---------------------------------------------------------------- %
+
+\yazar{Name}{SURNAME} 
+\ogrencino{702082003}
+
+% ---------------------------------------------------------------- %
+% If you do not use the structure, do not delete it. Just delete   %
+% the argument. \unvan{} means title.                              %
+% ---------------------------------------------------------------- %
+
+\unvan{\trentext{(Meslek)}{(Any Profession)}}
+ 
+% ---------------------------------------------------------------- %
+% For below, the first argument for Turkish, the second is for     %
+% English.                                                         %
+% ---------------------------------------------------------------- %
+
+% ---------------------------------------------------------------- %
+% Only the first letters of words must be capital.                 %
+% ---------------------------------------------------------------- %
+
+\anabilimdali{Makina Mühendisliği Anabilim Dalı}{Department of Mechanical Engineering}
+\program{Sistem Dinamiği ve Kontrol Programı}{System Dynamics and Control Programme}
+
+% ---------------------------------------------------------------- %
+% For paperback version, the submission date to the institue.      %
+% For hardcover version, date of defense.                          %
+% ---------------------------------------------------------------- %
+
+\tarih{TEZİN SAVUNULDUĞU AY YIL}{MONTH YEAR OF DEFENSE}
+\tarihkucuk{Tezin savunulduğu ay yıl}{Month year of defense}
+
+% ---------------------------------------------------------------- %
+% Thesis advisor, title, thesis submission date, defense date      %
+% ---------------------------------------------------------------- %
+
+\danisman{Doç. Dr. Name SURNAME}{İstanbul Teknik Üniversitesi}   
+
+\advisor{Assoc. Prof. Dr. Name SURNAME}{İstanbul Teknik Üniversitesi}   
+
+\baslik{TEZ BAŞLIĞI BURAYA GELİR GEREKLİ İSE İKİNCİ SATIR GEREKLİ İSE ÜÇÜNCÜ SATIR, ÜÇ SATIRA SIĞDIRINIZ}
+
+\baslikcilt{TEZ BAŞLIĞI BURAYA GELİR}
+{GEREKLİ İSE İKİNCİ SATIR}
+{GEREKLİ İSE ÜÇÜNCÜ SATIR, ÜÇ SATIRA SIĞDIRINIZ}
+
+\title{THESIS TITLE HERE SECOND LINE IF NECESSARY THIRD LINE IF NECESSARY FIT TITLE IN THREE LINES}
+
+\titlecover{THESIS TITLE HERE}
+{SECOND LINE IF NECESSARY}
+{THIRD LINE IF NECESSARY, FIT TITLE IN THREE LINES}
+
+% ---------------------------------------------------------------- %
+% The date of submission of the paperback to the institue.	       %
+% The date of defense.                                             %
+% ---------------------------------------------------------------- %
+
+\tezteslimtarih{22 Eylül 2024}{22 September 2024} 
+
+\tezsavunmatarih{21 Aralık 2024}{21 December 2024}
+
+% ---------------------------------------------------------------- %
+% Coadvisor and jury information. If you do not use all items,     %
+% leave the corresponding arguments blank such as                  %
+% Current template requires turkish and english inner cover.       %
+% \esdanismani{}{}                                                 %
+% \juriDort{}{}                                                    %
+% ---------------------------------------------------------------- %
+
+%\esdanisman{Dr. Öğretim Üyesi Name SURNAME}{İstanbul Teknik Üniversitesi}    
+\esdanisman{}{}    
+
+%\coadvisor{Assist. Prof. Dr. Name SURNAME}{İstanbul Teknik Üniversitesi}   
+\coadvisor{}{} 
+
+\juriBir{Prof. Dr. Name SURNAME}{Yıldız Teknik Üniversitesi}
+
+\juriIki{Prof. Dr. Name SURNAME}{Boğaziçi Üniversitesi}
+
+\juriUc{Prof. Dr. Name SURNAME}{Gebze Yüksek Teknoloji Enstitüsü}
+
+\juriDort{Prof. Dr. Name SURNAME}{Şişli Etfal Eğitim Hastanesi}
+
+\juriBes{Prof. Dr. Name SURNAME}{Bilkent Üniversitesi}
+
+% ---------------------------------------------------------------- %
+% For dedication page. Leave the argument blank if not used.       %
+% ---------------------------------------------------------------- %
+
+\ithaf{\trentext{Eşime ve çocuklarıma,}{To my spouse and children,}}
+
+% ---------------------------------------------------------------- %
+% Form the below files                                             %
+% ---------------------------------------------------------------- %
+
+\onsoz{\input{onsoz.tex}}
+\kisaltmalar{\input{kisaltmalar.tex}}
+\semboller{\input{semboller.tex}}
+\ozet{\input{ozet.tex}}              
+\summary{\input{summary.tex}} 
+\ozgecmis{\input{ozgecmis.tex}}
+
+% ---------------------------------------------------------------- %
+% Document Beginning                                               %
+% ---------------------------------------------------------------- %
+
+\begin{document}
+
+% ---------------------------------------------------------------- %
+% Also form the below files. All corresponding inputs should point %
+% to a file. User Chapters                                         %
+% ---------------------------------------------------------------- %
+
+\input{ch1.tex}
+\input{ch2.tex}
+\input{ch3.tex}
+\input{ch4.tex}
+\input{ch5.tex}
+\input{ch6.tex}
+
+% ---------------------------------------------------------------- %
+% Form tez.bib to contain your references in bibtex format         %
+% use \citet, \citep, \cite commands for citing your references    %
+% Please check itubib_name.bst, itubib_num.bst                     %
+% ---------------------------------------------------------------- %
+%\bibliographystyle{itubib_num} % aready defined in cls file
+%\bibliographystyle{itubib_name} % aready defined in cls file
+
+\bibliography{tez}
+
+% ---------------------------------------------------------------- %
+% Appendix files.                                                  %
+% eklerkapak is the appendix title page.                           %
+% eklerbolum forms and appendix of  chapters.                      %
+% Comment or remove if not required.                               %
+% ---------------------------------------------------------------- %
+
+\eklerkapak{\input{eklerkapak.tex}}
+\eklerbolum{\input{ekler.tex}}
+
+% ---------------------------------------------------------------- %
+% The document ends                                                %
+% ---------------------------------------------------------------- %
+
+\end{document}                      
+
+% ---------------------------------------------------------------- %
+% About this template: ozin@itu.edu.tr                             %
+% ---------------------------------------------------------------- %

@@ -15,8 +15,15 @@
 
 %====================================== ITU NEW PACKAGES INCLUDED ======================================
 \usepackage{color}
-\usepackage{times}
-\usepackage{amssymb,amsmath,mathptmx,amsbsy,bm}
+\usepackage{tgtermes}
+\usepackage[bottom,multiple]{footmisc} 	% Add hang to align to the left - SBÖ (bottom,flushmargin)
+                                 % Load before ragged2e, which also loads footmisc (keeps footnotes as they were)
+%\usepackage{ragged2e}
+\usepackage[document]{ragged2e} % Justfying the text - SBÖ. Load before amsmath and wrapfig: they extend
+                                 % the box settings ragged2e replaces, so loading it later drops their additions
+\usepackage{amsmath}
+\usepackage{newtxmath}          % Times math font, incl. symbols and AMS fonts (replaces mathptmx and amssymb)
+\usepackage{amsbsy,bm}
 \usepackage{caption}            
 %\usepackage{floatflt}
 %\usepackage[dvipdfm]{graphicx}
@@ -25,22 +32,20 @@
 \usepackage{epsfig}
 \usepackage{enumerate}
 \usepackage{rotating}
+\usepackage{needspace}
 \usepackage{multirow} 					% Multirow in tables
 %\usepackage{subfigure}                 % This is obsolete, therefore use subcaption package instead - SBÖ
 \usepackage{colortbl}
 \usepackage{pstricks}
 \usepackage{pst-plot}
 \usepackage{cite}
-\usepackage{latexsym}
 %\usepackage{subeqn}
 %\usepackage{hyperref}
 \usepackage{hyperref}\hypersetup{hidelinks} % The line is added for hiding the links in document.
 %\usepackage{url}
-\usepackage{fixltx2e} 		% Bu paketi sembollerde text ler için subscript yazmakta yardımcı olması için ekliyoruz.
 %\usepackage{ulem} 			% That does destroy Dedication and Bibliography (Use the below version xpatch) - SBÖ 
 \usepackage{xpatch} 		% Added for TOC dot flush to the page number - SBÖ
 \usepackage[normalem]{ulem} % For special underline tricks at the top of kapak pages - SBÖ 
-\usepackage[bottom,multiple]{footmisc} 	% Add hang to align to the left - SBÖ (bottom,flushmargin)
 %\usepackage{fnpos} 					% Another footnote position package - SBÖ
 \setlength{\skip\footins}{1cm} 			% Placement of the last text from the top of the Footnote - SBÖ
 %\setlength{\skip\footins}{1\baselineskip}
@@ -66,8 +71,6 @@
 \usepackage{longtable} 			% Include long tables in the text spreading more than one page - SBÖ
 \usepackage{hhline} 			% If desired to eliminate hline in tables - SBÖ
 \usepackage{siunitx}
-%\usepackage{ragged2e}
-\usepackage[document]{ragged2e} % Justfying the text - SBÖ
 \usepackage{tabularx} 
 \usepackage{pgfgantt} 			% Gantt Chart package for thesis time schedule - SBÖ
 %\usepackage{subcaption} % Make subfigure as Figure 1.1a style - SBÖ

@@ -15,8 +15,10 @@
 
 %====================================== ITU NEW PACKAGES INCLUDED ======================================
 \usepackage{color}
-\usepackage{times}
-\usepackage{amssymb,amsmath,mathptmx,amsbsy,bm}
+\usepackage{tgtermes}
+\usepackage{amsmath}
+\usepackage{newtxmath}          % Times math font, incl. symbols and AMS fonts (replaces mathptmx and amssymb)
+\usepackage{amsbsy,bm}
 \usepackage{caption}            
 %\usepackage{floatflt}
 %\usepackage[dvipdfm]{graphicx}
@@ -31,12 +33,13 @@
 \usepackage{pstricks}
 \usepackage{pst-plot}
 \usepackage{cite}
-\usepackage{latexsym}
 %\usepackage{subeqn}
 %\usepackage{hyperref}
 \usepackage{hyperref}\hypersetup{hidelinks} % The line is added for hiding the links in document.
+% Unique PDF page anchors: the (unnumbered) cover pages are counted A, B, C, ... so their anchors differ from the roman
+% front matter and the arabic body. Otherwise hyperref names them alike (page.1, ...) and pdfTeX warns about duplicates.
+\hypersetup{plainpages=false}\AtBeginDocument{\pagenumbering{Alph}}
 %\usepackage{url}
-\usepackage{fixltx2e} % Bu paketi sembollerde text ler için subscript yazmakta yardımcı olması için ekliyoruz.
 %\usepackage{ulem} 			% That does destroy Dedication and Bibliography (Use the below version xpatch) - SBÖ 
 \usepackage{xpatch} 		% Added for TOC dot flush to the page number - SBÖ
 \usepackage[normalem]{ulem} % For special underline tricks at the top of kapak pages - SBÖ 

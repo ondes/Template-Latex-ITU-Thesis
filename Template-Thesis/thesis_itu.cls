@@ -219,6 +219,8 @@
   \th@StoreIn{\th@Programme}{#2}
 }
 
+% \trentext{Turkish text}{English text}: language-dependent text (Turkish version / English version), e.g. \ithaf{\trentext{Aileme,}{To my family,}}
+\newcommand*{\trentext}[2]{\if@Ingilizce #2\else #1\fi}
 \newcommand*{\ithaf}[1]{\th@StoreIn{\th@Ithaf}{#1}}
 
 \newcommand*{\unvan}[1]{\th@StoreIn{\th@Unvan}{#1}}
@@ -279,7 +281,7 @@
 \newcommand*{\th@titleFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont}             %% Title Font Boyutu
 \newcommand*{\th@titleAnaBilimDaliFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont} %% Anabilimdalı Font Boyutu
 \newcommand*{\th@DestekFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont}            %% Destek Font Boyutu
-\newcommand*{\th@HdFnt}{\fontfamily{ptm}\selectfont\bfseries}                       %% Başlıklar Kalın (Bold) olacak
+\newcommand*{\th@HdFnt}{\fontfamily{qtm}\selectfont\bfseries}                       %% Başlıklar Kalın (Bold) olacak
 \newcommand*{\th@ChSz}{\normalsize\fontsize{12}{12}\selectfont}                     %% Chapter Font Boyutu 
 \newcommand*{\th@ScSz}{\normalsize\fontsize{12}{12}\selectfont}                     %% Section Font Boyutu
 
@@ -386,6 +388,7 @@
 %====================================== BIBTEX ICIN TANIMLAMALAR =====================================
 \if@Ingilizce
   \def\baglac{and}
+  \def\continuedname{(continued)}
   \def\etal{et~al.}
   \def\duzenciler{editors}
   \def\duzenci{editor}
@@ -403,15 +406,16 @@
   \def\doktoratezi{Ph.D. Dissertation}
 \else
   \def\baglac{ve}
-  \def\etal{ve diğerleri}
-  \def\duzenciler{(düzenleyenler)}
-  \def\duzenci{(düzenleyen)}
+  \def\continuedname{(devam)}
+  \def\etal{vd.}
+  \def\duzenciler{(Dzl.)}
+  \def\duzenci{(Dzl.)}
   \def\duzenleyen{düzenleyen}
-  \def\surum{sürüm}
+  \def\surum{bs.}
   \def\cilt{cilt}
   \def\kisasayi{sayı}
   \def\sayi{sayı}
-  \def\ssayfa{s.}
+  \def\ssayfa{ss.}
   \def\sayfa{s.}
   \def\bolum{bölüm}
   \def\teknikrapor{Teknik Rapor}
@@ -442,8 +446,8 @@
         \setlength{\oddsidemargin}{14.6mm}      %% Sayfa Solu = 1 in (25.4 mm) + 14.6mm = 40 mm %% [A4 297mm X 210mm] - SBÖ
         \setlength{\evensidemargin}{-0.4mm}     %% Sayfa Solu = 1 in (25.4 mm) - 0.4mm = 25 mm - SBÖ
         %\setlength{\topmargin}{-3.0mm}   
-        \setlength{\topmargin}{0mm}             %% To set the bottom text not to be less than 25mm from the bottom - SBÖ  
-        \setlength{\headheight}{0mm}         	%% Sayfa Başlığı (Numarası) = 0 mm
+        \setlength{\topmargin}{-14.5pt}        %% 0mm minus \headheight, so the text block stays where it was - fancyhdr needs \headheight >= 14.5pt
+        \setlength{\headheight}{14.5pt}     	%% Sayfa Başlığı (Numarası) - fancyhdr needs at least 14.5pt (balanced by \topmargin)
         \setlength{\headsep}{0mm}               %% Sayfa Başlığı ile Sayfa Metni Arası Boşluk
         \setlength{\textheight}{247mm}          %% Sayfa Metni Yüksekliği = 297mm - 25mm - 25mm = 247mm - SBÖ     
         \setlength{\textwidth}{145mm}           %% Sayfa Metni Genişliği = 210mm - 25mm - 40mm = 145mm
@@ -488,24 +492,24 @@
 \newcommand*{\th@DoChapCenter}{}
 \newcommand*{\th@ChapHead}[1]{\protect\th@ChapterStyle \protect\th@DoChapCenter #1}
 
-\newcommand*{\chapternameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce CHAPTER\else BÖLÜM\fi\normalfont}
-\newcommand*{\contentsnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce TABLE OF CONTENTS\else
+\newcommand*{\chapternameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce CHAPTER\else BÖLÜM\fi\normalfont}
+\newcommand*{\contentsnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce TABLE OF CONTENTS\else
 İÇİNDEKİLER\fi\normalfont}
-\newcommand*{\listtablenameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce LIST OF TABLES\else ÇİZELGE
+\newcommand*{\listtablenameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce LIST OF TABLES\else ÇİZELGE
 LİSTESİ\fi\normalfont}
-\newcommand*{\listfigurenameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce LIST OF FIGURES\else ŞEKİL
+\newcommand*{\listfigurenameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce LIST OF FIGURES\else ŞEKİL
 LİSTESİ\fi\normalfont}
-\newcommand*{\abstractnameToC}{\fontfamily{ptm}\normalsize\selectfont SUMMARY\normalfont}
-\newcommand*{\onaynameToC}{\fontfamily{ptm}\normalsize\selectfont KABUL VE ONAY\normalfont}
-\newcommand*{\ozetnameToC}{\fontfamily{ptm}\normalsize\selectfont ÖZET\normalfont}
-\newcommand*{\onsoznameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce FOREWORD\else ÖNSÖZ\fi\normalfont}
-\newcommand*{\ozgecmisnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce CURRICULUM VITAE\else
+\newcommand*{\abstractnameToC}{\fontfamily{qtm}\normalsize\selectfont SUMMARY\normalfont}
+\newcommand*{\onaynameToC}{\fontfamily{qtm}\normalsize\selectfont KABUL VE ONAY\normalfont}
+\newcommand*{\ozetnameToC}{\fontfamily{qtm}\normalsize\selectfont ÖZET\normalfont}
+\newcommand*{\onsoznameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce FOREWORD\else ÖNSÖZ\fi\normalfont}
+\newcommand*{\ozgecmisnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce CURRICULUM VITAE\else
 ÖZGEÇMİŞ\fi\normalfont}
-\newcommand*{\appendixnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce APPENDICES\else EKLER\fi\normalfont}
-\newcommand*{\symbolnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce SYMBOLS\else SEMBOLLER\fi\normalfont}
-\newcommand*{\bibnameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce REFERENCES\else KAYNAKLAR\fi\normalfont}
+\newcommand*{\appendixnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce APPENDICES\else EKLER\fi\normalfont}
+\newcommand*{\symbolnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce SYMBOLS\else SEMBOLLER\fi\normalfont}
+\newcommand*{\bibnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce REFERENCES\else KAYNAKLAR\fi\normalfont}
 \newcommand*{\symbolname}{\th@ChapHead{\if@Ingilizce SYMBOLS\else SEMBOLLER\fi}}
-\newcommand*{\kisaltmanameToC}{\fontfamily{ptm}\normalsize\selectfont \if@Ingilizce ABBREVIATIONS\else
+\newcommand*{\kisaltmanameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce ABBREVIATIONS\else
 KISALTMALAR\fi\normalfont}
 \newcommand*{\kisaltmaname}{\th@ChapHead{\if@Ingilizce ABBREVIATIONS\else KISALTMALAR\fi}} 
 
@@ -709,6 +713,7 @@ KISALTMALAR\fi\normalfont}
 \renewcommand*\l@subsection{\@tocline{2}{2.2em}{2.3em}}  		    % {2}{2.1em}{2.5em}} - SBÖ  		
 \renewcommand*\l@subsubsection{\@tocline{3}{3.3em}{3.0em}} 			
 \newcommand*\l@subsubsubsection{\@tocline{4}{4.3em}{4.9em}}         % {4}{4.4em}{4.9em}} - SBÖ
+\def\toclevel@subsubsubsection{4} % Bookmark level for hyperref
 \renewcommand*\l@table{\@lofline{1}{0em}{5.5em}}  					
 %\renewcommand*\l@figure\l@table									% Removed - SBÖ
 \renewcommand*\l@figure{\@lofline{1}{0em}{6em}}  					% {1}{0em}{5.5em}} - SBÖ
@@ -1182,7 +1187,7 @@ KISALTMALAR\fi\normalfont}
     \begin{textblock*}{\textwidth}[0,0](40mm,235mm)
 	    \centering
 	    %\th@titleFtSz\DanismanBaslik : \th@titleFtSz \th@TezYoneticisi \\
-	    \ifthenelse{\equal{\th@esdanisman}{}}{}{ \bf{Thesis Co-Advisor:} \bf{\th@esdanisman} \\}
+	    \ifthenelse{\equal{\th@esdanisman}{}}{}{ \bf{\if@Ingilizce Thesis Co-Advisor:\else Eş Danışman:\fi} \bf{\th@esdanisman} \\}
     \end{textblock*}
 	
 	\begin{textblock*}{\textwidth}[0,0](40mm,260mm)
@@ -1569,6 +1574,7 @@ KISALTMALAR\fi\normalfont}
     \newpage
     \singlespacing
     \setcounter{chapter}{#1}
+    \renewcommand{\theHchapter}{A\arabic{chapter}} % Unique PDF anchors, so appendix chapters/equations do not repeat those of the main chapters
     \setcounter{section}{0}
 	%\renewcommand{\theequation}{{\bf A.\arabic{equation}}} 			% Removed - SBÖ
 	\renewcommand{\theequation}{{\bf \thechapter.\arabic{equation}}}
@@ -1620,16 +1626,18 @@ KISALTMALAR\fi\normalfont}
 %========================================= ALL PAGES CALLED =========================================== - SBÖ
 \newcommand{\th@MakeThesisPrologue}{
     \thispagestyle{empty}
-    \fontfamily{ptm}
+    \fontfamily{qtm}
     \selectfont
     \th@Kapak
     \fontfamily{cmr}
     \selectfont
     \pagenumbering{roman}								
-    \renewcommand*{\thepage}{\small{\roman{page}}}  	% Page number font size set to 11 pt for roman pages - SBÖ
+    \renewcommand*{\thepage}{\normalsize{\roman{page}}}  	% Page number font size set to 12 pt (= normalsize, same as the body text) for roman pages - SBÖ
 %   \setcounter{page}{\if@Bez 3\else 1\fi}%{\if@Ingilizce\if@Bez 3\else 1\fi\else 1\fi}
     \setcounter{page}{\if@Ingilizce \if@Onluarkali 5 \else 3 \fi \else 
        \if@Onluarkali 3 \else 2 \fi \fi}
+    % Turkish, two-sided: the approval page and its blank back (counted iii, iv) carry no page number, so numbering shows from v, as in English
+    \if@Ingilizce\else\if@Onluarkali\cfoot{\ifnum\c@page<5 \else\thepage\fi}\fi\fi
     \singlespacing
 	\renewcommand{\ttdefault}{pcr}   % MS Times fontu için
 	\normalfont\selectfont	      	 % MS Times fontu için
@@ -1673,7 +1681,13 @@ KISALTMALAR\fi\normalfont}
     \th@MakeThesisPrologue
     %\oneandonehalf          % Seems like no need that (it is defined above) - SBÖ
     \pagenumbering{arabic}
-    \renewcommand*{\thepage}{\small{\arabic{page}}} % Page number font size set to 11 pt = small - SBÖ
+    \cfoot{\thepage} % Restore the footer (hidden for the first Turkish front-matter pages above)
+    \renewcommand*{\thepage}{\normalsize{\arabic{page}}} % Page number font size set to 12 pt = normalsize (same as the body text) - SBÖ
 }
+
+%=================================== TURKISH HYPHENATION PATTERNS ===================================
+% Without a language package the Turkish text would be hyphenated with the default (English) patterns. In the Turkish
+% version, use the Turkish patterns (and Turkish hyphenation minimums). The hyphenation penalties set above still apply.
+\AtBeginDocument{\if@Ingilizce\else\ifx\l@turkish\@undefined\else\language=\l@turkish \lefthyphenmin=2 \righthyphenmin=2 \fi\fi}
 
 \endinput
