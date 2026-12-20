@@ -142,7 +142,7 @@ Satır 15 & 37.174357 & 37.16192697 & 0.00 & 0.00 & 0.00 & 0 & 24 \\
 \begin{landscape} % the class places the page number of a landscape page
 \begin{table*}[!ht]
 {\renewcommand{\arraystretch}{1.1} % Increased row spacing
-\caption*{\textup{\textbf{\tablename~\ref{table:landscape_table1} (devamı):}} Bir satırı aşan çizelge açıklaması örneği, bir satırı aşan çizelge açıklaması örneği, bir satırı aşan çizelge açıklaması örneği, bir satırı aşan çizelge açıklaması örneği.}
+\continuedcaption{Bir satırı aşan çizelge açıklaması örneği, bir satırı aşan çizelge açıklaması örneği, bir satırı aşan çizelge açıklaması örneği, bir satırı aşan çizelge açıklaması örneği.}
 \centering
 \begin{tabular}{lccrrrrr}
 \hline
@@ -163,3 +163,75 @@ Satır 23 & 37.174357 & 37.16192697 & 0.00 & 0.00 & 0.00 & 0 & 24 \\
 \end{table*}
 \end{landscape}
 
+\subsection{Bir sayfadan uzun çizelge örneği}
+Vivamus et consectetur lectus. Phasellus at ante eu nisl blandit consectetur. Curabitur quis auctor massa, sed gravida eros ut ligula dictum pharetra (Çizelge~\ref{table:long_table}).
+
+% Bir sayfadan uzun çizelge: longtable sütun başlıklarını yineler; \continuedcaption sonraki her
+% sayfaya "Çizelge 3.4 (devamı): ..." yazar (kılavuz, bölüm 2.6.1).
+\begin{longtable}{cccc}
+\caption{Bir sayfadan uzun çizelge örneği.}
+\label{table:long_table}\\
+\hline
+Sütun A & Sütun B & Sütun C & Sütun D \\
+\hline
+\endfirsthead
+\continuedcaption{Bir sayfadan uzun çizelge örneği.}\\
+\hline
+Sütun A & Sütun B & Sütun C & Sütun D \\
+\hline
+\endhead
+\hline
+\endfoot
+Satır 1 & Satır 1 & Satır 1 & Satır 1 \\
+Satır 2 & Satır 2 & Satır 2 & Satır 2 \\
+Satır 3 & Satır 3 & Satır 3 & Satır 3 \\
+Satır 4 & Satır 4 & Satır 4 & Satır 4 \\
+Satır 5 & Satır 5 & Satır 5 & Satır 5 \\
+Satır 6 & Satır 6 & Satır 6 & Satır 6 \\
+Satır 7 & Satır 7 & Satır 7 & Satır 7 \\
+Satır 8 & Satır 8 & Satır 8 & Satır 8 \\
+Satır 9 & Satır 9 & Satır 9 & Satır 9 \\
+Satır 10 & Satır 10 & Satır 10 & Satır 10 \\
+Satır 11 & Satır 11 & Satır 11 & Satır 11 \\
+Satır 12 & Satır 12 & Satır 12 & Satır 12 \\
+Satır 13 & Satır 13 & Satır 13 & Satır 13 \\
+Satır 14 & Satır 14 & Satır 14 & Satır 14 \\
+Satır 15 & Satır 15 & Satır 15 & Satır 15 \\
+Satır 16 & Satır 16 & Satır 16 & Satır 16 \\
+Satır 17 & Satır 17 & Satır 17 & Satır 17 \\
+Satır 18 & Satır 18 & Satır 18 & Satır 18 \\
+Satır 19 & Satır 19 & Satır 19 & Satır 19 \\
+Satır 20 & Satır 20 & Satır 20 & Satır 20 \\
+Satır 21 & Satır 21 & Satır 21 & Satır 21 \\
+Satır 22 & Satır 22 & Satır 22 & Satır 22 \\
+Satır 23 & Satır 23 & Satır 23 & Satır 23 \\
+Satır 24 & Satır 24 & Satır 24 & Satır 24 \\
+Satır 25 & Satır 25 & Satır 25 & Satır 25 \\
+Satır 26 & Satır 26 & Satır 26 & Satır 26 \\
+Satır 27 & Satır 27 & Satır 27 & Satır 27 \\
+Satır 28 & Satır 28 & Satır 28 & Satır 28 \\
+Satır 29 & Satır 29 & Satır 29 & Satır 29 \\
+Satır 30 & Satır 30 & Satır 30 & Satır 30 \\
+Satır 31 & Satır 31 & Satır 31 & Satır 31 \\
+Satır 32 & Satır 32 & Satır 32 & Satır 32 \\
+Satır 33 & Satır 33 & Satır 33 & Satır 33 \\
+Satır 34 & Satır 34 & Satır 34 & Satır 34 \\
+Satır 35 & Satır 35 & Satır 35 & Satır 35 \\
+Satır 36 & Satır 36 & Satır 36 & Satır 36 \\
+Satır 37 & Satır 37 & Satır 37 & Satır 37 \\
+Satır 38 & Satır 38 & Satır 38 & Satır 38 \\
+Satır 39 & Satır 39 & Satır 39 & Satır 39 \\
+Satır 40 & Satır 40 & Satır 40 & Satır 40 \\
+Satır 41 & Satır 41 & Satır 41 & Satır 41 \\
+Satır 42 & Satır 42 & Satır 42 & Satır 42 \\
+Satır 43 & Satır 43 & Satır 43 & Satır 43 \\
+Satır 44 & Satır 44 & Satır 44 & Satır 44 \\
+Satır 45 & Satır 45 & Satır 45 & Satır 45 \\
+Satır 46 & Satır 46 & Satır 46 & Satır 46 \\
+Satır 47 & Satır 47 & Satır 47 & Satır 47 \\
+Satır 48 & Satır 48 & Satır 48 & Satır 48 \\
+Satır 49 & Satır 49 & Satır 49 & Satır 49 \\
+Satır 50 & Satır 50 & Satır 50 & Satır 50 \\
+\end{longtable}
+
+Donec sit amet sodales ipsum, quis gravida est. Phasellus eget metus ut tortor mollis tristique ut eu nisi. Duis varius dolor a tempus faucibus.

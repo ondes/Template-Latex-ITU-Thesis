@@ -100,6 +100,15 @@
 % float is fixed, so that it does not shrink on a full page.
 \setlength{\intextsep}{14\p@}
 \g@addto@macro\@floatboxreset{\vskip 5.2\p@}
+% Tables longer than one page (manual, section 2.6.1): the longtable package repeats the
+% column headers, and \continuedcaption writes "Table 3.4 (continued): ..." above each
+% further part. \continuedcaption also works in a table or figure float that continues the
+% float before it. \LTpre and \LTpost give a long table the distances of a table float.
+\RequirePackage{longtable}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\LTpre}{19.1\p@}\setlength{\LTpost}{-0.6\p@}
+\newcommand*{\continuedname}{\if@Ingilizce continued\else devam\i\fi}
+\newcommand{\continuedcaption}[1]{\caption*{\textup{\textbf{\csname\@captype name\endcsname~\csname the\@captype\endcsname\ (\continuedname):}} #1}}
 
 %========================================= EQUATION SETTINGS =========================================
 % 12 pt above and below a displayed equation, also after a short text line (manual, section 2.6.3).

@@ -142,7 +142,7 @@ Row 15 & 37.174357 & 37.16192697 & 0.00 & 0.00 & 0.00 & 0 & 24 \\
 \begin{landscape} % the class places the page number of a landscape page
 \begin{table*}[!ht]
 {\renewcommand{\arraystretch}{1.1} % Increased row spacing
-\caption*{\textup{\textbf{\tablename~\ref{table:landscape_table1} (continued):}} Example of a table caption that spans more than one line, example of a table caption that spans more than one line. Each table caption must end with a period.}
+\continuedcaption{Example of a table caption that spans more than one line, example of a table caption that spans more than one line. Each table caption must end with a period.}
 \centering
 \begin{tabular}{lccrrrrr}
 \hline
@@ -163,3 +163,75 @@ Row 23 & 37.174357 & 37.16192697 & 0.00 & 0.00 & 0.00 & 0 & 24 \\
 \end{table*}
 \end{landscape}
 
+\subsection{Sample table that is longer than one page}
+Vivamus et consectetur lectus. Phasellus at ante eu nisl blandit consectetur. Curabitur quis auctor massa, sed gravida eros ut ligula dictum pharetra (Table~\ref{table:long_table}).
+
+% A table that is longer than one page: longtable repeats the column headers, and
+% \continuedcaption writes "Table 3.4 (continued): ..." on each further page (manual, section 2.6.1).
+\begin{longtable}{cccc}
+\caption{Example of a table that is longer than one page.}
+\label{table:long_table}\\
+\hline
+Column A & Column B & Column C & Column D \\
+\hline
+\endfirsthead
+\continuedcaption{Example of a table that is longer than one page.}\\
+\hline
+Column A & Column B & Column C & Column D \\
+\hline
+\endhead
+\hline
+\endfoot
+Row 1 & Row 1 & Row 1 & Row 1 \\
+Row 2 & Row 2 & Row 2 & Row 2 \\
+Row 3 & Row 3 & Row 3 & Row 3 \\
+Row 4 & Row 4 & Row 4 & Row 4 \\
+Row 5 & Row 5 & Row 5 & Row 5 \\
+Row 6 & Row 6 & Row 6 & Row 6 \\
+Row 7 & Row 7 & Row 7 & Row 7 \\
+Row 8 & Row 8 & Row 8 & Row 8 \\
+Row 9 & Row 9 & Row 9 & Row 9 \\
+Row 10 & Row 10 & Row 10 & Row 10 \\
+Row 11 & Row 11 & Row 11 & Row 11 \\
+Row 12 & Row 12 & Row 12 & Row 12 \\
+Row 13 & Row 13 & Row 13 & Row 13 \\
+Row 14 & Row 14 & Row 14 & Row 14 \\
+Row 15 & Row 15 & Row 15 & Row 15 \\
+Row 16 & Row 16 & Row 16 & Row 16 \\
+Row 17 & Row 17 & Row 17 & Row 17 \\
+Row 18 & Row 18 & Row 18 & Row 18 \\
+Row 19 & Row 19 & Row 19 & Row 19 \\
+Row 20 & Row 20 & Row 20 & Row 20 \\
+Row 21 & Row 21 & Row 21 & Row 21 \\
+Row 22 & Row 22 & Row 22 & Row 22 \\
+Row 23 & Row 23 & Row 23 & Row 23 \\
+Row 24 & Row 24 & Row 24 & Row 24 \\
+Row 25 & Row 25 & Row 25 & Row 25 \\
+Row 26 & Row 26 & Row 26 & Row 26 \\
+Row 27 & Row 27 & Row 27 & Row 27 \\
+Row 28 & Row 28 & Row 28 & Row 28 \\
+Row 29 & Row 29 & Row 29 & Row 29 \\
+Row 30 & Row 30 & Row 30 & Row 30 \\
+Row 31 & Row 31 & Row 31 & Row 31 \\
+Row 32 & Row 32 & Row 32 & Row 32 \\
+Row 33 & Row 33 & Row 33 & Row 33 \\
+Row 34 & Row 34 & Row 34 & Row 34 \\
+Row 35 & Row 35 & Row 35 & Row 35 \\
+Row 36 & Row 36 & Row 36 & Row 36 \\
+Row 37 & Row 37 & Row 37 & Row 37 \\
+Row 38 & Row 38 & Row 38 & Row 38 \\
+Row 39 & Row 39 & Row 39 & Row 39 \\
+Row 40 & Row 40 & Row 40 & Row 40 \\
+Row 41 & Row 41 & Row 41 & Row 41 \\
+Row 42 & Row 42 & Row 42 & Row 42 \\
+Row 43 & Row 43 & Row 43 & Row 43 \\
+Row 44 & Row 44 & Row 44 & Row 44 \\
+Row 45 & Row 45 & Row 45 & Row 45 \\
+Row 46 & Row 46 & Row 46 & Row 46 \\
+Row 47 & Row 47 & Row 47 & Row 47 \\
+Row 48 & Row 48 & Row 48 & Row 48 \\
+Row 49 & Row 49 & Row 49 & Row 49 \\
+Row 50 & Row 50 & Row 50 & Row 50 \\
+\end{longtable}
+
+Donec sit amet sodales ipsum, quis gravida est. Phasellus eget metus ut tortor mollis tristique ut eu nisi. Duis varius dolor a tempus faucibus.

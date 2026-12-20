@@ -72,6 +72,7 @@ The folder names in parentheses are the ones used in the Turkish templates.
 4. **Don't delete commands you don't use.** Leave their arguments empty instead, e.g. `\esdanismani{}{}` or `\unvan{}`.
 5. **Write your content** in `frontmatter/`, `chapters/` and `backmatter/`. To add a chapter, create `chapters/ch7.tex` and add `\input chapters/ch7.tex` after the `ch6` line in the main file. In the Turkish templates, write it as `\input{bolumler/ch7.tex}`.
 6. **Figures:** put image files in `fig/` and include them with `\includegraphics{./fig/name}`.
+   **Tables longer than one page:** use `longtable`, and put `\continuedcaption{...}` and the column headers before `\endhead`, as the last table of chapter 3 does. Each further page then starts with "Table 3.4 (continued): …" and the headers.
 7. **References:** add BibTeX entries to the `.bib` file and cite them:
    - APA templates: `\citep{key}` gives (Smith, 2020), `\citet{key}` gives Smith (2020). The manual requires APA 7 (section 3.10).
    - Numeric templates: `\cite{key}` gives [1]. The entries of the list are in APA 7 form too, numbered in the order of first citation.
@@ -195,6 +196,7 @@ Parantez içindeki klasör adları İngilizce şablonlarda kullanılanlardır.
 4. **Kullanmadığınız komutları silmeyin.** Argümanlarını boş bırakın, ör. `\esdanismani{}{}` veya `\unvan{}`.
 5. **İçeriğinizi** `onsayfalar/`, `bolumler/` ve `sonsayfalar/` klasörlerine yazın. Yeni bölüm için `bolumler/ch7.tex` dosyasını oluşturun ve ana dosyada `ch6` satırından sonra `\input{bolumler/ch7.tex}` ekleyin. İngilizce şablonlarda bu satır `\input chapters/ch7.tex` şeklindedir.
 6. **Şekiller:** görselleri `fig/` klasörüne koyun ve `\includegraphics{./fig/ad}` ile ekleyin.
+   **Bir sayfadan uzun çizelgeler:** `longtable` kullanın; `\endhead` satırından önce `\continuedcaption{...}` ile sütun başlıklarını yazın (3. bölümün son çizelgesindeki gibi). Sonraki her sayfa "Çizelge 3.4 (devamı): …" ve sütun başlıklarıyla başlar.
 7. **Kaynaklar:** BibTeX kayıtlarını `.bib` dosyasına ekleyin ve metinde gösterin:
    - APA şablonları: `\citep{anahtar}` → (Smith, 2020), `\citet{anahtar}` → Smith (2020). Kılavuz APA 7'yi gerektirir (bölüm 3.10).
    - Numaralı şablonlar: `\cite{anahtar}` → [1]. Listedeki kaynaklar da APA 7 biçimindedir ve metinde ilk geçtikleri sırayla numaralanır.
