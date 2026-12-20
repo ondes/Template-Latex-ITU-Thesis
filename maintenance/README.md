@@ -6,6 +6,7 @@ Tasks and reports for maintainers. One file per item, named `YYYY-MM-DD_topic.md
 |---|---|---|---|
 | 2026-12-20 | [open-issues-review](2026-12-20_open-issues-review.md) | Report | Status of the 18 issues open after PRs #23–#25; ten are now closed |
 | 2026-12-20 | [lee-2026-update-plan](2026-12-20_lee-2026-update-plan.md) | Plan | Changes needed for the March 2026 ITU manual and LEE template v2.0.0 |
+| 2026-12-20 | [manual-vs-official-template-audit](2026-12-20_manual-vs-official-template-audit.md) | Report | Official template v2.0.0 checked against the March 2026 manual: 73 rules, 28 deviations (7 High) |
 
 ## Checks
 
