@@ -583,7 +583,7 @@
 \else
 \geometry{a4paper,onecolumn,paperheight=297mm,paperwidth=210mm}
 \fi
-\geometry{bindingoffset=0mm,foot=12mm}
+\geometry{bindingoffset=0mm,foot=10mm}
 \geometry{textheight=247mm,textwidth=145mm,top=25mm,left=40mm}
 \raggedbottom
 
