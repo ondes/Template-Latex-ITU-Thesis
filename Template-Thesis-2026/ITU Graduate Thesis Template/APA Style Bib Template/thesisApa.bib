@@ -1,18 +1,22 @@
 % Reference examples of the ITU Graduate School thesis template (APA 7).
 % Entries that BibTeX types cannot express (films, laws, apps, songs, ...) use the literal entry type.
+% In a literal entry, text is printed as it is, key is the author part of a citation (surname only),
+% and author gives the place in the list.
+% Names: write letters outside ASCII in author and editor fields as LaTeX commands ({\c S}, {\"O}, {\i});
+% BibTeX cannot abbreviate or order names typed in UTF-8. Protect capitals in titles with braces ({Turkey}).
 
 
 @literal{regulation1938,
-  author = {{3458 Sayılı Mühendislik ve Mimarlık Hakkında Kanun}},
+  author = {{Regulation 3456b on Engineering and Architecture}},
   year = {1938},
-  key = {3458},
+  key = {{Regulation 3456b on Engineering and Architecture}},
   text = {Regulation 3456b on Engineering and Architecture. (1938). \url{https://www.reallaws.gov.tr/enginarche/1.2.3456.pdf}}
 }
 
 @literal{alfredson2008,
   author = {Alfredson, T.},
   year = {2008},
-  key = {Alfredson, T.},
+  key = {Alfredson},
   text = {Alfredson, T. (Director). (2008). \textit{Låt den rätte komma in} [Let the right one in] [Movie]. EFTI; Sveriges Television (SVT); Filmpool Nord; Sandrew Metronome; WAG; Fido Film; The Chimney Pot; Ljudligan.}
 }
 
@@ -44,7 +48,7 @@
 @literal{cacioppo2019,
   author = {Cacioppo, S.},
   year = {2019},
-  key = {Cacioppo, S.},
+  key = {Cacioppo},
   text = {Cacioppo, S. (2019, April 25--28). \textit{Evolutionary theory of social connections: Past, present, and future} [Conference paper]. Ninety-ninth annual convention of the Western Psychological Association, Pasadena, CA, United States. \url{https://westernpsych.org/wp-content/uploads/2019/04/WPA-Program-2019-Final-2.pdf}}
 }
 
@@ -102,14 +106,14 @@
 @literal{ghatak2019,
   author = {Ghatak, S.},
   year = {2019},
-  key = {Ghatak, S.},
+  key = {Ghatak},
   text = {Ghatak, S. (2019). \textit{Immunization testing system} (U.S. Patent No. 10,788,482). U.S. Patent and Trademark Office. \url{https://rb.gy/ik0fb0}}
 }
 
 @literal{goldwater2020,
   author = {Goldwater, M.},
   year = {2020},
-  key = {Goldwater, M.},
+  key = {Goldwater},
   text = {Goldwater, M. (2020, January 23). \textit{Dr Micah Goldwater discusses pseudoscience} [Personal communication]. \textit{All in the mind with Sana Qadar: Suckers for pseudoscience}. ABC Radio National. \url{https://www.abc.net.au/radionational/programs/allinthemind/suckers-for-pseudoscience/11976394}}
 }
 
@@ -137,7 +141,7 @@
 @literal{harris2014,
   author = {Harris, L.},
   year = {2014},
-  key = {Harris, L.},
+  key = {Harris},
   text = {Harris, L. (2014). \textit{Instructional leadership perceptions and practices of elementary school leaders} [Unpublished doctoral dissertation]. University of Virginia.}
 }
 
@@ -151,7 +155,8 @@
 @literal{haydn2001,
   author = {Haydn, F. J.},
   year = {2001},
-  key = {Haydn, F. J.},
+  key = {Haydn},
+  originalyear = {1798},
   text = {Haydn, F. J. (2001). \textit{The creation} [Musical score]. Dover Publications. (Original work published 1798)}
 }
 
@@ -166,12 +171,13 @@
 @literal{infotheory2007,
   author = {{Information theory}},
   year = {2007},
-  key = {{Information theory}},
+  key = {{\APACciteatitle{Information theory}}},
   text = {Information theory. (2007). In \textit{The new encyclopaedia Britannica} (Vol. 21, pp. 631--637). Encyclopaedia Britannica, Inc.}
 }
 
 @book{jackson2019,
   author = {Jackson, L. M.},
+  key = {L. M. Jackson},
   year = {2019},
   title = {The psychology of prejudice: From attitudes to social action},
   edition = {2},
@@ -182,14 +188,14 @@
 @literal{jackson2001,
   author = {Jackson, P.},
   year = {2001},
-  key = {Jackson, P.},
+  key = {P. Jackson},
   text = {Jackson, P. (Director). (2001). \textit{The lord of the rings: The fellowship of the ring} [Movie; extended version on four DVD discs]. WingNut Films; The Saul Zaentz Company.}
 }
 
 @literal{jones2016,
   author = {Jones, J.},
   year = {2016},
-  key = {Jones, J.},
+  key = {Jones},
   text = {Jones, J. (2016, March 23). \textit{Guided reading: Making the most of it} [PowerPoint slideshow]. SlideShare. \url{https://www.slideshare.net/hellojenjones/guided-reading-making-the-most-of-it}}
 }
 
@@ -203,7 +209,7 @@
 @literal{marx1979,
   author = {Marx, K.},
   year = {1979},
-  key = {Marx, K.},
+  key = {Marx},
   text = {Marx, K. (1979). The eighteenth brumaire of Louis Bonaparte. In K. Marx \& F. Engels, \textit{Collected works} (Vol. 11, pp. 99--197). International Publishers.}
 }
 
@@ -216,7 +222,7 @@
 
 @literal{merriamnd,
   author = {{Merriam-Webster}},
-  key = {Merriam-Webster zz},
+  key = {{Merriam-Webster}},
   text = {Merriam-Webster. (n.d.). Semantics. In \textit{Merriam-Webster.com dictionary}. Retrieved January 4, 2020, from \url{https://www.merriam-webster.com/dictionary/semantics}}
 }
 
@@ -230,7 +236,7 @@
 @literal{miranda2019,
   author = {Miranda, C.},
   year = {2019},
-  key = {Miranda, C.},
+  key = {Miranda},
   text = {Miranda, C. (2019). \textit{Exploring the lived experiences of foster youth who obtained graduate level degrees: Self-efficacy, resilience, and the impact on identity development} (Publication No. 27542827) [Doctoral dissertation, Pepperdine University]. ProQuest Dissertations \& Theses Open. \url{https://pqdtopen.proquest.com/doc/2309521814.html?FMT=AI}}
 }
 
@@ -270,7 +276,7 @@
 @literal{schoonjans2008,
   author = {Schoonjans, F.},
   year = {2008},
-  key = {Schoonjans, F.},
+  key = {Schoonjans},
   text = {Schoonjans, F. (2008). \textit{MedCalc statistical software} (Version 9.5.2.0) [Computer software]. 3d2f.Com. \url{http://3d2f.com/programs/13-638-medcalc-statistical-software-download.shtml}}
 }
 
@@ -315,21 +321,21 @@
 @literal{svendsen2020,
   author = {Svendsen, S. and Løber, L.},
   year = {2020},
-  key = {Svendsen, S. and Løber, L.},
+  key = {Svendsen \BBA{} L{\o}ber},
   text = {Svendsen, S., \& Løber, L. (2020). \textit{The big picture/Academic writing: The one-hour guide} (3rd digital ed.). Hans Reitzel Forlag. \url{https://thebigpicture-academicwriting.digi.hansreitzel.dk/}}
 }
 
 @literal{television2020,
   author = {{Television}},
   year = {2020},
-  key = {{Television}},
+  key = {{\APACciteatitle{Television}}},
   text = {Television. (2020, March 11). In \textit{Wikipedia}. \url{https://en.wikipedia.org/wiki/Television}}
 }
 
 @literal{turner2020,
   author = {Turner, N.},
   year = {2020},
-  key = {Turner, N.},
+  key = {Turner},
   text = {Turner, N. (2020). Skins [Song]. On \textit{Leather gang} [Album]. Rip Media Group.}
 }
 
@@ -342,7 +348,7 @@
 @literal{verrette2021,
   author = {Verrette, T.},
   year = {2021},
-  key = {Verrette, T.},
+  key = {Verrette},
   text = {Verrette, T. (Director). (2021). \textit{Zero gravity} [Movie]. Skylight Cinema; 20th Digital Studio.}
 }
 
@@ -358,14 +364,14 @@
 @literal{wheeler2020,
   author = {Wheeler, G.},
   year = {2020},
-  key = {Wheeler, G.},
+  key = {Wheeler},
   text = {Wheeler, G. (2020). Bounded rationality. In E. N. Zalta (Ed.), \textit{Stanford encyclopedia of philosophy} (Fall 2020 ed.). Stanford University. \url{https://plato.stanford.edu/entries/bounded-rationality/}}
 }
 
 @literal{wiskunde2019,
   author = {Wiskunde, B. and others},
   year = {2019},
-  key = {Wiskunde, B. and others},
+  key = {Wiskunde \BOthers{.}},
   text = {Wiskunde, B., Arslan, M., Fischer, P., Nowak, L., Van den Berg, O., Coetzee, L., Juárez, U., Riyaziyyat, E., Wang, C., Zhang, I., Li, P., Yang, R., Kumar, B., Xu, A., Martinez, R., McIntosh, V., Ibáñez, L. M., Mäkinen, G., Virtanen, E., \ldots\ Kovács, A. (2019). Indie pop rocks mathematics: Twenty One Pilots, Nicolas Bourbaki, and the empty set. \textit{Journal of Improbable Mathematics}, \textit{27}(1), 1935--1968. \url{https://doi.org/10.0000/3mp7y-537}}
 }
 

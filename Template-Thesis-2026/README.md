@@ -72,8 +72,9 @@ The folder names in parentheses are the ones used in the Turkish templates.
 5. **Write your content** in `frontmatter/`, `chapters/` and `backmatter/`. To add a chapter, create `chapters/ch7.tex` and add `\input chapters/ch7.tex` after the `ch6` line in the main file. In the Turkish templates, write it as `\input{bolumler/ch7.tex}`.
 6. **Figures:** put image files in `fig/` and include them with `\includegraphics{./fig/name}`.
 7. **References:** add BibTeX entries to the `.bib` file and cite them:
-   - APA templates: `\citep{key}` gives (Smith, 2020), `\citet{key}` gives Smith (2020). The Graduate School accepts APA 6 or APA 7, but don't mix them.
-   - Numeric templates: `\cite{key}` gives [1].
+   - APA templates: `\citep{key}` gives (Smith, 2020), `\citet{key}` gives Smith (2020). The manual requires APA 7 (section 3.10).
+   - Numeric templates: `\cite{key}` gives [1]. The entries of the list are in APA 7 form too, numbered in the order of first citation.
+   - In `author` and `editor` fields, write letters outside ASCII as LaTeX commands (`{\c S}`, `{\"O}`, `{\i}`): BibTeX cannot abbreviate or order names typed in UTF-8. Protect capitals in titles with braces (`{Turkey}`) and give months as `month = mar`.
    - The templates include `\nocite{*}` so the whole sample reference list is shown. **Delete `\nocite{*}`** in your own thesis so that only the sources you cite appear.
 
 ### 4. How to build
@@ -193,8 +194,9 @@ Parantez içindeki klasör adları İngilizce şablonlarda kullanılanlardır.
 5. **İçeriğinizi** `onsayfalar/`, `bolumler/` ve `sonsayfalar/` klasörlerine yazın. Yeni bölüm için `bolumler/ch7.tex` dosyasını oluşturun ve ana dosyada `ch6` satırından sonra `\input{bolumler/ch7.tex}` ekleyin. İngilizce şablonlarda bu satır `\input chapters/ch7.tex` şeklindedir.
 6. **Şekiller:** görselleri `fig/` klasörüne koyun ve `\includegraphics{./fig/ad}` ile ekleyin.
 7. **Kaynaklar:** BibTeX kayıtlarını `.bib` dosyasına ekleyin ve metinde gösterin:
-   - APA şablonları: `\citep{anahtar}` → (Smith, 2020), `\citet{anahtar}` → Smith (2020). Enstitü APA 6 veya APA 7 kabul eder, ancak ikisi birlikte kullanılmamalıdır.
-   - Numaralı şablonlar: `\cite{anahtar}` → [1].
+   - APA şablonları: `\citep{anahtar}` → (Smith, 2020), `\citet{anahtar}` → Smith (2020). Kılavuz APA 7'yi gerektirir (bölüm 3.10).
+   - Numaralı şablonlar: `\cite{anahtar}` → [1]. Listedeki kaynaklar da APA 7 biçimindedir ve metinde ilk geçtikleri sırayla numaralanır.
+   - `author` ve `editor` alanlarında ASCII dışı harfleri LaTeX komutlarıyla yazın (`{\c S}`, `{\"O}`, `{\i}`): BibTeX, UTF-8 ile yazılmış adları kısaltamaz ve sıralayamaz. Başlıklardaki büyük harfleri süslü parantezle koruyun (`{T}{\"u}rkiye`); ayları `month = mar` biçiminde verin.
    - Şablonlarda örnek kaynakçanın tamamı görünsün diye `\nocite{*}` vardır. Kendi tezinizde **`\nocite{*}` satırını silin**; böylece yalnızca atıf yaptığınız kaynaklar listelenir.
 
 ### 4. Nasıl derlenir
