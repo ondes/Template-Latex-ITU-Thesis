@@ -2,7 +2,7 @@
 
 This repo is unofficial! However,...
 
-This repo contains updated version of the ITU LaTeX Thesis Template from [ITU Graduate School Website](https://lee.itu.edu.tr/ogrenciler/belgeler).
+This repo contains an updated version of the ITU LaTeX Thesis Template from the [ITU Graduate School Website](https://lee.itu.edu.tr/ogrenciler/belgeler).
 
 Volunteer contributors maintain this repository.
 
@@ -46,7 +46,7 @@ Each folder contains ready-to-read sample PDFs, in English and in Turkish (files
 2. Authoryear and numbered citation (itubib_name.bst and itubib_num.bst)
 3. DOI in references.
 4. Cleanup of redundant packages and definitions.
-5. Improvements,fixes and cleanup in itutez class file.
+5. Improvements, fixes and cleanup in itutez class file.
 6. Try and see!
 
 ### Useful Links & Tools:
@@ -63,19 +63,19 @@ Useful especially for literature review.
 
 - Inkscape: <https://inkscape.org/release/>
 
-Inkscape is a free & open source vector graphics editor for GNU/Linux, Windows and MacOS X.
+Inkscape is a free & open source vector graphics editor for GNU/Linux, Windows and macOS X.
 
 - TexText: <https://textext.github.io/textext> || <https://inkscape.org/~jcwinkler/%E2%98%85textext>
 
-TexText 1.0 is an extension providing the possibility to add and re-edit LaTeX/ XeLaTeX/ LuaLaTeX generated SVG elements to Inkscape drawing.
+TexText 1.0 is an extension that allows adding and re-editing LaTeX/XeLaTeX/LuaLaTeX-generated SVG elements to Inkscape drawings.
 
 - GIMP: <https://www.gimp.org/>
 
-GNU Image Manipulation Program (GIMP) is a free & open source image editor with sophisticated tools for graphic designers, photographers, illustrators, and scientists.
+GNU Image Manipulation Program (GIMP) is a free & open-source image editor with sophisticated tools for graphic designers, photographers, illustrators, and scientists.
 
 - Mathpix Snip: <https://mathpix.com/>
 
-It convert equation from screenshots to LaTeX code.
+It converts equations from screenshots to LaTeX code.
 
 - GeoGebra Math Apps: <https://www.geogebra.org>
 
@@ -111,7 +111,7 @@ Extract data points from an image file.
 
 - TeXlyre: <https://texlyre.github.io/texlyre/> (open source; keeps projects in the browser)
 
-Upload the whole template folder, set the main file (for example `tez.tex` in `Template-Thesis-V2`) and compile with pdfLaTeX. Check that your editor compiles the template without errors, and keep a local copy of your project.
+Upload the whole template folder, set the main file (for example, `tez.tex` in `Template-Thesis-V2`) and compile with pdfLaTeX. Check that your editor compiles the template without errors, and keep a local copy of your project.
 
 ### Editors:
 
