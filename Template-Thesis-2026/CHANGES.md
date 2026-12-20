@@ -3,6 +3,7 @@
 - **Upstream:** official LaTeX thesis template of the ITU Graduate School, version 2.0.0 (October 2026), from <https://lee.itu.edu.tr/belgeler>. Downloaded 2026-12-20. MIT licence, see [LICENSE](LICENSE).
 - **Unmodified copy:** commit `2cf1a59`. `git diff 2cf1a59 -- Template-Thesis-2026` shows every change listed here.
 - **Usage guide:** [README.md](README.md) is the upstream guide with one addition: a notice at the top that this copy is unofficial and modified (`ab5dc60`). It mentions `.devcontainer` and `.vscode`; the download does not contain them.
+- **Licence of the changes:** the changes listed here are released under the same MIT licence as upstream.
 
 | # | Change | Files | Commit | Reason |
 |---|---|---|---|---|
