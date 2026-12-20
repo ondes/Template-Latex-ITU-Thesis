@@ -11,7 +11,7 @@ Tasks and reports for maintainers. One file per item, named `YYYY-MM-DD_topic.md
 | 2026-12-20 | [older-templates-fixes-before-after](https://github.com/ondes/Template-Latex-ITU-Thesis/blob/evidence-2026-12-20/maintenance/2026-12-20_older-templates-fixes-before-after.md) | Report, on tag `evidence-2026-12-20` | The fixes for #8 and #14 in the five older templates, same form |
 | 2026-12-20 | [template-2026-ported-features-before-after](https://github.com/ondes/Template-Latex-ITU-Thesis/blob/evidence-2026-12-20/maintenance/2026-12-20_template-2026-ported-features-before-after.md) | Report, on tag `evidence-2026-12-20` | The three features taken from the older templates into `Template-Thesis-2026`, same form |
 
-The three before/after reports and their 77 screenshots are kept on the tag `evidence-2026-12-20`, not on `main`: they are review evidence for the pull request, not lasting documentation.
+The three before/after reports and their 77 screenshots are kept on the tag [`evidence-2026-12-20`](https://github.com/ondes/Template-Latex-ITU-Thesis/releases/tag/evidence-2026-12-20) (its pre-release lists them), not on `main`: they are review evidence for [#26](https://github.com/ondes/Template-Latex-ITU-Thesis/pull/26), not lasting documentation.
 
 ## Checks
 
