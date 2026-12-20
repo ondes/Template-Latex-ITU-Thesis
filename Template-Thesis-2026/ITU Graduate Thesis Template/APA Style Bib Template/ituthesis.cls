@@ -1456,9 +1456,9 @@ KISALTMALAR\fi\normalfont}
      \addcontentsline{toc}{chapter}{\bf{\protect\bibnameToC}}
      \@mkboth{\MakeUppercase\bibname}{\MakeUppercase\bibname}%
      \list{\@biblabel{[\@arabic\c@enumiv]}}%
-           {\settowidth\labelwidth{\@biblabel{[#1]}}%
-            \leftmargin\labelwidth
-            \advance\leftmargin\labelsep
+           {% number left-aligned at the margin, text one tab (12.5 mm) in (manual, section 3.10.2.3)
+            \leftmargin 12.5mm \labelwidth\leftmargin \labelsep\z@ \itemindent\z@
+            \def\makelabel##1{##1\hfil}%
             \itemsep 12\p@ \parsep\z@ % kaynaklar arasında 12 pt (önce ve sonra 6 pt)
   %         \setlength{\listparindent}{-20mm}%
             \@openbib@code
