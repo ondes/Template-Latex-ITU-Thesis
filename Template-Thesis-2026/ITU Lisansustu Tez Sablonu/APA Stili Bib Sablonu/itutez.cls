@@ -378,8 +378,10 @@
 \newcommand*{\th@titleAnaBilimDaliFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont} %% Anabilimdalı Font Boyutu
 \newcommand*{\th@DestekFtSz}{\fontseries{b}\fontsize{12}{12}\selectfont}            %% Destek Font Boyutu
 \newcommand*{\th@HdFnt}{\fontfamily{ptm}\selectfont\bfseries}                       %% Başlıklar Kalın (Bold) olacak
-\newcommand*{\th@ChSz}{\normalsize\fontsize{12}{12}\selectfont}                     %% Chapter Font Boyutu 
-\newcommand*{\th@ScSz}{\normalsize\fontsize{12}{12}\selectfont}                     %% Section Font Boyutu
+% Headings are set with 1.5-line spacing (manual, section 3.1): a second heading line is 20.7 pt
+% below the first, and the heading itself is one such line below the text above it.
+\newcommand*{\th@ChSz}{\normalsize\fontsize{12}{12}\selectfont\oneandonehalf}       %% Chapter Font Boyutu 
+\newcommand*{\th@ScSz}{\normalsize\fontsize{12}{12}\selectfont\oneandonehalf}       %% Section Font Boyutu
 
 \newcommand*{\baslik}[3]{
   \th@StoreIn{\th@baslikbir}{#1}
@@ -784,6 +786,12 @@ KISALTMALAR\fi\normalfont}
 % A page break is welcome before a heading, but not directly after another heading:
 % a heading must never be the last line of a page.
 \newcommand{\th@HeadingBreak}{\if@nobreak\nobreak\else\goodbreak\fi}
+% The space after a heading is kept when the next heading follows directly: the space after
+% the first and the space before the second add up, as everywhere else in the manual.
+\newcommand{\th@RemoveLastSkip}{\if@nobreak\else\removelastskip\fi}
+% Space above a level-1 heading. Its first line stays where it was when headings had a
+% 12 pt line pitch, level with the titles of the contents and the two lists.
+\newcommand*{\th@ChapterTop}{\vspace*{\dimexpr\ChapterUstenBosluk-1.5\defbaselineskip+12pt\relax}}
 \def\section{\@ifstar\unnumberedsection\numberedsection}
 \def\numberedsection{\@ifnextchar[%]
   \numberedsectionwithtwoarguments\numberedsectionwithoneargument}
@@ -793,7 +801,7 @@ KISALTMALAR\fi\normalfont}
 \def\unnumberedsectionwithoneargument#1{\unnumberedsectionwithtwoarguments[#1]{#1}}
 \def\numberedsectionwithtwoarguments[#1]#2{%
    \ifhmode\par\fi
-  \removelastskip
+  \th@RemoveLastSkip
   \vspace{12pt}\th@HeadingBreak %ikinci derece başlık üst boşluk
   \refstepcounter{section}%
   \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
@@ -828,7 +836,7 @@ KISALTMALAR\fi\normalfont}
 \def\unnumberedsubsectionwithoneargument#1{\unnumberedsubsectionwithtwoarguments[#1]{#1}}
 \def\numberedsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
-  \removelastskip
+  \th@RemoveLastSkip
    \vspace{6pt}\th@HeadingBreak %üçüncü derece başlık üst boşluk
   \refstepcounter{subsection}%
   \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}%
@@ -870,7 +878,7 @@ KISALTMALAR\fi\normalfont}
 
 \def\numberedsubsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
-  \removelastskip
+  \th@RemoveLastSkip
    \vspace{6pt}\th@HeadingBreak %dördüncü derece başlık üst boşluk
   \refstepcounter{subsubsection}%
   \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubsubsection}#1}%
@@ -898,7 +906,7 @@ KISALTMALAR\fi\normalfont}
 
 \def\unnumberedsubsubsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
-  \removelastskip
+  \th@RemoveLastSkip
   \vspace{0pt}\th@HeadingBreak
   \nobreak\noindent
   \leavevmode
@@ -994,7 +1002,7 @@ KISALTMALAR\fi\normalfont}
 }
 
 \def\@makechapterhead#1{
-    \if@appendix\ifnum\c@chapter>\@ne\else\vspace{24\p@}\fi\else\vspace*{\ChapterUstenBosluk}\fi% ekler ikinci derece başlık gibi
+    \if@appendix\ifnum\c@chapter>\@ne\else\vspace{24\p@}\fi\else\th@ChapterTop\fi% ekler ikinci derece başlık gibi
 %		\addcontentsline{toc}{section}{\protect #1}
     {\parindent \z@ \parskip \z@ \raggedright
     \normalfont
@@ -1016,7 +1024,7 @@ KISALTMALAR\fi\normalfont}
 
 %%EK BÖLÜMÜNDE BÖLÜM NUMARASI OLMASIN DİYE
 \def\@makechapterheadEK#1{
-    \vspace*{\ChapterUstenBosluk}%
+    \th@ChapterTop
     {\parindent \z@ \parskip \z@ \raggedright
     \normalfont
     \ifnum \c@secnumdepth >\m@ne
@@ -1030,7 +1038,7 @@ KISALTMALAR\fi\normalfont}
 
 % numarasız birinci derece başlıklar (önsöz, listeler, kaynaklar, özgeçmiş) bölüm başlıklarıyla aynı konumda
 \def\@makeschapterhead#1{%
-    \vspace*{\ChapterUstenBosluk}%
+    \th@ChapterTop
     {\parindent \z@ \parskip \z@ \raggedright \normalfont
     \interlinepenalty\@M
     \th@HdFnt\th@ScSz #1\par\nobreak
@@ -1283,7 +1291,7 @@ KISALTMALAR\fi\normalfont}
      \addcontentsline{toc}{chapter}{\bf{\protect\ozetnameToC}} %AKC
      \vspace*{\ChapterUstenBosluk}
      {\parskip\z@\centering\th@titleFtSz\singlespacing \th@baslikbir\th@SatirVarsa{\th@baslikiki}\th@SatirVarsa{\th@baslikuc}\par}
-     \vspace{44pt}  % tez adından sonra 18 pt, başlıktan önce 18 pt
+     \vspace{36pt}  % tez adından sonra 18 pt, başlıktan önce 18 pt (the heading line itself is 1.5-line spaced)
      {\parskip\z@\centering\th@titleFtSz \abstractname\par}
      \vspace{12pt}  % başlıktan sonra 18 pt, paragraftan önce 6 pt
 %     \begin{list}{}{\setlength{\leftmargin}{0cm}\setlength{\rightmargin}{0cm}}
@@ -1303,7 +1311,7 @@ KISALTMALAR\fi\normalfont}
      \addcontentsline{toc}{chapter}{\bf{\protect\abstractnameToC}} %AKC
      \vspace*{\ChapterUstenBosluk}
      {\parskip\z@\centering\th@titleFtSz\singlespacing \th@Titlebir\th@SatirVarsa{\th@Titleiki}\th@SatirVarsa{\th@Titleuc}\par}
-     \vspace{44pt}  % tez adından sonra 18 pt, başlıktan önce 18 pt
+     \vspace{36pt}  % tez adından sonra 18 pt, başlıktan önce 18 pt (the heading line itself is 1.5-line spaced)
      {\parskip\z@\centering\th@titleFtSz \summaryname\par}
      \vspace{12pt}  % başlıktan sonra 18 pt, paragraftan önce 6 pt
      \singlespacing
