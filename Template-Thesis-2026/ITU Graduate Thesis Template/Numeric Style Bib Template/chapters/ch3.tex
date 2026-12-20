@@ -52,20 +52,13 @@ At vero eos et accusam et justo duo dolores et ea rebum (Figure~\ref{fig:landsca
 
 Curabitur rhoncus nulla et lorem hendrerit eleifend. Duis et lobortis risus. Suspendisse sapien purus, viverra at justo consequat, rhoncus ullamcorper arcu. Suspendisse commodo quam dolor, vel dapibus ipsum pellentesque quis. Aenean ut elit ut urna porttitor maximus a sed magna. Nulla quis metus sapien. Cras lacinia nisi nulla, sit amet lobortis mi tristique mattis. Fusce id eleifend quam.
 
-\begin{landscape}
-\thispagestyle{empty}
+\begin{landscape} % the class places the page number of a landscape page
  \begin{figure}[!ht]
  \centering
  \caption{A full-page horizontal figure.}
  \includegraphics[width=24cm,height=10cm]{./fig/sample_figure}
  % sekil3.eps: 0x0 pixel, 300dpi, 0.00x0.00 cm, bb=14 14 1155 740
-\par
-\vbox to 0pt{%   Zero-height box: the page number does not count toward the float height (avoids "Float too large")
-\begin{center}
-      \vspace{40mm} % You can adjust the position of the page number. (Change 45mm to the value you want.)
-      \hspace{0cm}\pageref{fig:landscape_figure}   %ATTENTION!! The figure label name and the label name used in \pageref must be identical for the page number to display correctly!
-      \label{fig:landscape_figure}
-\end{center}\vss}
+ \label{fig:landscape_figure}
 \end{figure}
 \end{landscape}
 
@@ -114,8 +107,7 @@ Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac tu
 \subsection{Sample table in landscape orientation}
 Ut commodo nisl nec risus iaculis, ac sagittis lectus sagittis. Suspendisse potenti. Sed urna diam, hendrerit sit amet tortor nec, volutpat congue diam. Fusce placerat augue id sem consectetur, eu commodo est interdum. Duis auctor aliquam ex, sit amet scelerisque nisl accumsan posuere. In ut pellentesque massa. Phasellus ultrices consectetur feugiat. Cras feugiat porttitor augue, sed porttitor massa. Suspendisse mi lectus, viverra et nulla a, dapibus euismod neque. Donec aliquet, nulla non porta tempus, risus magna commodo neque, hendrerit placerat enim erat vel nunc. Pellentesque malesuada justo eu nulla egestas, eget lobortis odio tincidunt. Mauris nisi erat, tempus at varius vel, varius et est. Duis tincidunt justo arcu. Etiam viverra urna vitae fringilla dignissim. Mauris mollis faucibus orci, sit amet aliquet mi. Phasellus quis sem nibh (Table~\ref{table:landscape_table1})
 
-\begin{landscape}
-\thispagestyle{empty}
+\begin{landscape} % the class places the page number of a landscape page
 
 \begin{table*}[!ht]
 {\renewcommand{\arraystretch}{1.1} % Row spacing increased
@@ -144,20 +136,13 @@ Row 14 & 140 & - & 0.50 & 0.00 & 0.00 & 0 & 0 \\
 Row 15 & 37.174357 & 37.16192697 & 0.00 & 0.00 & 0.00 & 0 & 24 \\
 \hline
 \end{tabular}
-\par
-\vbox to 0pt{%   Zero-height box: the page number does not count toward the float height (avoids "Float too large")
-\begin{center}
-      \vspace{40mm}     % You can adjust the position of the page number. (Change 15mm to the value you want.)
-      \hspace{0cm}\pageref{table:landscape_table1}
-\end{center}\vss}
 }
 \end{table*}
 \end{landscape}
 
 % If the table continues, it is continued from the new page as below.
 
-\begin{landscape}
-\thispagestyle{empty}
+\begin{landscape} % the class places the page number of a landscape page
 \begin{table*}[!ht]
 {\renewcommand{\arraystretch}{1.1} % Increased row spacing
 \caption*{\textup{\textbf{\tablename~\ref{table:landscape_table1} (continued):}} Example of a table caption that spans more than one line, example of a table caption that spans more than one line. Each table caption must end with a period.}
@@ -177,13 +162,6 @@ Row 22 & 140 & - & 0.50 & 0.00 & 0.00 & 0 & 0 \\
 Row 23 & 37.174357 & 37.16192697 & 0.00 & 0.00 & 0.00 & 0 & 24 \\
 \hline
 \end{tabular}
-\par
-\vbox to 0pt{%   Zero-height box: the page number does not count toward the float height (avoids "Float too large")
-\begin{center}
-      \vspace{70mm}    % You can adjust the position of the page number. (Change 15mm to the value you want.)
-      \hspace{0cm}\pageref{table:landscape_table1_cont}
-      \label{table:landscape_table1_cont}
-\end{center}\vss}
 }
 \end{table*}
 \end{landscape}

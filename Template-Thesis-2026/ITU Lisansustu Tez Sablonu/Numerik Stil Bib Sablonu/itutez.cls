@@ -67,6 +67,17 @@
 \usepackage[absolute]{textpos}
 \RequirePackage{graphicx}
 \usepackage{lscape}
+% Landscape pages: the class sets the page number on the long edge, turned like the page
+% content, centred in the column and as far from the edge as on upright pages
+% (manual, sections 2.2 and 2.5). Nothing has to be placed by hand.
+\newif\ifth@Yatay
+\newcommand*{\th@YatayNo}{\ifth@Yatay
+  \put(\dimexpr\paperwidth-13.4mm\relax,-0.5\paperheight){%
+    \makebox(0,0)[r]{\rotatebox{90}{\normalfont\normalsize\thepage}}}\fi}
+\@ifundefined{AddToHook}{}{% LaTeX before 2020-10: the number stays at the foot of the page
+  \AddToHook{shipout/foreground}{\th@YatayNo}%
+  \g@addto@macro\landscape{\global\th@Yataytrue\pagestyle{empty}}%
+  \g@addto@macro\endlandscape{\global\th@Yatayfalse}}
 \usepackage{url}
 \urlstyle{same}   % URL'ler metinle aynı yazı tipinde
 \newcommand*{\th@UrlHarfleri}{\do a\do b\do c\do d\do e\do f\do g\do h\do i\do j\do k\do l\do m\do n\do o\do p\do q\do r\do s\do t\do u\do v\do w\do x\do y\do z\do A\do B\do C\do D\do E\do F\do G\do H\do I\do J\do K\do L\do M\do N\do O\do P\do Q\do R\do S\do T\do U\do V\do W\do X\do Y\do Z\do 0\do 1\do 2\do 3\do 4\do 5\do 6\do 7\do 8\do 9}
