@@ -34,7 +34,6 @@ The work is tracked in the [2026 update plan](maintenance/2026-12-20_lee-2026-up
 | `Template-Thesis-Proposal` | Thesis proposal | `thesisprop.tex` |
 | `Template-Thesis-ProgressReport` | Thesis progress report | `thesisprog.tex` |
 | `Template-GraduationProject-InterimReport` | Graduation project interim report | `interimreport.tex` |
-| `folder_summary.pdf` | Two-page overview of the five older folders; not yet updated for `Template-Thesis-2026` | |
 | `maintenance` | Maintainers' reports and plans | [README.md](maintenance/README.md) |
 
 Each folder contains ready-to-read sample PDFs, in English and in Turkish (files ending in `_tr.pdf`). In `Template-Thesis-2026` they are in `samples/`.
@@ -51,7 +50,8 @@ Each folder contains ready-to-read sample PDFs, in English and in Turkish (files
 - **Proposal and Progress Report:** checked against the current LEE forms. The cover shows "Graduate School" (new `lisansustu` class option; the old `fenbilimleri` option still works), the contents page is headed "CONTENTS", and the Proposal has its own "Unique Aspect" chapter.
 - **Landscape pages:** in the Proposal, Progress Report and Interim Report they are now flagged in the PDF, so a PDF viewer shows them upright. Printed on portrait paper, they are read by turning the sheet to the right. Their page numbers sit at the same distance from the bottom as on portrait pages, and the content is centred.
 - **Page numbers and CV:** in Template-Thesis-V2 the page numbers are 1.5 cm above the bottom of the page, as in the other templates, and the CV in Template-Thesis no longer has a photo or personal data.
-- **Samples:** the sample bibliography entries were corrected (for example, entry types and punctuation), Turkish university names are used in the sample jury data, and the sample PDFs and the folder summary were rebuilt.
+- **Samples:** the sample bibliography entries were corrected (for example, entry types and punctuation), Turkish university names are used in the sample jury data, and the sample PDFs were rebuilt.
+- **Folder summary:** `folder_summary.pdf` was removed. What it said beyond this README is now in the section "What a template folder contains".
 - **Tooling:** a VS Code LaTeX Workshop build setup is included in `.vscode`.
 
 ## Quick start
@@ -63,6 +63,18 @@ Each folder contains ready-to-read sample PDFs, in English and in Turkish (files
 
 `Template-Thesis-2026` has its own guide, in English and Turkish: [Template-Thesis-2026/README.md](Template-Thesis-2026/README.md). Its options differ, for example `LisansustuEgitim` and `bez` or `karton`.
 
+
+## What a template folder contains
+
+This applies to the five older folders; `Template-Thesis-2026` describes its own layout in its guide.
+
+- **Main `.tex` file:** loads the class, sets the title, author and jury, and inputs the chapters.
+- **`.cls` file:** the ITU formatting: margins, headings, front matter and cover pages.
+- **`chapter_XX.tex` or `chX.tex`:** sample chapters that double as formatting instructions. Replace their text with your own.
+- **`defs.tex`:** the packages and custom macros.
+- **Appendix files, `.bib` and `.bst`:** the appendix pages, your references and the ITU reference style.
+- **`fig/`:** the sample figures.
+- **Thesis folders only:** foreword, abbreviations, symbols, the summary in English and in Turkish, and the CV.
 
 ## Version 2 of the thesis template has introduced new capabilities and improvements.
 
