@@ -210,6 +210,15 @@
 \setlength{\cfttabnumwidth}{5em} % Appendix dahil tüm tablolar için numara genişliği
 \renewcommand{\cfttabaftersnum}{: }
 
+% Widen the label column of the two lists when a label with a three-digit number
+% ("Table 3.100: ", "Çizelge 3.100: ") would not fit; otherwise it runs into the caption.
+\newlength{\ituListLabelWidth}
+\AtBeginDocument{%
+  \settowidth{\ituListLabelWidth}{\normalfont\normalsize\cfttabpresnum 0.000\cfttabaftersnum}%
+  \ifdim\cfttabnumwidth<\ituListLabelWidth \setlength{\cfttabnumwidth}{\ituListLabelWidth}\fi
+  \settowidth{\ituListLabelWidth}{\normalfont\normalsize\cftfigpresnum 0.000\cftfigaftersnum}%
+  \ifdim\cftfignumwidth<\ituListLabelWidth \setlength{\cftfignumwidth}{\ituListLabelWidth}\fi}
+
 
 
 %\renewcommand{\cftaftertoctitle}{\vspace{1cm}}
