@@ -60,7 +60,18 @@
 \RequirePackage{calc}
 \RequirePackage{appendix}
 \usepackage[absolute]{textpos}
-\usepackage{lscape} 				% Landscape package
+
+% Page number of a landscape page: same distance from the sheet edge (1.5 cm) as on portrait pages,
+% centred on the long side of the page as it is read, i.e. the sheet is turned to the right.
+\newcommand{\landscapepagenumber}{%
+	\begin{textblock*}{1cm}[0,0.5](18.39cm,14.89cm)\makebox[1cm][c]{\rotatebox{90}{\thepage}}\end{textblock*}}
+\usepackage{pdflscape} 			% Landscape package (pdflscape also flags the PDF page, so screen readers see it upright)
+% The rotated text block sits 4.6 mm too far to the right when the sheet is turned; \voffset moves it back so that
+% landscape content is centred horizontally. (The page number is positioned absolutely and is corrected below.)
+\newlength{\landscapevoffset}\setlength{\landscapevoffset}{4.6mm}
+\let\ituorig@landscape\landscape
+\let\ituorig@endlandscape\endlandscape
+\renewcommand{\landscape}{\ituorig@landscape\addtolength{\voffset}{\landscapevoffset}}
 \usepackage{url}
 
 %========================================= CAPTION SETTINGS =========================================

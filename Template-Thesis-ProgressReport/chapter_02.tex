@@ -148,9 +148,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 	\end{figure*}
 	
 % Set the page number on the right side for odd numbered pages
-      \begin{tikzpicture}[remember picture, overlay]
-		\node[xshift=-25mm+148.5mm, yshift=17mm-210mm+22mm] (number) at (current page text area.east) {\thepage};
-	  \end{tikzpicture}
+	\landscapepagenumber
 	  
 %\end{changemargin}
 \end{landscape}
@@ -179,9 +177,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 		%\end{tikzpicture}
 		
 % Set the page number on the right side for even numbered pages as well
-		\begin{tikzpicture}[remember picture, overlay]
-		 \node[xshift=-25mm+148.5mm, yshift=17mm-210mm+22mm] (number) at (current page text area.east) {\thepage};
-		\end{tikzpicture}
+	\landscapepagenumber
 		
 %	\end{changemargin}
 \end{landscape}
@@ -286,9 +282,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 		}
 	\end{table*}
 % Set the page number on the right side for odd numbered pages
-		\begin{tikzpicture}[remember picture,overlay]
-		\node[xshift=-10mm+148.5mm, yshift=2mm-210mm+37mm] (number) at (current page text area.east) {\thepage};
-		\end{tikzpicture}
+	\landscapepagenumber
 %   \end{changemargin}
 \end{landscape}
 
@@ -331,9 +325,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 			}
 		\end{table*}
 % Set the page number on the right side for even numbered pages
-		\begin{tikzpicture}[remember picture,overlay]
-		\node[xshift=-25mm+148.5mm, yshift=2mm-210mm+37mm] (number) at (current page text area.east) {\thepage};
-		\end{tikzpicture}
+	\landscapepagenumber
 %	\end{changemargin}
 \end{landscape}
 

@@ -92,8 +92,12 @@ Stet clita kasd gub rgren, no sea takimata sanctus est Lorem ipsum dolor sit ame
 	wpC/.style={bar/.append style={fill=ganttC, draw=ganttC!70!black}, bar incomplete/.append style={fill=ganttC!25, draw=ganttC}, group/.append style={fill=ganttC, draw=ganttC!70!black}},
 }
 
-\begin{sidewaysfigure}
-	\centering
+% Landscape page facing to the right like the other landscape pages (the sideways environment turns the other way on even pages).
+\begin{landscape}
+	\thispagestyle{empty} % page number is set below, on the short side of the sheet
+	\vspace*{5mm}
+	\begin{center}
+	\hspace*{-7.7mm}% centres row labels + grid together (the label column is wider than the right-hand overhang)
 	\begin{ganttchart}[vgrid, hgrid, hgrid style/.style={draw=black!10, line width=.2pt}]{1}{36}
 		\gantttitle[title/.append style={fill=none, text=black}, title label font=\normalsize\bfseries]{\trentext{TEZ ZAMAN ÇİZELGESİ}{THESIS TIME SCHEDULE}}{36} \\
 		\gantttitle[title/.append style={fill=ganttA, text=white}]{2020}{12}
@@ -128,6 +132,9 @@ Stet clita kasd gub rgren, no sea takimata sanctus est Lorem ipsum dolor sit ame
 		\ganttvrule[vrule/.append style={red!70!black, dashed, thick}, vrule label font=\small\bfseries\color{red!70!black}]{\trentext{Bugün}{Today}}{20}
 	\end{ganttchart}
 	\vspace*{3mm}
-	\caption{\trentext{Üç yıllık faaliyet çizelgesi.}{Schedule of activities in three years.}}
+	\captionsetup{hypcap=false}\captionof{figure}{\trentext{Üç yıllık faaliyet çizelgesi.}{Schedule of activities in three years.}}
 	\label{Figure8.2}
-\end{sidewaysfigure}
+	\end{center}
+	% Page number: bottom-middle of the sheet, on the right-hand side of the landscape page
+	\landscapepagenumber
+\end{landscape}
