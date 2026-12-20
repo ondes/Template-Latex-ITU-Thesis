@@ -1405,6 +1405,7 @@ KISALTMALAR\fi\normalfont}
             \let\p@enumiv\@empty
             \renewcommand\theenumiv{\@arabic\c@enumiv}}%
       \sloppy
+      \interlinepenalty\@M % an entry is never split across two pages
       \clubpenalty4000
       \@clubpenalty \clubpenalty
       \widowpenalty4000%
@@ -1419,7 +1420,7 @@ KISALTMALAR\fi\normalfont}
 \let\th@bibname\bibname
 \newcommand*{\th@APAAyar}{%
   \let\bibname\th@bibname
-  \renewcommand{\bibliographyprenote}{\singlespacing
+  \renewcommand{\bibliographyprenote}{\singlespacing\interlinepenalty\@M % an entry is never split across two pages
     \addcontentsline{toc}{chapter}{\bf{\protect\bibnameToC}}}%
   \setlength{\bibleftmargin}{12.5mm}\setlength{\bibindent}{-12.5mm}% 1,25 cm asılı girinti
   \setlength{\bibitemsep}{12pt}\setlength{\bibparsep}{0pt}%        önce ve sonra 6 pt
