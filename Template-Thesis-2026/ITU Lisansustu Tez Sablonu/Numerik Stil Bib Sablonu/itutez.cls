@@ -96,7 +96,14 @@
 \subcaptionsetup[figure]{labelformat=subfigure,labelfont=bf,font=normalsize,labelsep=colon,position=bottom,justification=centering,skip=6pt}
 
 %========================================= EQUATION SETTINGS =========================================
-
+% 12 pt above and below a displayed equation, also after a short text line (manual, section 2.6.3).
+% In the source, leave no blank line before or after an equation: a blank line starts a new
+% paragraph, which adds its own space.
+\newcommand*{\th@DisplaySkips}{\abovedisplayskip 12\p@ \belowdisplayskip 12\p@
+  \abovedisplayshortskip 12\p@ \belowdisplayshortskip 12\p@}
+\@ifundefined{normalsize }% the size command is robust in current LaTeX: patch its inner macro
+  {\g@addto@macro\normalsize{\th@DisplaySkips}}%
+  {\expandafter\g@addto@macro\csname normalsize \endcsname{\th@DisplaySkips}}
 
 %========================================= ENUMARATE SETTINGS ========================================
 \renewcommand\labelitemi{\normalsize$\bullet$} % Set the bullet size similar to the word template
