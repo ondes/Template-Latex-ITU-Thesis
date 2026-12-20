@@ -1146,8 +1146,10 @@ KISALTMALAR\fi\normalfont}
       \BolumSagdaKalsin
       \thispagestyle{empty}
       %\thispagestyle{empty} %AKC
-    \th@SayfaUstunden{130mm}
-    {\raggedleft\singlespacing\bfseries\itshape \th@Ithaf\par}
+    % vertically centred on the page (manual, section 3.2)
+    \vspace*{\dimexpr-\topskip\relax}\vspace*{\fill}\nointerlineskip
+    {\parskip\z@\raggedleft\singlespacing\bfseries\itshape \th@Ithaf\par}
+    \vspace*{\fill}
     \newpage \thispagestyle{empty} \ \newpage
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
