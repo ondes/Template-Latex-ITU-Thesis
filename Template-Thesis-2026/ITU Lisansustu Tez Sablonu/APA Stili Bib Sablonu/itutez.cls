@@ -66,7 +66,9 @@
 \RequirePackage{appendix}
 \usepackage[absolute]{textpos}
 \RequirePackage{graphicx}
-\usepackage{lscape}
+% pdflscape is lscape plus a mark in the PDF: a viewer shows a landscape page upright.
+% On paper nothing changes: the sheet is read by turning it to the right.
+\usepackage{pdflscape}
 % Landscape pages: the class sets the page number on the long edge, turned like the page
 % content, centred in the column and as far from the edge as on upright pages
 % (manual, sections 2.2 and 2.5). Nothing has to be placed by hand.
