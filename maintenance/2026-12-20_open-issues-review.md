@@ -12,7 +12,7 @@
 |---|---|
 | Closed on 2026-12-20 (10) | #4, #6, #7, #10, #12, #13, #16, #17, #19, #22 |
 | Open: fixed on the branch, close when it is merged (2) | #8, #14 |
-| Open: covered for theses by `Template-Thesis-2026`; maintainers decide (3) | #9, #11, #18 |
+| Open: fixed or covered in `Template-Thesis-2026` only; the two older thesis templates keep the old behaviour. Maintainers decide (3) | #9, #11, #18 |
 | Open: keep as enhancements (3) | #1, #2, #3 |
 
 ## Per issue
@@ -28,7 +28,7 @@
 | [#6][i6] | FBE cover centring | Obsolete | `\hspace*{190pt}` no longer exists; the name is one centred line | [Closed][c6]. Cover is redesigned in G1 |
 | [#7][i7] | hyperref `hidelinks` | Fixed | Set in all five, e.g. [defs.tex L38][tt-hyper] | [Closed][c7] |
 | [#8][i8] | Numbers above 99 in lists | Valid in Turkish | English is fine past 100. Turkish table list: colon collides from the 10th table of a chapter in Template-Thesis ([5.5em][tt-ltab]), from the 100th in V2 ([6em][v2-ltab]) | Fixed in all templates: `626b083`, `dbd4768`. Close when merged |
-| [#9][i9] | Dedication position | Valid under M | M §3.2 (p. 41): vertically centred, right-aligned. Ours sits in the upper third ([code][tt-ded]) | Fix in G1. Remove the `invalid` label |
+| [#9][i9] | Dedication position | Valid under M | M §3.2 (p. 41): vertically centred, right-aligned. Ours sits in the upper third ([code][tt-ded]) | Fixed in `Template-Thesis-2026`: `66aa5d9` (line centre 148.5 mm; upstream 138.0 mm). Not changed in the two older templates. Remove the `invalid` label |
 | [#10][i10] | ToC page numbers 12 pt | Fixed | [81882df][c818], [7234be5][c723]; measured 12 pt in thesis, V2 and Proposal PDFs | [Closed][c10] |
 | [#11][i11] | Turkish approval page | Mostly fixed | Layout matches English; colons of the two date lines are misaligned ([L1391–1392][tt-dates]) | Superseded by the new approval page in G1 |
 | [#12][i12] | More guidelines | Too vague | README now has a quick start | [Closed][c12] as not planned |

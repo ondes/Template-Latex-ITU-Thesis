@@ -2,7 +2,7 @@
 
 Date: 2026-12-20. For repo maintainers. Related: [2026 update plan](2026-12-20_lee-2026-update-plan.md).
 
-The audit describes **O** as downloaded. Three deviations are already fixed in our copy, `Template-Thesis-2026`: A12 (`3f6b085`), A6 (`dbd4768`), A5 (`ddc9558`).
+The audit describes **O** as downloaded. Eight deviations are fixed in our copy, `Template-Thesis-2026`: A1 (`048de52`), A2 (`a84cfbb`), A4 (`66aa5d9`), A5 (`ddc9558`), A6 (`dbd4768`), A12 (`3f6b085`), A20 (`ca0f28f`), A23 (`7b7024e`). The other twenty are open.
 
 ## Sources
 
