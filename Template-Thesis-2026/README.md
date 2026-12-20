@@ -38,7 +38,8 @@ Inside every template folder:
 ```
 thesis.tex / tez.tex          main file: thesis information, what goes in which order
 ituthesis.cls / itutez.cls    document class (page layout, cover pages); don't edit
-itubib.bst                    numbered bibliography style
+ituapa7.bst / ituapa7num.bst  bibliography style, APA 7 (author–year / numbered): apacite.bst with small changes
+itubib.bst                    earlier numbered style, no longer used
 thesis.bib / thesisApa.bib    your references (Turkish: tez.bib / tezApa.bib)
 preamble/   (tanimlar/)       defs.tex: extra packages and macros
 frontmatter/ (onsayfalar/)    foreword, abbreviations, symbols, Turkish and English abstracts
@@ -160,7 +161,8 @@ Her şablon klasörünün içinde:
 ```
 tez.tex / thesis.tex          ana dosya: tez bilgileri, bölümlerin sırası
 itutez.cls / ituthesis.cls    belge sınıfı (sayfa düzeni, kapaklar); değiştirmeyin
-itubib.bst                    numaralı kaynakça stili
+ituapa7.bst / ituapa7num.bst  kaynakça stili, APA 7 (yazar–yıl / numaralı): küçük değişikliklerle apacite.bst
+itubib.bst                    önceki numaralı stil, artık kullanılmıyor
 tez.bib / tezApa.bib          kaynaklarınız (İngilizce: thesis.bib / thesisApa.bib)
 tanimlar/   (preamble/)       defs.tex: ek paketler ve makrolar
 onsayfalar/ (frontmatter/)    önsöz, kısaltmalar, semboller, özet, summary
