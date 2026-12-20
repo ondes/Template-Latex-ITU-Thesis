@@ -1474,6 +1474,7 @@ KISALTMALAR\fi\normalfont}
      {\def\@noitemerr
        {\@latex@warning{Empty `thebibliography' environment}}%
       \endlist}
+\let\th@NumBib\thebibliography \let\th@endNumBib\endthebibliography
       
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1493,7 +1494,13 @@ KISALTMALAR\fi\normalfont}
   % APA 7 (manual, section 3.10; the apacite package follows APA 6): "et al." from the first
   % citation of a work with three or more authors; "&" also in a citation in the running text;
   % no place of publication; a thesis as "Title [Doctoral dissertation, University]"
-  \@ifpackageloaded{natbib}{\NAT@longnamesfalse}{}%
+  \@ifpackageloaded{natbib}{\NAT@longnamesfalse}{% numeric system (apacite loaded with "nocitation"):
+    % apacite writes the entries in APA 7 form; the list and its numbers are those of this class
+    \let\thebibliography\th@NumBib \let\endthebibliography\th@endNumBib
+    \renewcommand{\@biblabel}[1]{##1}%
+    \def\@lbibitem[##1]##2{\@bibitem{##2}}%
+    % no letter after the year ("2005a"): a source is identified by its number
+    \DeclareRobustCommand{\BCnt}[1]{}\DeclareRobustCommand{\BCntIP}[1]{}\DeclareRobustCommand{\BCntND}[1]{}}%
   \if@Ingilizce\renewcommand{\BBAB}{\&}\fi
   \DeclareRobustCommand{\APACaddressPublisher}[2]{\ifx\@empty##2\@empty{##1}\else{##2}\fi}%
   \let\APACaddressInstitution\APACaddressPublisher

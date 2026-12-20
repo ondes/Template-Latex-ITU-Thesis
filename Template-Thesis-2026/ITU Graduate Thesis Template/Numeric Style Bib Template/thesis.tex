@@ -168,6 +168,7 @@
 
 \usepackage{afterpage}
 \usepackage{tocloft}
+\usepackage[nocitation,notocbib]{apacite} % reference entries in APA 7 form; citations stay numeric (\cite{key} --> [1])
 % Include the ToC customization
 %\input{toc_customization}
 
@@ -281,7 +282,10 @@
 
 %In this template, the references are prepared according to APA7 style. ITU Graduate School accepts references prepared according to APA6 and APA7 styles, 
 %but these two styles should not be used together (i.e. only one should be selected and used).
-\bibliographystyle{itubib}     
+%\bibliographystyle{itubib}     
+% ituapa7num.bst is apacite.bst with the APA 7 rule for long author lists (up to 20 authors in the list)
+% and the entries in the order of their first citation.
+\bibliographystyle{ituapa7num}
 %---------------------------------------------------------------------------%
 
 % ---------------------------------------------------------------- %
