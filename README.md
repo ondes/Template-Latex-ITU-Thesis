@@ -10,49 +10,27 @@ Contributions are welcome!
 
 Unofficial status: this is a community project, not an ITU publication. Always check the current rules and documents on the [ITU Graduate School website](https://lee.itu.edu.tr/belgeler) before you submit.
 
-## Status against the 2026 ITU rules
+## Which folder to use
+
+| You are writing | Folder | Status | Main file | Sample PDFs |
+|---|---|---|---|---|
+| Master's thesis or doctoral dissertation | [`Template-Thesis-2026`](Template-Thesis-2026) | **2026 rules.** Official template v2.0.0 plus fixes. English or Turkish, APA or numbered citations | `thesis.tex` (English), `tez.tex` (Turkish) | [EN APA](Template-Thesis-2026/samples/en-apa.pdf) · [EN numeric](Template-Thesis-2026/samples/en-numeric.pdf) · [TR APA](Template-Thesis-2026/samples/tr-apa.pdf) · [TR numeric](Template-Thesis-2026/samples/tr-numeric.pdf) |
+| The same, in the pre-2026 format | [`Template-Thesis-V2`](Template-Thesis-V2) | **Pre-2026 rules.** natbib, author-year or numbered citations, DOIs in references | `tez.tex` | [EN](Template-Thesis-V2/tez.pdf) · [TR](Template-Thesis-V2/tez_tr.pdf) |
+| | [`Template-Thesis`](Template-Thesis) | **Pre-2026 rules.** Original ITU template | `thesis.tex` | [EN](Template-Thesis/thesis.pdf) · [TR](Template-Thesis/thesis_tr.pdf) |
+| Thesis proposal | [`Template-Thesis-Proposal`](Template-Thesis-Proposal) | Checked against the current LEE form | `thesisprop.tex` | [EN](Template-Thesis-Proposal/thesisprop.pdf) · [TR](Template-Thesis-Proposal/thesisprop_tr.pdf) |
+| Thesis progress report | [`Template-Thesis-ProgressReport`](Template-Thesis-ProgressReport) | Checked against the current LEE form | `thesisprog.tex` | [EN](Template-Thesis-ProgressReport/thesisprog.pdf) · [TR](Template-Thesis-ProgressReport/thesisprog_tr.pdf) |
+| Graduation project interim report | [`Template-GraduationProject-InterimReport`](Template-GraduationProject-InterimReport) | | `interimreport.tex` | [EN](Template-GraduationProject-InterimReport/interimreport.pdf) · [TR](Template-GraduationProject-InterimReport/interimreport_tr.pdf) |
 
 The Graduate School publishes the current documents at <https://lee.itu.edu.tr/belgeler>:
 
 - *ITU Thesis and Dissertation Writing Manual*, March 2026 (valid after Senate meeting 908 of 26 March 2026).
 - The official LaTeX thesis template, version 2.0.0 (October 2026).
 
-Which folder to use for a thesis:
+**`Template-Thesis-2026`** is that template with the fixes listed in its [CHANGES.md](Template-Thesis-2026/CHANGES.md). Where it still differs from the manual is listed in the [audit](maintenance/2026-12-20_manual-vs-official-template-audit.md).
 
-- **Use `Template-Thesis-2026` for the 2026 rules.** It is the official template v2.0.0 with fixes, listed in its [CHANGES.md](Template-Thesis-2026/CHANGES.md). Where the official template still differs from the manual is listed in the [audit](maintenance/2026-12-20_manual-vs-official-template-audit.md).
-- **`Template-Thesis` and `Template-Thesis-V2` predate these rules and do not follow them.** The differences include the covers, the approval page, the new declaration of academic integrity page, figure captions (now above the figure) and equation numbers (now regular, not bold).
+**`Template-Thesis` and `Template-Thesis-V2`** predate these rules and do not follow them. The differences include the covers, the approval page, the new declaration of academic integrity page, figure captions (now above the figure) and equation numbers (now regular, not bold).
 
-The work is tracked in the [2026 update plan](maintenance/2026-12-20_lee-2026-update-plan.md).
-
-## What is in this repository
-
-| Folder | Purpose | Main file |
-|---|---|---|
-| `Template-Thesis-2026` | Master's thesis / doctoral dissertation under the 2026 rules: official template v2.0.0 plus fixes. Four variants: English or Turkish, APA or numbered citations | `thesis.tex` (English), `tez.tex` (Turkish) |
-| `Template-Thesis` | Pre-2026 rules. Master's thesis / doctoral dissertation, original ITU template (English and Turkish) | `thesis.tex` |
-| `Template-Thesis-V2` | Pre-2026 rules. Thesis template with natbib, author-year or numbered citations and DOIs in references | `tez.tex` |
-| `Template-Thesis-Proposal` | Thesis proposal | `thesisprop.tex` |
-| `Template-Thesis-ProgressReport` | Thesis progress report | `thesisprog.tex` |
-| `Template-GraduationProject-InterimReport` | Graduation project interim report | `interimreport.tex` |
-| `maintenance` | Maintainers' reports and plans | [README.md](maintenance/README.md) |
-
-Each folder contains ready-to-read sample PDFs, in English and in Turkish (files ending in `_tr.pdf`). In `Template-Thesis-2026` they are in `samples/`.
-
-## What has changed since Version 2 was introduced
-
-- **2026 rules:** `Template-Thesis-2026` was added (see above).
-- **Headings:** a heading is no longer left as the last line of a page, in all templates except `Template-Thesis-V2`, which did not have the problem.
-- **Lists of tables and figures:** the label, for example "Çizelge 3.10", no longer collides with the colon or the caption, in all templates.
-- **Turkish version:** the Turkish and English versions were checked item by item in the templates (footnotes, equations, code listings, figures, abstracts, acknowledgments, headers and footers, spine pages, appendices, contents, and the lists of abbreviations, symbols, figures, tables and references). Turkish hyphenation patterns are loaded in the Turkish version, and "(continued)" in continued-table captions is translated.
-- **Language-dependent text:** a `\trentext{TR}{EN}` helper chooses the text for the selected language. It is used for sample content such as the dedication, the profession samples, the appendix titles and the summary-order sentence.
-- **Report templates:** the Proposal, Progress Report and Interim Report received the same Turkish fixes, and their build warnings were removed.
-- **Fonts and page numbers:** the text font is TeX Gyre Termes as a Times replacement, and page numbers are set to 12 pt in the report templates and in Template-Thesis.
-- **Proposal and Progress Report:** checked against the current LEE forms. The cover shows "Graduate School" (new `lisansustu` class option; the old `fenbilimleri` option still works), the contents page is headed "CONTENTS", and the Proposal has its own "Unique Aspect" chapter.
-- **Landscape pages:** in the Proposal, Progress Report and Interim Report they are now flagged in the PDF, so a PDF viewer shows them upright. Printed on portrait paper, they are read by turning the sheet to the right. Their page numbers sit at the same distance from the bottom as on portrait pages, and the content is centred.
-- **Page numbers and CV:** in Template-Thesis-V2 the page numbers are 1.5 cm above the bottom of the page, as in the other templates, and the CV in Template-Thesis no longer has a photo or personal data.
-- **Samples:** the sample bibliography entries were corrected (for example, entry types and punctuation), Turkish university names are used in the sample jury data, and the sample PDFs were rebuilt.
-- **Folder summary:** `folder_summary.pdf` was removed. What it said beyond this README is now in the section "What a template folder contains".
-- **Tooling:** a VS Code LaTeX Workshop build setup is included in `.vscode`.
+Each thesis folder has its own guide: [Template-Thesis-2026](Template-Thesis-2026/README.md), [Template-Thesis-V2](Template-Thesis-V2/README.md), [Template-Thesis](Template-Thesis/README.md). Maintainers' reports, plans and checks are in [maintenance](maintenance/README.md); the work on the 2026 rules is tracked in the [2026 update plan](maintenance/2026-12-20_lee-2026-update-plan.md).
 
 ## Quick start
 
@@ -75,6 +53,23 @@ This applies to the five older folders; `Template-Thesis-2026` describes its own
 - **Appendix files, `.bib` and `.bst`:** the appendix pages, your references and the ITU reference style.
 - **`fig/`:** the sample figures.
 - **Thesis folders only:** foreword, abbreviations, symbols, the summary in English and in Turkish, and the CV.
+
+## What has changed since Version 2 was introduced
+
+- **2026 rules:** `Template-Thesis-2026` was added (see above).
+- **This README:** starts with the choice of folder; `Template-Thesis` and `Template-Thesis-V2` have their own READMEs.
+- **Headings:** a heading is no longer left as the last line of a page, in all templates except `Template-Thesis-V2`, which did not have the problem.
+- **Lists of tables and figures:** the label, for example "Çizelge 3.10", no longer collides with the colon or the caption, in all templates.
+- **Turkish version:** the Turkish and English versions were checked item by item in the templates (footnotes, equations, code listings, figures, abstracts, acknowledgments, headers and footers, spine pages, appendices, contents, and the lists of abbreviations, symbols, figures, tables and references). Turkish hyphenation patterns are loaded in the Turkish version, and "(continued)" in continued-table captions is translated.
+- **Language-dependent text:** a `\trentext{TR}{EN}` helper chooses the text for the selected language. It is used for sample content such as the dedication, the profession samples, the appendix titles and the summary-order sentence.
+- **Report templates:** the Proposal, Progress Report and Interim Report received the same Turkish fixes, and their build warnings were removed.
+- **Fonts and page numbers:** the text font is TeX Gyre Termes as a Times replacement, and page numbers are set to 12 pt in the report templates and in Template-Thesis.
+- **Proposal and Progress Report:** checked against the current LEE forms. The cover shows "Graduate School" (new `lisansustu` class option; the old `fenbilimleri` option still works), the contents page is headed "CONTENTS", and the Proposal has its own "Unique Aspect" chapter.
+- **Landscape pages:** in the Proposal, Progress Report and Interim Report they are now flagged in the PDF, so a PDF viewer shows them upright. Printed on portrait paper, they are read by turning the sheet to the right. Their page numbers sit at the same distance from the bottom as on portrait pages, and the content is centred.
+- **Page numbers and CV:** in Template-Thesis-V2 the page numbers are 1.5 cm above the bottom of the page, as in the other templates, and the CV in Template-Thesis no longer has a photo or personal data.
+- **Samples:** the sample bibliography entries were corrected (for example, entry types and punctuation), Turkish university names are used in the sample jury data, and the sample PDFs were rebuilt.
+- **Folder summary:** `folder_summary.pdf` was removed. What it said beyond this README is now in the section "What a template folder contains".
+- **Tooling:** a VS Code LaTeX Workshop build setup is included in `.vscode`.
 
 ## Useful Links & Tools
 
