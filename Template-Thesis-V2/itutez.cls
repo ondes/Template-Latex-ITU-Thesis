@@ -729,6 +729,12 @@
     }%
   \fi}
 
+% A number wider than its column in the contents or a list (e.g. section "2.10") pushes
+% the title to the right instead of running into it. Numbers that fit are set as before.
+\renewcommand*\numberline[1]{%
+  \setbox\@tempboxa\hbox{#1}%
+  \ifdim\wd\@tempboxa>\@tempdima \box\@tempboxa\hskip 0.25em\relax
+  \else \hb@xt@\@tempdima{#1\hfil}\fi}
 \def\@loftline#1#2#3#4#5{
   \ifnum #1=\c@tocdepth \else
     \vskip \z@ \@plus.2\p@  
