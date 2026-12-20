@@ -1417,7 +1417,7 @@ KISALTMALAR\fi\normalfont}
 \newcommand{\eklerbolum}[1]{\par
     \setcounter{chapter}{#1}%
     \setcounter{section}{0}%
-	 \renewcommand{\theequation}{{ A.\arabic{equation}}}
+	 \renewcommand{\theequation}{\thechapter.\arabic{equation}}% letter of the appendix, period, number (manual, section 2.6.3)
 	 \setcounter{equation}{0}
     %\renewcommand\@chapapp{\appendixname}%
     \renewcommand\thechapter{\@Alph\c@chapter}
