@@ -17,23 +17,33 @@ The Graduate School publishes the current documents at <https://lee.itu.edu.tr/b
 - *ITU Thesis and Dissertation Writing Manual*, March 2026 (valid after Senate meeting 908 of 26 March 2026).
 - The official LaTeX thesis template, version 2.0.0 (October 2026).
 
-The thesis templates in this repository **predate these rules and do not yet follow them**. The differences include the covers, the approval page, the new declaration of academic integrity page, figure captions (now above the figure) and equation numbers (now regular, not bold). The work is tracked in the [2026 update plan](maintenance/2026-12-20_lee-2026-update-plan.md).
+Which folder to use for a thesis:
+
+- **Use `Template-Thesis-2026` for the 2026 rules.** It is the official template v2.0.0 with two fixes, listed in its [CHANGES.md](Template-Thesis-2026/CHANGES.md).
+- **`Template-Thesis` and `Template-Thesis-V2` predate these rules and do not follow them.** The differences include the covers, the approval page, the new declaration of academic integrity page, figure captions (now above the figure) and equation numbers (now regular, not bold).
+
+The work is tracked in the [2026 update plan](maintenance/2026-12-20_lee-2026-update-plan.md).
 
 ## What is in this repository
 
 | Folder | Purpose | Main file |
 |---|---|---|
-| `Template-Thesis` | Master's thesis / doctoral dissertation, original ITU template (English and Turkish) | `thesis.tex` |
-| `Template-Thesis-V2` | Thesis template with natbib, author-year or numbered citations and DOIs in references | `tez.tex` |
+| `Template-Thesis-2026` | Master's thesis / doctoral dissertation under the 2026 rules: official template v2.0.0 plus fixes. Four variants: English or Turkish, APA or numbered citations | `thesis.tex` (English), `tez.tex` (Turkish) |
+| `Template-Thesis` | Pre-2026 rules. Master's thesis / doctoral dissertation, original ITU template (English and Turkish) | `thesis.tex` |
+| `Template-Thesis-V2` | Pre-2026 rules. Thesis template with natbib, author-year or numbered citations and DOIs in references | `tez.tex` |
 | `Template-Thesis-Proposal` | Thesis proposal | `thesisprop.tex` |
 | `Template-Thesis-ProgressReport` | Thesis progress report | `thesisprog.tex` |
 | `Template-GraduationProject-InterimReport` | Graduation project interim report | `interimreport.tex` |
-| `folder_summary.pdf` | Two-page overview of all the folders above | |
+| `folder_summary.pdf` | Two-page overview of the five older folders; not yet updated for `Template-Thesis-2026` | |
+| `maintenance` | Maintainers' reports and plans | [README.md](maintenance/README.md) |
 
-Each folder contains ready-to-read sample PDFs, in English and in Turkish (files ending in `_tr.pdf`).
+Each folder contains ready-to-read sample PDFs, in English and in Turkish (files ending in `_tr.pdf`). In `Template-Thesis-2026` they are in `samples/`.
 
 ## What has changed since Version 2 was introduced
 
+- **2026 rules:** `Template-Thesis-2026` was added (see above).
+- **Headings:** a heading is no longer left as the last line of a page, in all templates except `Template-Thesis-V2`, which did not have the problem.
+- **Lists of tables and figures:** the label, for example "Çizelge 3.10", no longer collides with the colon or the caption, in all templates.
 - **Turkish version:** the Turkish and English versions were checked item by item in the templates (footnotes, equations, code listings, figures, abstracts, acknowledgments, headers and footers, spine pages, appendices, contents, and the lists of abbreviations, symbols, figures, tables and references). Turkish hyphenation patterns are loaded in the Turkish version, and "(continued)" in continued-table captions is translated.
 - **Language-dependent text:** a `\trentext{TR}{EN}` helper chooses the text for the selected language. It is used for sample content such as the dedication, the profession samples, the appendix titles and the summary-order sentence.
 - **Report templates:** the Proposal, Progress Report and Interim Report received the same Turkish fixes, and their build warnings were removed.
@@ -50,6 +60,8 @@ Each folder contains ready-to-read sample PDFs, in English and in Turkish (files
 2. Choose the options in `\documentclass[...]`, for example `ingilizce` or `turkce` for the language, and `onluarkali` (two-sided) or `tekyonlu` (one-sided). The comments at the top of the main file list all options.
 3. Build with `pdflatex`, then `bibtex`, then `pdflatex` twice.
 4. Edit the main file and the chapter files, and replace the sample text with your own.
+
+`Template-Thesis-2026` has its own guide, in English and Turkish: [Template-Thesis-2026/README.md](Template-Thesis-2026/README.md). Its options differ, for example `LisansustuEgitim` and `bez` or `karton`.
 
 
 ## Version 2 of the thesis template has introduced new capabilities and improvements.
