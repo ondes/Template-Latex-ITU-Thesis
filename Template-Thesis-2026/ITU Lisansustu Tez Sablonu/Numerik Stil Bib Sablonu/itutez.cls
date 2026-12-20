@@ -685,7 +685,6 @@ KISALTMALAR\fi\normalfont}
      \par}%
   \fi}
 
-\renewcommand\citepunct{,} %AKC:
 \newcommand{\specialcite}[1]{\@nameuse{b@#1}} %AKC
 
 %%%% İÇİNDEKİLER SAYFASINDAKİ HİZALAMALAR (INDENT MİKTARLARI)
