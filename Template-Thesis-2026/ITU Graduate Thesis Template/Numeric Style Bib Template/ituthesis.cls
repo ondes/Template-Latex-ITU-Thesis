@@ -132,6 +132,13 @@
 \let\@listi\@listI
 
 %======================================= HYPHENATION SETTINGS =======================================
+% Hyphenation patterns of the language of the text. The official template selects none, so
+% Turkish text was hyphenated by the English rules ("bulunuy-or"). The patterns are part of
+% the LaTeX format; where a format has none for Turkish, nothing changes. Minimum fragment
+% lengths as in babel. The reference list keeps the English rules: most titles are English.
+\newcommand*{\th@HeceTR}{\@ifundefined{l@turkish}{}{\language\l@turkish \lefthyphenmin\tw@ \righthyphenmin\thr@@}}
+\newcommand*{\th@HeceEN}{\@ifundefined{l@english}{\language\z@}{\language\l@english}\lefthyphenmin\tw@ \righthyphenmin\thr@@}
+\AtBeginDocument{\if@Ingilizce\else\th@HeceTR\fi}
 % Heceleme için hyphenpenalty değerini küçültebilirsiniz. 
 % Değer küçüldükçe hecelemek isteyecek, değer büyükdükçe hecelemekten kaçacaktır.
 \hyphenpenalty=5000
@@ -1336,7 +1343,7 @@ KISALTMALAR\fi\normalfont}
 %     \end{list}
      \singlespacing
      \sloppy
-     \th@ozetStash   % the actual ozet
+     \begingroup\th@HeceTR \th@ozetStash\par\endgroup   % the actual ozet, hyphenated as Turkish
      }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%    
 \newcommand{\th@Summarypage}{
@@ -1350,7 +1357,7 @@ KISALTMALAR\fi\normalfont}
      \vspace{12pt}  % başlıktan sonra 18 pt, paragraftan önce 6 pt
      \singlespacing
      \sloppy
-     \th@abstractStash   % the actual abstract
+     \begingroup\th@HeceEN \th@abstractStash\par\endgroup   % the actual abstract, hyphenated as English
      }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %\newcommand{\th@ozgecmispage}{
@@ -1451,7 +1458,7 @@ KISALTMALAR\fi\normalfont}
 \renewcommand{\@biblabel}[1]{#1}
 \renewenvironment{thebibliography}[1]{%\singlespacing
      \chapter*{\bibname}%
-     \singlespacing
+     \singlespacing\th@HeceEN
      \addtocontents{toc}{\protect\addvspace{0\p@}}
      \addcontentsline{toc}{chapter}{\bf{\protect\bibnameToC}}
      \@mkboth{\MakeUppercase\bibname}{\MakeUppercase\bibname}%
@@ -1482,7 +1489,7 @@ KISALTMALAR\fi\normalfont}
 \let\th@bibname\bibname
 \newcommand*{\th@APAAyar}{%
   \let\bibname\th@bibname
-  \renewcommand{\bibliographyprenote}{\singlespacing\interlinepenalty\@M % an entry is never split across two pages
+  \renewcommand{\bibliographyprenote}{\singlespacing\th@HeceEN\interlinepenalty\@M % an entry is never split across two pages
     \addcontentsline{toc}{chapter}{\bf{\protect\bibnameToC}}}%
   \setlength{\bibleftmargin}{12.5mm}\setlength{\bibindent}{-12.5mm}% 1,25 cm asılı girinti
   \setlength{\bibitemsep}{12pt}\setlength{\bibparsep}{0pt}%        önce ve sonra 6 pt
