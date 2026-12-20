@@ -1,0 +1,39 @@
+
+% Stress test: headings placed at 34 or 48 positions near the bottom of a page.
+% A heading must never be the last line of a page. check_pdf.py looks for the ZZ markers.
+\clearpage
+\newcount\zzk
+\def\zzlorem{\begingroup\sloppy Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est.\par\endgroup}
+\zzk=0
+\loop
+  \clearpage
+  \vspace*{\dimexpr 196mm + 1.5mm*\zzk\relax}
+  Filler line before the heading.\par
+  \section{ZZSEC\the\zzk\ heading}
+  \zzlorem
+  \subsection{ZZSUB\the\zzk\ heading}
+  \zzlorem\zzlorem
+  \advance\zzk by 1
+\ifnum\zzk<34 \repeat
+\zzk=0
+\loop
+  \clearpage
+  \vspace*{\dimexpr 196mm + 1.5mm*\zzk\relax}
+  Filler line before the heading.\par
+  \section*{ZZSTAR\the\zzk\ heading}
+  \zzlorem
+  \subsection*{ZZSSTAR\the\zzk\ heading}
+  \zzlorem
+  \advance\zzk by 1
+\ifnum\zzk<34 \repeat
+\zzk=0
+\loop
+  \clearpage
+  \vspace*{\dimexpr 176mm + 1.5mm*\zzk\relax}
+  Filler line before the heading.\par
+  \section{ZZCSEC\the\zzk\ heading}
+  \subsection{ZZCSUB\the\zzk\ heading}
+  \subsubsection{ZZCSSB\the\zzk\ heading}
+  \zzlorem\zzlorem
+  \advance\zzk by 1
+\ifnum\zzk<48 \repeat
