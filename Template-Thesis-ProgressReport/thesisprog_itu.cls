@@ -686,9 +686,15 @@ LİSTESİ\fi\normalfont}
 \renewcommand*\l@subsubsection{\@tocline{3}{3.3em}{3.0em}} 			
 \newcommand*\l@subsubsubsection{\@tocline{4}{4.3em}{4.9em}}         % {4}{4.4em}{4.9em}} - SBÖ
 \def\toclevel@subsubsubsection{4} % Bookmark level for hyperref
-\renewcommand*\l@table{\@lofline{1}{0em}{5.5em}}  					
+% Label column of the lists of tables and figures. It is widened when a label with a
+% three-digit number (e.g. "\c{C}izelge 3.100") would not fit; the colon sits 8pt inside it.
+\newlength{\th@ListLabelWidth}
+\newcommand{\th@SetListLabelWidth}[2]{% #1 usual width, #2 label name
+  \settowidth{\th@ListLabelWidth}{\bfseries #2\ 0.000}\addtolength{\th@ListLabelWidth}{8pt}%
+  \ifdim\th@ListLabelWidth<#1\relax \setlength{\th@ListLabelWidth}{#1}\fi}
+\renewcommand*\l@table{\@lofline{1}{0em}{\th@ListLabelWidth}}  					
 %\renewcommand*\l@figure\l@table									% Removed - SBÖ
-\renewcommand*\l@figure{\@lofline{1}{0em}{6em}}  					% {1}{0em}{5.5em}} - SBÖ
+\renewcommand*\l@figure{\@lofline{1}{0em}{\th@ListLabelWidth}}  					% {1}{0em}{5.5em}} - SBÖ
 
 %========================= WARNINGS IF SOME PARTS ARE MISSING WHEN COMPILED ===========================
 \newcommand*{\th@baslikbir}{
@@ -1189,6 +1195,7 @@ LİSTESİ\fi\normalfont}
     \addcontentsline{toc}{part}{\bf{\protect\listtablenameToC}}
     \setlength{\th@oldparskip}{\parskip}
     \setlength{\parskip}{\LoTparskip}
+    \th@SetListLabelWidth{5.5em}{\tablename}%
     \@starttoc{lot}
     \setlength{\parskip}{\th@oldparskip}
     \let\numberline\orig@numberline
@@ -1211,6 +1218,7 @@ LİSTESİ\fi\normalfont}
     \addcontentsline{toc}{part}{\bf{\protect\listfigurenameToC}}
     \setlength{\th@oldparskip}{\parskip}
     \setlength{\parskip}{\LoFparskip}
+    \th@SetListLabelWidth{6em}{\figurename}%
     \@starttoc{lof}
     \setlength{\parskip}{\th@oldparskip}
     \let\numberline\orig@numberline

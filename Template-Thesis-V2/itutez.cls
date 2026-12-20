@@ -603,12 +603,18 @@
 %========================================= CAPTION SETTINGS =========================================
 
 \DeclareCaptionLabelSeparator{colon}{\bfseries~:~}
-\DeclareCaptionListFormat{itutable}{\begin{tabular}{@{}p{5.3em}@{}r@{}}
+% Label column of the lists of tables and figures. It is widened when a label with a
+% three-digit number (e.g. "\c{C}izelge 3.100") would not fit.
+\newlength{\th@ListLabelWidth}
+\newcommand{\th@SetListLabelWidth}[1]{% #1 label name
+  \settowidth{\th@ListLabelWidth}{\bfseries #1~0.000}%
+  \ifdim\th@ListLabelWidth<5.3em \setlength{\th@ListLabelWidth}{5.3em}\fi}
+\DeclareCaptionListFormat{itutable}{\begin{tabular}{@{}p{\th@ListLabelWidth}@{}r@{}}
   \bfseries\tablename#1~\thetable & \bfseries : \\ \end{tabular}}
-\DeclareCaptionListFormat{itufigure}{\begin{tabular}{@{}p{5.3em}@{}r@{}}
+\DeclareCaptionListFormat{itufigure}{\begin{tabular}{@{}p{\th@ListLabelWidth}@{}r@{}}
 \bfseries\figurename#1~\thefigure & \bfseries : \\ \end{tabular}}
 \DeclareCaptionLabelFormat{subfigure}{\figurename#1~\thefigure\alph{subfigure}}
-\DeclareCaptionListFormat{itusubfigure}{\begin{tabular}{@{}p{5.3em}@{}r@{}}
+\DeclareCaptionListFormat{itusubfigure}{\begin{tabular}{@{}p{\th@ListLabelWidth}@{}r@{}}
   \bfseries\figurename~#1\alph{subfigure} & \bfseries : \\ \end{tabular}}
 \captionsetup[table]{listformat=itutable,labelfont=bf,labelsep=colon,position=top,justification=centerlast,skip=6pt}
 \captionsetup[figure]{listformat=itufigure,labelfont=bf,labelsep=colon,position=bottom,justification=centerlast,skip=6pt}
@@ -741,9 +747,9 @@
 \renewcommand*\l@section{\@dottedtocline{1}{1.1em}{1.5em}} 
 \renewcommand*\l@subsection{\@dottedtocline{2}{2.2em}{2.3em}}
 \renewcommand*\l@subsubsection{\@dottedtocline{3}{3.3em}{3.0em}} 		
-\renewcommand*\l@table{\@loftline{1}{0em}{6em}}  					
-\renewcommand*\l@figure{\@loftline{1}{0em}{6em}}
-\renewcommand*\l@subfigure{\@loftline{1}{0em}{6em}}
+\renewcommand*\l@table{\@loftline{1}{0em}{\dimexpr\th@ListLabelWidth+0.7em\relax}}  					
+\renewcommand*\l@figure{\@loftline{1}{0em}{\dimexpr\th@ListLabelWidth+0.7em\relax}}
+\renewcommand*\l@subfigure{\@loftline{1}{0em}{\dimexpr\th@ListLabelWidth+0.7em\relax}}
 
 %======================== SECTION, SUBSECTION, AND SUBSUBSECTION SETTINGS =============================
 
@@ -1454,6 +1460,7 @@
 
     \setlength{\oldparskip}{\parskip}
     \setlength{\parskip}{\loftparskip}
+    \th@SetListLabelWidth{\tablename}%
     \@starttoc{lot}
     \setlength{\parskip}{\oldparskip}
     }
@@ -1481,6 +1488,7 @@
 
     \setlength{\oldparskip}{\parskip}
     \setlength{\parskip}{\loftparskip}
+    \th@SetListLabelWidth{\figurename}%
     \@starttoc{lof}
     \setlength{\parskip}{\oldparskip}
     }
