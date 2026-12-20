@@ -1371,11 +1371,12 @@ KISALTMALAR\fi\normalfont}
 \newcommand{\cvogrenim}[2]{\par\noindent\hangindent 30mm\hangafter\@ne\makebox[30mm][l]{\textbf{#1}}\textbf{:} #2\par}
 \newcommand{\cvyayin}[1]{\par\noindent\hangindent 12.5mm\hangafter\@ne #1\par}
 % Kısaltma ve sembol listesi girdisi: \kisaltma{AIC}{Akaike information criterion}
-% (terim ve iki nokta kalın; açıklamanın devam satırları ilk satırla aynı hizada)
+% Term in bold, then a bold colon in a column 25 mm from the margin, then the definition;
+% continuation lines start at the colon column (manual, section 3.5)
 \newlength{\th@ListeEtiket}\setlength{\th@ListeEtiket}{25mm}
 \newcommand{\kisaltma}[2]{\par\noindent\hangindent\th@ListeEtiket\hangafter\@ne
-  \sbox\z@{\textbf{#1:}\ }\ifdim\wd\z@<\th@ListeEtiket\makebox[\th@ListeEtiket][l]{\textbf{#1:}}\else\usebox\z@\fi
-  #2\par}
+  \sbox\z@{\textbf{#1}\ }\ifdim\wd\z@<\th@ListeEtiket\makebox[\th@ListeEtiket][l]{\textbf{#1}}\else\usebox\z@\fi
+  \textbf{:}\ #2\par}
 \let\sembol\kisaltma
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
