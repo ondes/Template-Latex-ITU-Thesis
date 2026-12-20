@@ -10,7 +10,7 @@ Tasks and reports for maintainers. One file per item, named `YYYY-MM-DD_topic.md
 
 ## Checks
 
-`maintenance/checks/run.sh` builds every template in English and Turkish and runs the layout stress tests: no heading as the last line of a page, right page numbers in the contents, list labels clear of their captions. `run.sh quick` only builds the samples. The header of [run.sh](checks/run.sh) lists what it needs.
+`maintenance/checks/run.sh` builds every template in English and Turkish and runs the layout stress tests: no heading as the last line of a page, right page numbers in the contents, list labels clear of their captions. For `Template-Thesis-2026` it also builds each of the four folders with a test bibliography and compares the citation forms and the reference list with the manual (APA 7, author–date and numeric). `run.sh quick` only builds the samples. The header of [run.sh](checks/run.sh) lists what it needs.
 
 The same script runs on pull requests through [.github/workflows/checks.yml](../.github/workflows/checks.yml).
 

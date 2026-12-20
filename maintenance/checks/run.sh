@@ -8,7 +8,9 @@
 #            undefined reference or citation;
 #         2. stress builds (snippets/ appended to two chapters): no heading is the last
 #            line of a page, contents page numbers are right, list labels do not run
-#            into captions, no overfull line. See check_pdf.py.
+#            into captions, no overfull line. See check_pdf.py;
+#         3. Template-Thesis-2026 with snippets/citations*: citation forms and reference
+#            list follow the manual (APA 7, author-date and numeric). See check_cite.py.
 # Needs:  latexmk, pdflatex, bibtex, perl, python3, pdftotext and pdfinfo (poppler).
 # Env:    JOBS (parallel builds, default 4), CHECK_WORKDIR (build folder, default: a new temp folder).
 set -u
@@ -62,6 +64,22 @@ build() {  # label, folder, main, en|tr|keep, [last chapter, chapter with floats
   fi
 }
 
+cite() {  # label, folder, main, chapter, apa|numeric, en|tr -> one result line
+  local label=$1 src=$2 main=$3 dir="$WORK/$1" res="$WORK/results/$1.txt"
+  mkdir -p "$dir" && cp -R "$ROOT/$src/." "$dir/"
+  cp "$HERE/snippets/citations.bib" "$dir/checkcitations.bib"
+  cat "$HERE/snippets/citations-$5.tex" >> "$dir/$4"
+  perl -pi -e 's/^\\bibliography\{[^}]*\}/\\bibliography{checkcitations}/' "$dir/$main.tex"
+  (cd "$dir" && latexmk -norc -pdf -outdir=out -interaction=nonstopmode \
+      -pdflatex='pdflatex -no-shell-escape %O %S' "$main.tex" > console.txt 2>&1)
+  local rc=$? log="$dir/out/$main.log"
+  if [ "$rc" != 0 ] || [ "$(grep -c '^!' "$log" 2>/dev/null)" != 0 ]; then
+    echo "FAIL  cite    $label: build failed, latexmk status $rc (log: $log)" > "$res"
+    return
+  fi
+  python3 "$HERE/check_cite.py" "$dir/out/$main.pdf" "$5" "$6" "$label" > "$res" 2>&1
+}
+
 throttle() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep 1; done; }
 
 echo "Build folder: $WORK"
@@ -74,6 +92,11 @@ done <<< "$OLDER"
 while IFS='|' read -r dir main last floats key; do
   throttle; build "$key" "$dir" "$main" keep &
   if [ "$MODE" != quick ] && [ -n "$last" ]; then throttle; build "$key-stress" "$dir" "$main" keep "$last" "$floats" & fi
+  if [ "$MODE" != quick ]; then
+    case $key in *apa) style=apa ;; *) style=numeric ;; esac
+    case $main in tez) chapter=bolumler/ch6.tex; lang=tr ;; *) chapter=chapters/ch6.tex; lang=en ;; esac
+    throttle; cite "$key-cite" "$dir" "$main" "$chapter" "$style" "$lang" &
+  fi
 done <<< "$T2026"
 wait
 
