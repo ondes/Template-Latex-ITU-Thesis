@@ -1198,6 +1198,9 @@ KISALTMALAR\fi\normalfont}
       bakımından \if@Doktora doktora\else yüksek lisans\fi\ derecesi için yeterli bulunmuştur.
       \fi
       \par\vfil}
+    % The signature rows start 9 cm from the top. The box keeps the date line at 25 cm
+    % when there are fewer than seven rows (manual, section 2.8).
+    \vbox to 160mm{%
     \th@ImzaSatiri{\th@Dil{Danışman:}{Advisor:}}{\th@TezYoneticisi}{\th@TezYoneticisiUniv}{20mm}{1}
     \th@JuriSatiri{\th@Dil{Eş Danışman:}{Co-Advisor:}}{\th@esdanisman}{\th@esdanismanuniv}
     \th@ImzaSatiri{\th@Dil{Jüri Üyeleri:}{Jury Members:}}{\th@juribir}{\th@juribiruniv}{20mm}{1}
@@ -1205,7 +1208,7 @@ KISALTMALAR\fi\normalfont}
     \th@JuriSatiri{}{\th@juriuc}{\th@juriucuniv}
     \th@JuriSatiri{}{\th@juridort}{\th@juridortuniv}
     \th@JuriSatiri{}{\th@juribes}{\th@juribesuniv}
-    \vspace{20mm}
+    \vss}
     \th@ImzaSatiri{\th@Dil{Savunma Tarihi:}{Date of Defense:}}{\th@Dil{\th@tezsavunmatarih}{\th@defencedate}}{}{20mm}{0}
     \endgroup
    }
