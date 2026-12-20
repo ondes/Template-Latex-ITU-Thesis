@@ -1060,8 +1060,11 @@ KISALTMALAR\fi\normalfont}
 \newcommand*{\th@KOndort}{\fontsize{14}{16.1}\selectfont}
 \newcommand*{\th@KOniki}{\fontsize{12}{13.8}\selectfont}
 % \th@KBlok{dikey referans: 0 = üst, 1 = alt}{sayfa üstünden mm}{içerik}
+% Horizontal centre of the cover blocks, in mm from the left page edge: the page centre
+% on the outer cover, the column centre (margins 4 cm and 2.5 cm) on the inner covers.
+\newcommand*{\th@KMerkez}{105}
 \newcommand{\th@KBlok}[3]{%
-  \begin{textblock}{145}[0.5,#1](105,#2)\centering\fontfamily{ptm}\selectfont#3\end{textblock}}
+  \begin{textblock}{145}[0.5,#1](\th@KMerkez,#2)\centering\fontfamily{ptm}\selectfont#3\end{textblock}}
 
 % Dil verileri: \th@KVeri{tr} veya \th@KVeri{en}
 \newcommand*{\th@KVeri}[1]{%
@@ -1093,7 +1096,7 @@ KISALTMALAR\fi\normalfont}
 % Dış ve iç kapakta ortak olan kısımlar: üniversite adı, logo, tez adı
 \newcommand*{\th@KUst}{%
   \th@KBlok{0}{30}{\th@KOndort\bfseries\th@KStrut\th@K@Univ}%
-  \begin{textblock}{30}[0.5,0](105,55)%
+  \begin{textblock}{30}[0.5,0](\th@KMerkez,55)%
     \includegraphics[width=30mm,height=40mm]{\th@KapakLogo}%
   \end{textblock}%
   \th@KBlok{1}{130}{\th@KOndort\bfseries
@@ -1123,6 +1126,7 @@ KISALTMALAR\fi\normalfont}
   \BolumSagdaKalsin
   \thispagestyle{empty}%
   \begingroup
+  \def\th@KMerkez{112.5}% centred within the column (manual, section 2.7.1.2)
   \TPHorizModule=1mm\TPVertModule=1mm
   \textblockorigin{0pt}{-\voffset}% konumlar \voffset'ten bağımsız, sayfa kenarından ölçülür
   \th@KVeri{#1}%
