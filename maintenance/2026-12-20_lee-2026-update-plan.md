@@ -108,9 +108,9 @@ APA 7 conformance of our `.bst` output was not checked.
 
 - **Options:** **O** uses `LisansustuEgitim` and `karton`; we use `lisansustu`, `fenbilimleri` and `dijital`. Accept the official names as aliases. *Open.*
 - **Licence:** this repository has no licence file. **O**'s MIT notice is kept in `Template-Thesis-2026/LICENSE`. A licence for the rest is *open*.
-- **README:** *done* — links, status note and folder table.
-- **Sample PDFs:** *done* for all templates; the TT PDFs were stale after [#24][pr24] and [#25][pr25]. `folder_summary.pdf` is *open*: its generator is not in the repository.
-- **Checks on pull requests:** build every template in both languages; run the heading and list stress tests; probe the page-number position. The scripts exist locally in `.tmp/scripts/`.
+- **README:** *done* — links, status note, and a table that starts with the choice of folder (`4273d56`). `Template-Thesis` and `Template-Thesis-V2` have their own READMEs (`9a1714f`, `f13a539`).
+- **Sample PDFs:** *done* for all templates; the TT PDFs were stale after [#24][pr24] and [#25][pr25]. `folder_summary.pdf` is *removed* (`c06161e`): its generator was never in the repository; the root README carries what it added.
+- **Checks on pull requests:** *done* — [`maintenance/checks/run.sh`](checks/run.sh) builds every template in both languages and runs the heading, list and citation tests (32 checks); [`.github/workflows/checks.yml`](../.github/workflows/checks.yml) runs it on pull requests. The workflow has not run yet: no pull request is open.
 
 ## 5. Old issues against this plan
 
@@ -237,7 +237,7 @@ Still open:
 - Our additions are not ported to `Template-Thesis-2026`: one source for Turkish and English, landscape handling.
 - `Template-Thesis-2026`, A21: seven APA 7 points are not met with `apacite` (conference presentations, unpublished manuscripts, comma inside quotation marks, repeated publisher, numeric months, order of Turkish letters and UTF-8 names in `.bib`, source types without an entry type). Meeting them would need `biblatex-apa` with `biber`, or more changes to the style file (not tried).
 - `Template-Thesis-2026`: six decisions for the maintainers or the Graduate School, among them the LPPL style files in an MIT folder, the form of appendix equation numbers (I3) and the paragraph spacing (I1). List: [audit][audit-status].
-- G8: option aliases, repository licence, `folder_summary.pdf`.
+- G8: option aliases, repository licence.
 - D5: nothing is sent upstream.
 
 [base]: https://github.com/ondes/Template-Latex-ITU-Thesis/tree/ab19fbb
