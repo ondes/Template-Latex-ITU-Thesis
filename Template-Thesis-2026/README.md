@@ -1,5 +1,9 @@
 # ITU Graduate Thesis LaTeX Template / İTÜ Lisansüstü Tez LaTeX Şablonu
 
+> **Unofficial, modified copy.** This folder is the official ITU Graduate School template v2.0.0 plus the fixes listed in [CHANGES.md](CHANGES.md). The official template is at <https://lee.itu.edu.tr/belgeler>. Report problems with this copy in this repository's issues, not to lee@itu.edu.tr.
+>
+> **Resmi olmayan, değiştirilmiş kopya.** Bu klasör, İTÜ Lisansüstü Eğitim Enstitüsü'nün resmi şablonuna (v2.0.0) [CHANGES.md](CHANGES.md) dosyasındaki düzeltmelerin eklenmiş hâlidir. Resmi şablon: <https://lee.itu.edu.tr/belgeler>. Bu kopyadaki sorunları lee@itu.edu.tr adresine değil, bu deponun "Issues" sayfasına bildirin.
+
 **[English](#english) · [Türkçe](#türkçe)**
 
 ---
