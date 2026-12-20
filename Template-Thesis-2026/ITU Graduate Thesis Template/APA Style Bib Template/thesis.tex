@@ -238,6 +238,11 @@
 \renewcommand\cftafterloftitle{\hfill\null\\[20pt]\null\hfill\bf\underline{Page}}
 \renewcommand\cftafterlottitle{\hfill\null\\[20pt]\null\hfill\bf\underline{Page}}
 
+% tocloft leaves a space after the title of the two lists (not after the contents title);
+% it moved the "Page" label 1.1 mm to the left of the page-number column.
+\let\ituCftMarkLof\cftmarklof \renewcommand{\cftmarklof}{\unskip\ituCftMarkLof}
+\let\ituCftMarkLot\cftmarklot \renewcommand{\cftmarklot}{\unskip\ituCftMarkLot}
+
 \renewcommand{\cftafterloftitleskip}{12pt} % for list of figures
 \renewcommand{\cftafterlottitleskip}{12pt} % for list tables
 \setlength{\cftaftertoctitleskip}{12pt}
