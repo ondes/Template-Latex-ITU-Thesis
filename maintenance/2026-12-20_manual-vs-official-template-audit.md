@@ -108,7 +108,9 @@ Severity: **High** = breaks a stated rule in ordinary use and the author cannot 
 | A27 | Fixed | `8d0fba7` | "( A.1)" in Appendix B and C → "(B.1)", "(C.1)", the form of §2.6.3. The form "(A 1.1)" of §3.11 is not implemented (I3) |
 | A28 | Fixed | `dc65131` | Commented photo, birth and e-mail lines and four copies of `fig/photo.png` removed; output unchanged |
 
-Page counts of the samples: 57, 55, 57, 55 → 57 in all four (the numeric folders now list the 48 example entries of the APA folders). `maintenance/checks/run.sh`: 32 checks pass, four of them new (`check_cite.py`, citation forms and list of the four folders).
+Page counts of the samples: 57, 55, 57, 55 → 57 in all four (the numeric folders now list the 48 example entries of the APA folders). With the sample table of `198878b`: 59 in all four. `maintenance/checks/run.sh`: 32 checks pass, four of them new (`check_cite.py`, citation forms and list of the four folders).
+
+Beyond the findings, one rule that **O** does not implement is implemented in our copy: tables over one page (§2.6.1, p. 21; G3) with `longtable` and `\continuedcaption`, `198878b`, change 33 in CHANGES.md. Figures continued on a further page can use `\continuedcaption` too; this is not in the sample. The other seven rules marked "Not implemented" are unchanged.
 
 ### A21 and A22: approach and what remains
 

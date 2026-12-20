@@ -211,8 +211,12 @@ Commits are on `bar/itu_lee_updates_2026march`; there is no pull request yet.
 | `ac800da` | `maintenance/checks/`: citation forms and reference list of the four folders | G8 |
 | `e3f6988` | `Template-Thesis-2026`: sample PDFs rebuilt | G8 |
 | `8287343`, `927afbd` | `CHANGES.md` lists changes 11 to 31; the audit records the status of each finding | G8 |
+| `b103994` | Turkish text hyphenated by the Turkish rules, as in V2 | G8 |
+| `198878b` | Tables longer than one page: `longtable`, `\continuedcaption`, as in TT and V2 | G3 |
+| `1a9e63c` | Landscape pages shown upright on screen (`pdflscape`), as in V2 | G4 |
+| `d069777`, `c372958` | `Template-Thesis-2026`: sample PDFs rebuilt; `CHANGES.md` lists changes 32 to 34 | G8 |
 
-Rows from `3cee2c1` to `f390ed9` change `Template-Thesis-2026` only, in its four folders.
+Rows from `3cee2c1` to `f390ed9` and from `b103994` to `1a9e63c` change `Template-Thesis-2026` only, in its four folders.
 
 Checks, before → after. Headings: stranded as the last line of a page, in a sweep of 34 positions (`\section*`) and 3 × 48 positions (heading directly followed by sub-headings).
 
@@ -225,16 +229,17 @@ Checks, before → after. Headings: stranded as the last line of a page, in a sw
 | Proposal, Interim Report | not built before → 0 | not built before → 0 | Same code as TT; not stress-built |
 | V2 | 0, unchanged | 0, unchanged | Turkish: overflows at x.100 → fits |
 
-- Every template builds in English and Turkish with 0 errors and 0 undefined references. Page counts are unchanged, except in the two numeric folders of `Template-Thesis-2026`: 55 → 57, because their sample now lists the 48 example entries of the APA folders.
-- `maintenance/checks/run.sh` repeats these tests: 32 checks pass on `927afbd`, in about one minute with `JOBS=8`. Four are new (`check_cite.py`): APA 7 citation forms, author lists and numeric lists of the four folders of `Template-Thesis-2026`. The pull-request workflow has not run yet.
+- Every template builds in English and Turkish with 0 errors and 0 undefined references. Page counts are unchanged, except in the two numeric folders of `Template-Thesis-2026`: 55 → 57, because their sample now lists the 48 example entries of the APA folders. The sample table of `198878b` then adds two pages: 59 in all four.
+- `maintenance/checks/run.sh` repeats these tests: 32 checks pass on `927afbd` and again on `1a9e63c`, in about one minute with `JOBS=8`. Four are new (`check_cite.py`): APA 7 citation forms, author lists and numeric lists of the four folders of `Template-Thesis-2026`. The pull-request workflow has not run yet.
 - Audit fixes, measured: inner covers centred at 112.5 mm (105.0 before); date of defense at 250.0 mm with four and with seven signature rows (190 with four before); dedication line centre at 148.5 mm (138.0 before); reference list shifted in 13 steps: 0 with a split entry (5 APA, 4 numeric before); "[1], [3]" ("[1,3]" before). The other 23 findings, each with its before → after value: [audit][audit-status].
 - Contents page numbers of all 280 test headings are correct after the fix (7 were wrong in **O** before).
+- Features taken from TT and V2 (`b103994`, `198878b`, `1a9e63c`), measured on the four samples: 0 errors, 0 warnings, 0 overfull boxes. Turkish samples: line breaks change on 4 of 57 pages ("bulunuy-or" → "bulunu-yor"), English samples: none. Long table: caption 31.6 pt below the text and text 36.7 pt below the last row (table float: 31.7 and 36.7); the second page starts with "Table 3.4 (continued): …" and the column headers. Landscape pages 38, 41 and 42 carry the rotation mark; their content is unchanged.
 - Scripts and snippets are local: `.tmp/scripts/`, `.tmp/stress-tests/`.
 
 Still open:
 
 - TT and V2 are not brought to the 2026 rules (G1–G6); `Template-Thesis-2026` replaces them (D1a, D2). Maintainers to confirm.
-- Our additions are not ported to `Template-Thesis-2026`: one source for Turkish and English, landscape handling.
+- Not taken over from TT and V2, on purpose: one source for Turkish and English and the switch between citation styles (they would end the folder-by-folder match with upstream), the undergraduate, old-institute and `dijital` options, fonts. The spine: V2's `\sirt` only stores its argument and prints nothing; TT draws a spine page by hand at the end of `resume.tex`. The manual (§2.7.1.1) puts the spine on the bound cover, which the bindery prints, so no spine page is added.
 - `Template-Thesis-2026`, A21: seven APA 7 points are not met with `apacite` (conference presentations, unpublished manuscripts, comma inside quotation marks, repeated publisher, numeric months, order of Turkish letters and UTF-8 names in `.bib`, source types without an entry type). Meeting them would need `biblatex-apa` with `biber`, or more changes to the style file (not tried).
 - `Template-Thesis-2026`: six decisions for the maintainers or the Graduate School, among them the LPPL style files in an MIT folder, the form of appendix equation numbers (I3) and the paragraph spacing (I1). List: [audit][audit-status].
 - G8: option aliases, repository licence.
