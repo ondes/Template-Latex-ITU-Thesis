@@ -3,7 +3,7 @@
 - **Date:** 2026-12-20
 - **Baseline:** `main` @ [`ab19fbb`][base], after PRs [#23][pr23], [#24][pr24], [#25][pr25]
 - **Scope:** the 18 issues open at the baseline
-- **Updated:** 2026-12-20. The ten issues marked for closing are closed; the Action column links to each closing comment.
+- **Updated:** 2026-12-20. The ten issues marked for closing are closed; the Action column links to each closing comment. #8 and #14 are fixed on branch `bar/itu_lee_updates_2026march` (not pushed).
 - **Related:** [LEE 2026 update plan](2026-12-20_lee-2026-update-plan.md) (groups G1–G8 referenced below)
 
 ## Result
@@ -11,7 +11,8 @@
 | Action | Issues |
 |---|---|
 | Closed on 2026-12-20 (10) | #4, #6, #7, #10, #12, #13, #16, #17, #19, #22 |
-| Open: fix through the 2026 plan (5) | #8, #9, #11, #14, #18 |
+| Open: fixed on the branch, close when it is merged (2) | #8, #14 |
+| Open: covered for theses by `Template-Thesis-2026`; maintainers decide (3) | #9, #11, #18 |
 | Open: keep as enhancements (3) | #1, #2, #3 |
 
 ## Per issue
@@ -26,13 +27,13 @@
 | [#4][i4] | Turkish letters | Fixed | T1 and UTF-8 loaded in every class; all five templates build in Turkish | [Closed][c4] |
 | [#6][i6] | FBE cover centring | Obsolete | `\hspace*{190pt}` no longer exists; the name is one centred line | [Closed][c6]. Cover is redesigned in G1 |
 | [#7][i7] | hyperref `hidelinks` | Fixed | Set in all five, e.g. [defs.tex L38][tt-hyper] | [Closed][c7] |
-| [#8][i8] | Numbers above 99 in lists | Valid in Turkish | English is fine past 100. Turkish table list: colon collides from the 10th table of a chapter in Template-Thesis ([5.5em][tt-ltab]), from the 100th in V2 ([6em][v2-ltab]) | Fix in G3 |
+| [#8][i8] | Numbers above 99 in lists | Valid in Turkish | English is fine past 100. Turkish table list: colon collides from the 10th table of a chapter in Template-Thesis ([5.5em][tt-ltab]), from the 100th in V2 ([6em][v2-ltab]) | Fixed in all templates: `626b083`, `dbd4768`. Close when merged |
 | [#9][i9] | Dedication position | Valid under M | M §3.2 (p. 41): vertically centred, right-aligned. Ours sits in the upper third ([code][tt-ded]) | Fix in G1. Remove the `invalid` label |
 | [#10][i10] | ToC page numbers 12 pt | Fixed | [81882df][c818], [7234be5][c723]; measured 12 pt in thesis, V2 and Proposal PDFs | [Closed][c10] |
 | [#11][i11] | Turkish approval page | Mostly fixed | Layout matches English; colons of the two date lines are misaligned ([L1391–1392][tt-dates]) | Superseded by the new approval page in G1 |
 | [#12][i12] | More guidelines | Too vague | README now has a quick start | [Closed][c12] as not planned |
 | [#13][i13] | Author-year `.bst` | Fixed | V2 ships [`itubib_name.bst`][v2-bst] | [Closed][c13]. APA 7 is handled in G5 |
-| [#14][i14] | Headings left at page bottom | Valid bug | `\goodbreak` right after the heading text ([L808 ff.][tt-good]). Stranded: 13 of 34 in Template-Thesis, 18 of 34 in Progress Report, 0 of 34 in V2. Proposal and Interim Report share the code (not test-built) | Fix in G2. M §3.1 (p. 40) forbids it |
+| [#14][i14] | Headings left at page bottom | Valid bug | `\goodbreak` right after the heading text ([L808 ff.][tt-good]). Stranded: 13 of 34 in Template-Thesis, 18 of 34 in Progress Report, 0 of 34 in V2. Proposal and Interim Report share the code (not test-built) | Fixed in all templates: `ec25eb7`, `3f6b085`; 0 stranded after. Close when merged. M §3.1 (p. 40) forbids it |
 | [#16][i16] | Project status | Answered in 2021 | — | [Closed][c16] |
 | [#17][i17] | Subfigures in list of figures | Fixed | No overlap in test builds of Template-Thesis and V2 | [Closed][c17] |
 | [#18][i18] | Bold equation numbers | Valid under M | M §2.6.3 (p. 23): regular font style. Bold in the four older templates ([defs.tex L79][tt-tag]), regular in V2 | Fix in G3 |
