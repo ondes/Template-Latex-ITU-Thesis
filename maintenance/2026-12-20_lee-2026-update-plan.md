@@ -3,8 +3,8 @@
 - **Date:** 2026-12-20
 - **Branch:** `bar/itu_lee_updates_2026march`
 - **Baseline:** `main` @ [`ab19fbb`][base]
-- **Status:** in progress on this branch, not pushed. Recommendations D1(a), D2 and D3 are applied; section 9 lists the commits and what is still open.
-- **Updated:** 2026-12-20, after ten issues were closed (section 5) and after the first fixes (section 9).
+- **Status:** in progress on this branch, no pull request yet. Recommendations D1(a), D2 and D3 are applied; section 9 lists the commits and what is still open.
+- **Updated:** 2026-12-20, after ten issues were closed (section 5) and after the audit fixes in `Template-Thesis-2026` (section 9).
 - **Related:** [open issues review](2026-12-20_open-issues-review.md); [audit of the official template against the manual](2026-12-20_manual-vs-official-template-audit.md) (IDs A1–A28 below)
 
 ## 1. Sources
@@ -84,8 +84,8 @@ Page-number values are the bottom of the number's text box, measured with `pdfto
 
 | Rule | M | O | TT | V2 |
 |---|---|---|---|---|
-| Author–date, APA 7, is the default | §3.10 (pp. 49–55) | `apacite`, `thesis.tex` L168: behaves as APA 6 (A21, open) | Numeric only, `thesis_itubib.bst` | Author–date, `itubib_name.bst` |
-| Numeric system only with department approval; entries still in APA 7 form | §3.10.2 (pp. 55–57) | `itubib.bst`: old entry form (A22, open); "[1,3]" instead of "[1], [3]" (A23, **fixed in our copy**) | ITU-specific style | `itubib_num.bst` |
+| Author–date, APA 7, is the default | §3.10 (pp. 49–55) | `apacite`, `thesis.tex` L168: behaves as APA 6 (A21). **Fixed in our copy**, except the points in the [audit][audit-status] | Numeric only, `thesis_itubib.bst` | Author–date, `itubib_name.bst` |
+| Numeric system only with department approval; entries still in APA 7 form | §3.10.2 (pp. 55–57) | `itubib.bst`: old entry form (A22); "[1,3]" instead of "[1], [3]" (A23). Both **fixed in our copy** | ITU-specific style | `itubib_num.bst` |
 | Hanging indent 1.25 cm; entry never split across pages | §3.10.1.3 (pp. 54–55) | Indent L1418–1420; entries were split (A20). **Fixed in our copy** | Not checked | Not checked |
 
 APA 7 conformance of our `.bst` output was not checked.
@@ -134,14 +134,14 @@ Closed, each with a comment that links to `main` @ `ab19fbb`: [#4][c4], [#6][c6]
 | ID | Point | Evidence |
 |---|---|---|
 | U1 | **Withdrawn.** 12.5 mm is the bottom of the line box; the digits end 13.4–13.5 mm above the edge, as on the manual's own pages | [audit](2026-12-20_manual-vs-official-template-audit.md), "Points already in the plan" |
-| U2 | Heading is "CONTENTS" in **M**, "TABLE OF CONTENTS" in **O** | M p. 5 and §3.1 (p. 40); O L610 |
+| U2 | Heading is "CONTENTS" in **M**, "TABLE OF CONTENTS" in **O**. Fix: `3cee2c1` | M p. 5 and §3.1 (p. 40); O L610 |
 | U3 | `\section*`, `\subsection*`, `\subsubsection*` can leave a heading as the last line of a page: 12 of 34 in the test. Fix: `3f6b085` | M §3.1 (p. 40); O L806, L840, L881 |
 | U4 | Lists of tables and figures: the Turkish label nearly touches the caption from table x.10 and overlaps at x.100; English touches at x.100. Fix: `dbd4768` | `tez.tex` L210 (`\cfttabnumwidth` 5.5em); A6 |
 | U6 | A numbered heading followed directly by a sub-heading can be split across pages: 25 of 144 in the test. The contents then shows the wrong page for the sub-heading (7 cases). Fix: `3f6b085` | M §3.1 (p. 40); O L785–L789 (`\goodbreak` before every heading, contents line outside the heading paragraph) |
 | U7 | Contents: a section number from x.10 overprints the heading. Fix: `ddc9558` | `thesis.tex` L194–196; A5 |
 | U5 | **M**'s contents page lists 2.7 Equations, 2.8 Covers, 2.9 Approval Page; the body has 2.6.3, 2.7, 2.8. Cross-references such as "see subsection 2.8.1.2" follow the contents numbering | M pp. 5, 23–32 |
 
-The audit adds 22 more findings on **O** (A1–A4, A7–A11, A13–A28) and two questions for the Graduate School: paragraph spacing (I1) and appendix equation numbers (I3). Of these, A1, A2, A4, A20 and A23 are fixed in our copy.
+The audit adds 22 more findings on **O** (A1–A4, A7–A11, A13–A28) and two questions for the Graduate School: paragraph spacing (I1) and appendix equation numbers (I3). All 28 are fixed in our copy, A21 in part: see the [audit][audit-status].
 
 ## 7. Proposed GitHub issues (not created yet)
 
@@ -154,9 +154,9 @@ The audit adds 22 more findings on **O** (A1–A4, A7–A11, A13–A28) and two 
 7. **Back matter and sample content** — G6. Relates to #2.
 8. **Report templates: shared fixes** — G7.
 9. **Repository: options, licence, README, PDFs, checks** — G8.
-10. **`Template-Thesis-2026`: remaining audit findings** — High: A21 (APA 7 citations), A22 (numeric entries in APA 7 form). Medium: A3, A13, A14, A18, A26, A27. Low: twelve.
+10. **`Template-Thesis-2026`: what the audit leaves** — the APA 7 points that `apacite` cannot produce (A21) and six decisions for the maintainers or the Graduate School, both in the [audit][audit-status].
 
-Items 3 and 4 are done on this branch; items 2 and 6 are done in `Template-Thesis-2026` as far as the audit fixes go.
+Items 3 and 4 are done on this branch; items 2, 5, 6 and 7 are done in `Template-Thesis-2026` as far as the audit goes.
 
 ## 8. Not reviewed
 
@@ -167,7 +167,7 @@ Items 3 and 4 are done on this branch; items 2 and 6 are done in `Template-Thesi
 
 ## 9. Progress on this branch
 
-Commits are local on `bar/itu_lee_updates_2026march`.
+Commits are on `bar/itu_lee_updates_2026march`; there is no pull request yet.
 
 | Commit | Change | Plan item |
 |---|---|---|
@@ -187,6 +187,32 @@ Commits are local on `bar/itu_lee_updates_2026march`.
 | `ca0f28f` | `Template-Thesis-2026`: reference entries not split | G5, A20 |
 | `7b7024e` | `Template-Thesis-2026`: "[1], [3]" | G5, A23 |
 | `b9651c1` | `Template-Thesis-2026`: sample PDFs rebuilt | G8 |
+| `ab5dc60`, `d6a8c17`, `99b31d3` | `Template-Thesis-2026`: README says the copy is unofficial and modified; the changes are under the MIT licence | G8 |
+| `3cee2c1` | "CONTENTS" as heading and contents entry | U2, A8 |
+| `2c9cbb4` | Contents: bold leader dots for Level 1 entries | G1, A7 |
+| `16f3294` | Preface: author name aligned to the right | G1, A9 |
+| `ae32c5e` | Abbreviations and symbols: aligned colon column | G6, A10 |
+| `ae6bef0` | Lists of tables and figures: "Page" on the page-number column | G1, A11 |
+| `2a2b3bb` | `tekyonlu` declared, with a warning: drafts only | G4, A19 |
+| `dc65131` | CV sample without photo, birth and e-mail lines | G6, A28 |
+| `e79bd7d` | The class places the page number of landscape pages | G4, A18 |
+| `2b681d3` | Sample: "Equation (3.1)"; landscape table with three rules | G3, A17 |
+| `230bc13` | 6 pt around lists; paragraph distance around block quotes | G3, A16 |
+| `9bdfaa8` | Headings in 1.5-line spacing, full space above L2 to L4 | G2, A13 |
+| `b2811e8` | 12 pt above and below equations | G3, A14 |
+| `f108a63` | Full space above the caption of a float | G3, A15 |
+| `3306e09` | Appendix text in single spacing | G6, A26 |
+| `8d0fba7` | Appendix equations numbered "(B.1)" | G6, A27 |
+| `061939e` | Subtitle on the covers and in the abstract titles: `\subtitle`, `\altbaslik` | G1, A3 |
+| `35b90f4` | APA 7 citations and author lists; new `ituapa7.bst` | G5, A21 |
+| `5f5b567` | Numeric list: number at the margin, text 12.5 mm in | G5, A24 |
+| `af17277` | Numeric folders: entries in APA 7 form, order of first citation; new `ituapa7num.bst` | G5, A22 |
+| `f390ed9`, `2e62cd6` | Sample entries cite and sort correctly; notes and usage guide name APA 7 and the new style files | G5, A25 |
+| `ac800da` | `maintenance/checks/`: citation forms and reference list of the four folders | G8 |
+| `e3f6988` | `Template-Thesis-2026`: sample PDFs rebuilt | G8 |
+| `8287343`, `927afbd` | `CHANGES.md` lists changes 11 to 31; the audit records the status of each finding | G8 |
+
+Rows from `3cee2c1` to `f390ed9` change `Template-Thesis-2026` only, in its four folders.
 
 Checks, before → after. Headings: stranded as the last line of a page, in a sweep of 34 positions (`\section*`) and 3 × 48 positions (heading directly followed by sub-headings).
 
@@ -199,9 +225,9 @@ Checks, before → after. Headings: stranded as the last line of a page, in a sw
 | Proposal, Interim Report | not built before → 0 | not built before → 0 | Same code as TT; not stress-built |
 | V2 | 0, unchanged | 0, unchanged | Turkish: overflows at x.100 → fits |
 
-- Every template builds in English and Turkish with 0 errors and 0 undefined references. Page counts are unchanged.
-- `maintenance/checks/run.sh` repeats these tests: 28 checks pass on the last commit, in about 2.5 minutes. The pull-request workflow has not run yet.
-- Audit fixes, measured: inner covers centred at 112.5 mm (105.0 before); date of defense at 250.0 mm with four and with seven signature rows (190 with four before); dedication line centre at 148.5 mm (138.0 before); reference list shifted in 13 steps: 0 with a split entry (5 APA, 4 numeric before); "[1], [3]" ("[1,3]" before).
+- Every template builds in English and Turkish with 0 errors and 0 undefined references. Page counts are unchanged, except in the two numeric folders of `Template-Thesis-2026`: 55 → 57, because their sample now lists the 48 example entries of the APA folders.
+- `maintenance/checks/run.sh` repeats these tests: 32 checks pass on `927afbd`, in about one minute with `JOBS=8`. Four are new (`check_cite.py`): APA 7 citation forms, author lists and numeric lists of the four folders of `Template-Thesis-2026`. The pull-request workflow has not run yet.
+- Audit fixes, measured: inner covers centred at 112.5 mm (105.0 before); date of defense at 250.0 mm with four and with seven signature rows (190 with four before); dedication line centre at 148.5 mm (138.0 before); reference list shifted in 13 steps: 0 with a split entry (5 APA, 4 numeric before); "[1], [3]" ("[1,3]" before). The other 23 findings, each with its before → after value: [audit][audit-status].
 - Contents page numbers of all 280 test headings are correct after the fix (7 were wrong in **O** before).
 - Scripts and snippets are local: `.tmp/scripts/`, `.tmp/stress-tests/`.
 
@@ -209,8 +235,9 @@ Still open:
 
 - TT and V2 are not brought to the 2026 rules (G1–G6); `Template-Thesis-2026` replaces them (D1a, D2). Maintainers to confirm.
 - Our additions are not ported to `Template-Thesis-2026`: one source for Turkish and English, landscape handling.
-- `Template-Thesis-2026`: twenty audit findings, see item 10 in section 7. A21 and A22 need a different citation package or bibliography style.
-- G8: option aliases, repository licence, `folder_summary.pdf`. The folder's `README.md` is the upstream text and does not say that the copy is modified.
+- `Template-Thesis-2026`, A21: seven APA 7 points are not met with `apacite` (conference presentations, unpublished manuscripts, comma inside quotation marks, repeated publisher, numeric months, order of Turkish letters and UTF-8 names in `.bib`, source types without an entry type). Meeting them would need `biblatex-apa` with `biber`, or more changes to the style file (not tried).
+- `Template-Thesis-2026`: six decisions for the maintainers or the Graduate School, among them the LPPL style files in an MIT folder, the form of appendix equation numbers (I3) and the paragraph spacing (I1). List: [audit][audit-status].
+- G8: option aliases, repository licence, `folder_summary.pdf`.
 - D5: nothing is sent upstream.
 
 [base]: https://github.com/ondes/Template-Latex-ITU-Thesis/tree/ab19fbb
@@ -258,3 +285,4 @@ Still open:
 [v2-cap]: https://github.com/ondes/Template-Latex-ITU-Thesis/blob/ab19fbb/Template-Thesis-V2/itutez.cls#L614
 [v2-ltab]: https://github.com/ondes/Template-Latex-ITU-Thesis/blob/ab19fbb/Template-Thesis-V2/itutez.cls#L744
 [v2-cv]: https://github.com/ondes/Template-Latex-ITU-Thesis/blob/ab19fbb/Template-Thesis-V2/ozgecmis.tex#L8-L50
+[audit-status]: 2026-12-20_manual-vs-official-template-audit.md#status-in-our-copy
