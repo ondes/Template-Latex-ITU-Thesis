@@ -1433,6 +1433,7 @@ KISALTMALAR\fi\normalfont}
               %\addtocontents{toc}{\protect\addvspace{0\p@}}
 %    \addcontentsline{toc}{chapter}{\bf{\protect\appendixnameToC}}
     \global \@appendixtrue
+    \singlespacing % appendix text: single line spacing, 6 pt before and after a paragraph (manual, section 3.11)
     }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \renewcommand{\@biblabel}[1]{#1}
