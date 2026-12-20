@@ -2,13 +2,22 @@
 
 This repo is unofficial! However,...
 
-This repo contains an updated version of the ITU LaTeX Thesis Template from the [ITU Graduate School Website](https://lee.itu.edu.tr/ogrenciler/belgeler).
+This repo contains an updated version of the ITU LaTeX Thesis Template from the [ITU Graduate School Website](https://lee.itu.edu.tr/belgeler).
 
 Volunteer contributors maintain this repository.
 
 Contributions are welcome!
 
-Unofficial status: this is a community project, not an ITU publication. Always check the current rules and documents on the [ITU Graduate School website](https://lee.itu.edu.tr/ogrenciler/belgeler) before you submit.
+Unofficial status: this is a community project, not an ITU publication. Always check the current rules and documents on the [ITU Graduate School website](https://lee.itu.edu.tr/belgeler) before you submit.
+
+## Status against the 2026 ITU rules
+
+The Graduate School publishes the current documents at <https://lee.itu.edu.tr/belgeler>:
+
+- *ITU Thesis and Dissertation Writing Manual*, March 2026 (valid after Senate meeting 908 of 26 March 2026).
+- The official LaTeX thesis template, version 2.0.0 (October 2026).
+
+The thesis templates in this repository **predate these rules and do not yet follow them**. The differences include the covers, the approval page, the new declaration of academic integrity page, figure captions (now above the figure) and equation numbers (now regular, not bold). The work is tracked in the [2026 update plan](maintenance/2026-12-20_lee-2026-update-plan.md).
 
 ## What is in this repository
 
