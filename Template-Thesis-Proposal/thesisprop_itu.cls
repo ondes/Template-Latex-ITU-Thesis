@@ -31,6 +31,7 @@
 \newif\if@Bilisim
 \newif\if@Avrasya
 \newif\if@FenBilimleri
+\newif\if@Lisansustu
 \newif\if@UcakUzay
 \newif\if@ElektrikElektronik 								% Elektrik-Elektronik Fakültesi - SBÖ
 \newif\if@SosyalBilimler
@@ -44,6 +45,7 @@
 \DeclareOption{bilisim}{\@Bilisimtrue}
 \DeclareOption{avrasya}{\@Avrasyatrue}
 \DeclareOption{fenbilimleri}{\@FenBilimleritrue}
+\DeclareOption{lisansustu}{\@Lisansustutrue} % Graduate School (Lisansustu Egitim Enstitusu), as on the current LEE forms
 \DeclareOption{ucakuzay}{\@UcakUzaytrue}
 \DeclareOption{elektrikelektronik}{\@ElektrikElektroniktrue} % Elektrik-Elektronik Fakültesi - SBÖ
 \DeclareOption{sosyalbilimler}{\@SosyalBilimlertrue}
@@ -228,6 +230,11 @@
       \def\th@Institute{Informatics Institute}
       \def\th@Instituteiki{} 									% Added for onay page/front cover page simplicity - SBÖ
     \fi
+    \if@Lisansustu
+      \def\th@Enstitu{L\. isans\"ust\"u E\u g\. it\. im Enst\. it\"us\"u}
+      \def\th@Institute{Graduate School}
+      \def\th@Instituteiki{} 									% Nothing to fill in the second line
+    \fi
     \if@FenBilimleri
       \def\th@Enstitu{Fen B\. il\. imler\. i Enst\. it\"us\"u}
       \def\th@Institute{Graduate School of Science}
@@ -358,7 +365,7 @@
   \def\TarihKucuk{\th@tarihKucuk}
   \def\YoneticiBaslik{Tez Danışmanı}
   \def\DanismanBaslik{Tez Danışmanı}
-  \def\JuriBaslik{Jüri Üyeleri}
+  \def\JuriBaslik{J\"ur\. i \"Uyeler\. i} % dotted capital I when set in capitals (JÜRİ ÜYELERİ)
   \def\EklerinBasligi{EKLER}
 \fi
 %====================================== BIBTEX ICIN TANIMLAMALAR =====================================
@@ -469,7 +476,7 @@
 \newcommand*{\th@ChapHead}[1]{\protect\th@ChapterStyle \protect\th@DoChapCenter #1}
 
 \newcommand*{\chapternameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce CHAPTER\else BÖLÜM\fi\normalfont}
-\newcommand*{\contentsnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce TABLE OF CONTENTS\else
+\newcommand*{\contentsnameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce CONTENTS\else
 İÇİNDEKİLER\fi\normalfont}
 \newcommand*{\listtablenameToC}{\fontfamily{qtm}\normalsize\selectfont \if@Ingilizce LIST OF TABLES\else ÇİZELGE
 LİSTESİ\fi\normalfont}
@@ -485,7 +492,7 @@ LİSTESİ\fi\normalfont}
 \def\bibname{\th@ChapHead{\if@Ingilizce REFERENCES\else KAYNAKLAR\fi}}
 \def\chaptername{\th@ChapHead{\if@Ingilizce CHAPTER\else BÖLÜM\fi}}
 \def\appendixname{\th@ChapHead{\if@Ingilizce APPENDIX\else EK\fi}}
-\def\contentsname{\th@ChapHead{\if@Ingilizce TABLE OF CONTENTS\else İÇİNDEKİLER\fi}}
+\def\contentsname{\th@ChapHead{\if@Ingilizce CONTENTS\else İÇİNDEKİLER\fi}}
 \def\listfigurename{\th@ChapHead{\if@Ingilizce LIST OF FIGURES\else ŞEKİL LİSTESİ\fi}}
 \def\listtablename{\th@ChapHead{\if@Ingilizce LIST OF TABLES\else ÇİZELGE LİSTESİ\fi}}
 \def\figurename{\bf \if@Ingilizce Figure\else Şekil\fi}
