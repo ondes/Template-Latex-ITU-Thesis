@@ -19,7 +19,7 @@ The Graduate School publishes the current documents at <https://lee.itu.edu.tr/b
 
 Which folder to use for a thesis:
 
-- **Use `Template-Thesis-2026` for the 2026 rules.** It is the official template v2.0.0 with two fixes, listed in its [CHANGES.md](Template-Thesis-2026/CHANGES.md).
+- **Use `Template-Thesis-2026` for the 2026 rules.** It is the official template v2.0.0 with fixes, listed in its [CHANGES.md](Template-Thesis-2026/CHANGES.md). Where the official template still differs from the manual is listed in the [audit](maintenance/2026-12-20_manual-vs-official-template-audit.md).
 - **`Template-Thesis` and `Template-Thesis-V2` predate these rules and do not follow them.** The differences include the covers, the approval page, the new declaration of academic integrity page, figure captions (now above the figure) and equation numbers (now regular, not bold).
 
 The work is tracked in the [2026 update plan](maintenance/2026-12-20_lee-2026-update-plan.md).
