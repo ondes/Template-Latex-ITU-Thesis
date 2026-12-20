@@ -2,7 +2,7 @@
 
 - **Upstream:** official LaTeX thesis template of the ITU Graduate School, version 2.0.0 (October 2026), from <https://lee.itu.edu.tr/belgeler>. Downloaded 2026-12-20. MIT licence, see [LICENSE](LICENSE).
 - **Unmodified copy:** commit `2cf1a59`. `git diff 2cf1a59 -- Template-Thesis-2026` shows every change listed here.
-- **Usage guide:** [README.md](README.md) is the upstream guide, unchanged. It mentions `.devcontainer` and `.vscode`; the download does not contain them.
+- **Usage guide:** [README.md](README.md) is the upstream guide with one addition: a notice at the top that this copy is unofficial and modified (`ab5dc60`). It mentions `.devcontainer` and `.vscode`; the download does not contain them.
 
 | # | Change | Files | Commit | Reason |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@
 | 9 | Sample PDFs of the four variants | `samples/` | `5836e43`, rebuilt in `b9651c1` | Same as the other folders of this repository |
 | 10 | This file | `CHANGES.md` | — | Record of the differences |
 
-"Classes" are `ituthesis.cls` (English) and `itutez.cls` (Turkish). Nothing else differs from upstream. The samples have the same page counts as upstream (57 pages APA, 55 pages numeric).
+"Classes" are `ituthesis.cls` (English) and `itutez.cls` (Turkish). Apart from the README notice, nothing else differs from upstream. The samples have the same page counts as upstream (57 pages APA, 55 pages numeric).
 
 Changes 4 to 8 come from the [audit against the manual](../maintenance/2026-12-20_manual-vs-official-template-audit.md) (A1, A2, A4, A20, A23). The audit also lists the differences between upstream and the manual that are **not** fixed here, for example the APA 6 behaviour of the citation package.
 
