@@ -1264,8 +1264,7 @@ KISALTMALAR\fi\normalfont}
     \sloppy
     \th@tesekkurStash   % the actual tesekkur
     \par
-    \sbox\z@{\th@isimsoyisim}% ad soyad 11,24 cm girintili; sığmazsa sağa dayalı
-    \noindent\ifdim\wd\z@<\dimexpr\textwidth-112.4mm\relax\hspace*{112.4mm}\else\hfill\fi\usebox\z@\par
+    \noindent\hspace*{\fill}\th@isimsoyisim\par % author name aligned to the right (manual, section 3.3)
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcommand{\th@ozetpage}{
