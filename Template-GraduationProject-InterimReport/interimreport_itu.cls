@@ -712,6 +712,9 @@ LİSTESİ\fi\normalfont}
 
 %======================== SECTION, SUBSECTION, AND SUBSUBSECTION SETTINGS ============================
 % Numbered and unnumbered section settings - SBÖ
+% A page break is welcome before a heading, but not directly after another heading:
+% a heading must never be the last line of a page.
+\newcommand{\th@HeadingBreak}{\if@nobreak\nobreak\else\goodbreak\fi}
 \def\section{\@ifstar\unnumberedsection\numberedsection}
 \def\numberedsection{\@ifnextchar[%]
   \numberedsectionwithtwoarguments\numberedsectionwithoneargument}
@@ -722,29 +725,31 @@ LİSTESİ\fi\normalfont}
 \def\numberedsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi  
   \removelastskip
-  \vspace*{12pt}\goodbreak % It was 18pt, but this is before the section spacing, therefore it should be 12pt - SBÖ
+  \vspace*{12pt}\th@HeadingBreak % It was 18pt, but this is before the section spacing, therefore it should be 12pt - SBÖ
   \refstepcounter{section}%
-  \noindent
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \th@HdFnt\th@ScSz
   \thesection\;\ 
   #2\quad
-  \endgroup\goodbreak 
+  \endgroup\par\nobreak 
   \vskip 6pt\nobreak   	% Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}}
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}\nobreak
+  \@afterheading}
 \def\unnumberedsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{12pt}\goodbreak
-  \noindent
+  \vspace*{12pt}\th@HeadingBreak
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
   #2\quad
-  \endgroup\goodbreak
+  \endgroup\par\nobreak
   \vskip 6pt\nobreak   	% Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{section}{#1}}
+  \addcontentsline{toc}{section}{#1}\nobreak
+  \@afterheading}
 
 % Numbered and Unnumbered subsection settings - SBÖ    
 \def\subsection{\@ifstar\unnumberedsubsection\numberedsubsection}
@@ -757,29 +762,31 @@ LİSTESİ\fi\normalfont}
 \def\numberedsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
   \removelastskip
-   \vspace*{6pt}\goodbreak % It was 12pt, but this is before the section spacing, therefore it should be 6pt - SBÖ
+   \vspace*{6pt}\th@HeadingBreak % It was 12pt, but this is before the section spacing, therefore it should be 6pt - SBÖ
   \refstepcounter{subsection}
-  \noindent
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \th@HdFnt\th@ScSz
   \thesubsection\;\ 
   #2\quad
-  \endgroup\goodbreak 	% \goodbreak is removed (the below part is added) - SBÖ
+  \endgroup\par\nobreak 	% \goodbreak is removed (the below part is added) - SBÖ
   \vskip 0pt\nobreak   	% Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}}
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}\nobreak
+  \@afterheading}
 \def\unnumberedsubsectionwithtwoarguments[#1]#2{
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{6pt}\goodbreak
-  \noindent
+  \vspace*{6pt}\th@HeadingBreak
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
   #2\quad
-  \endgroup\goodbreak
+  \endgroup\par\nobreak
   \vskip 0pt\nobreak   % Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{subsection}{#1}}
+  \addcontentsline{toc}{subsection}{#1}\nobreak
+  \@afterheading}
 
 % Numbered and Unnumbered subsubsection settings - SBÖ
 \def\subsubsection{\@ifstar\unnumberedsubsubsection\numberedsubsubsection}
@@ -799,41 +806,44 @@ LİSTESİ\fi\normalfont}
 \def\numberedsubsubsectionwithtwoarguments[#1]#2{
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{6pt}\goodbreak
+  \vspace*{6pt}\th@HeadingBreak
   \refstepcounter{subsubsection}
-  \noindent
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \th@HdFnt\th@ScSz
   \thesubsubsection\;\ 
   #2\quad
-  \endgroup\goodbreak
-  \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubsubsection}#1}}
+  \endgroup\par\nobreak
+  \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubsubsection}#1}\nobreak
+  \@afterheading}
 \def\unnumberedsubsubsectionwithtwoarguments[#1]#2{
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{6pt}\goodbreak
-  \noindent
+  \vspace*{6pt}\th@HeadingBreak
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
   #2\quad
-  \endgroup\goodbreak
-  \addcontentsline{toc}{subsubsection}{#1}}
+  \endgroup\par\nobreak
+  \addcontentsline{toc}{subsubsection}{#1}\nobreak
+  \@afterheading}
 
 % Unnumbered subsubsubsection settings - SBÖ
 \def\unnumberedsubsubsubsectionwithtwoarguments[#1]#2{
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{0pt}\goodbreak % It was 6pt, but this is before the section spacing, therefore it should be 0pt - SBÖ
-  \noindent
+  \vspace*{0pt}\th@HeadingBreak % It was 6pt, but this is before the section spacing, therefore it should be 0pt - SBÖ
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
   #2\quad
-  \endgroup\goodbreak 
+  \endgroup\par\nobreak 
   \vskip -6pt\nobreak  % Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{subsubsubsection}{#1}}
+  \addcontentsline{toc}{subsubsubsection}{#1}\nobreak
+  \@afterheading}
 
 % TOC'de part tanımları - SBÖ 
 \def\@part[#1]#2{\ifnum \c@secnumdepth >\m@ne
