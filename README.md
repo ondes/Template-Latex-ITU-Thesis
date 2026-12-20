@@ -76,16 +76,7 @@ This applies to the five older folders; `Template-Thesis-2026` describes its own
 - **`fig/`:** the sample figures.
 - **Thesis folders only:** foreword, abbreviations, symbols, the summary in English and in Turkish, and the CV.
 
-## Version 2 of the thesis template has introduced new capabilities and improvements.
-
-1. Natbib citation. (\citet, \citep, \cite)
-2. Authoryear and numbered citation (itubib_name.bst and itubib_num.bst)
-3. DOI in references.
-4. Cleanup of redundant packages and definitions.
-5. Improvements, fixes and cleanup in itutez class file.
-6. Try and see!
-
-### Useful Links & Tools:
+## Useful Links & Tools
 
 - LaTeX: <https://www.latex-project.org/get/>
 
