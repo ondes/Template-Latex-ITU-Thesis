@@ -763,6 +763,9 @@ KISALTMALAR\fi\normalfont}
 \newcommand{\sembollistesi}[1]{\@SembolListesiVartrue\th@StoreIn{\th@symbollistStash}{#1}}
 \newcommand{\kisaltmalistesi}[1]{\@KisaltmaListesiVartrue\th@StoreIn{\th@kisaltmalistStash}{#1}}
 
+% A page break is welcome before a heading, but not directly after another heading:
+% a heading must never be the last line of a page.
+\newcommand{\th@HeadingBreak}{\if@nobreak\nobreak\else\goodbreak\fi}
 \def\section{\@ifstar\unnumberedsection\numberedsection}
 \def\numberedsection{\@ifnextchar[%]
   \numberedsectionwithtwoarguments\numberedsectionwithoneargument}
@@ -773,10 +776,10 @@ KISALTMALAR\fi\normalfont}
 \def\numberedsectionwithtwoarguments[#1]#2{%
    \ifhmode\par\fi
   \removelastskip
-  \vspace{12pt}\goodbreak %ikinci derece başlık üst boşluk
+  \vspace{12pt}\th@HeadingBreak %ikinci derece başlık üst boşluk
   \refstepcounter{section}%
   \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
-  \noindent
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \th@HdFnt\th@ScSz
@@ -788,14 +791,15 @@ KISALTMALAR\fi\normalfont}
 \def\unnumberedsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{8pt}\goodbreak %ikinci derece başlık alt boşluk
-  \noindent
+  \vspace*{8pt}\th@HeadingBreak %ikinci derece başlık alt boşluk
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
-  #2\quad
-  \endgroup\goodbreak
-  \addcontentsline{toc}{section}{#1}}
+  #2\par\nobreak
+  \endgroup
+  \addcontentsline{toc}{section}{#1}\nobreak
+  \@afterheading}
     
 \def\subsection{\@ifstar\unnumberedsubsection\numberedsubsection}
 \def\numberedsubsection{\@ifnextchar[%]
@@ -807,10 +811,10 @@ KISALTMALAR\fi\normalfont}
 \def\numberedsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
   \removelastskip
-   \vspace{6pt}\goodbreak %üçüncü derece başlık üst boşluk
+   \vspace{6pt}\th@HeadingBreak %üçüncü derece başlık üst boşluk
   \refstepcounter{subsection}%
   \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}%
-  \noindent
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \th@HdFnt\th@ScSz
@@ -822,14 +826,15 @@ KISALTMALAR\fi\normalfont}
 \def\unnumberedsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{6pt}\goodbreak
-  \noindent
+  \vspace*{6pt}\th@HeadingBreak
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
-  #2\quad
-  \endgroup\goodbreak
-  \addcontentsline{toc}{subsection}{#1}}
+  #2\par\nobreak
+  \endgroup
+  \addcontentsline{toc}{subsection}{#1}\nobreak
+  \@afterheading}
 
 \def\subsubsection{\@ifstar\unnumberedsubsubsection\numberedsubsubsection}
 \def\subsubsubsection{\unnumberedsubsubsubsection}
@@ -848,10 +853,10 @@ KISALTMALAR\fi\normalfont}
 \def\numberedsubsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
   \removelastskip
-   \vspace{6pt}\goodbreak %dördüncü derece başlık üst boşluk
+   \vspace{6pt}\th@HeadingBreak %dördüncü derece başlık üst boşluk
   \refstepcounter{subsubsection}%
   \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubsubsection}#1}%
-  \noindent
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \th@HdFnt\th@ScSz
@@ -863,20 +868,21 @@ KISALTMALAR\fi\normalfont}
 \def\unnumberedsubsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{6pt}\goodbreak
-  \noindent
+  \vspace*{6pt}\th@HeadingBreak
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
-  #2\quad
-  \endgroup\goodbreak
-  \addcontentsline{toc}{subsubsection}{#1}}
+  #2\par\nobreak
+  \endgroup
+  \addcontentsline{toc}{subsubsection}{#1}\nobreak
+  \@afterheading}
 
 \def\unnumberedsubsubsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
   \removelastskip
-  \vspace{0pt}\goodbreak
-  \noindent
+  \vspace{0pt}\th@HeadingBreak
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
