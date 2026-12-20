@@ -94,6 +94,12 @@
 \captionsetup[table]{labelfont=bf,textfont=it,labelsep=colon,position=top,justification=centering,skip=6pt}
 \captionsetup[figure]{labelfont=bf,textfont=it,labelsep=colon,position=top,justification=centering,skip=6pt} % -12
 \subcaptionsetup[figure]{labelformat=subfigure,labelfont=bf,font=normalsize,labelsep=colon,position=bottom,justification=centering,skip=6pt}
+% Space above the caption of a float (the caption stands on top). The first caption line is then
+% 31.8 pt below the text line above the float: 6 pt after the paragraph, 12 pt before the caption
+% and one single-spaced line (manual, sections 2.6.1 and 2.6.2). The distance between text and
+% float is fixed, so that it does not shrink on a full page.
+\setlength{\intextsep}{14\p@}
+\g@addto@macro\@floatboxreset{\vskip 5.2\p@}
 
 %========================================= EQUATION SETTINGS =========================================
 % 12 pt above and below a displayed equation, also after a short text line (manual, section 2.6.3).
