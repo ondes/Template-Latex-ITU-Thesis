@@ -1481,6 +1481,17 @@ KISALTMALAR\fi\normalfont}
   \renewcommand{\doiprefix}{https://doi.org/\ignorespaces}%
   \Urlmuskip=0mu plus 1mu% uzun URL'ler satır sonunda daha rahat bölünür
   \urlstyle{APACsame}\g@addto@macro\UrlBreaks{\th@UrlHarfleri}%
+  % APA 7 (manual, section 3.10; the apacite package follows APA 6): "et al." from the first
+  % citation of a work with three or more authors; "&" also in a citation in the running text;
+  % no place of publication; a thesis as "Title [Doctoral dissertation, University]"
+  \@ifpackageloaded{natbib}{\NAT@longnamesfalse}{}%
+  \if@Ingilizce\renewcommand{\BBAB}{\&}\fi
+  \DeclareRobustCommand{\APACaddressPublisher}[2]{\ifx\@empty##2\@empty{##1}\else{##2}\fi}%
+  \let\APACaddressInstitution\APACaddressPublisher
+  \DeclareRobustCommand{\APACaddressSchool}[2]{\ifx\@empty##2\@empty{##1}\else{##2}\fi}%
+  \DeclareRobustCommand{\APACtypeAddressSchool}[3]{%
+    \ifx\@empty##1\@empty\ifx\@empty##3\@empty\else[{##3}]\fi
+    \else[{##1}\ifx\@empty##3\@empty\else, {##3}\fi]\fi}%
   \if@Ingilizce\else
     \renewcommand{\BBAA}{ve}\renewcommand{\BBAB}{ve}\renewcommand{\BAnd}{ve}%
     \renewcommand{\BCBL}{}\renewcommand{\BCBT}{}%  ``ve''den önce virgül yok
