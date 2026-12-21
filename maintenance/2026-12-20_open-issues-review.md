@@ -3,7 +3,7 @@
 - **Date:** 2026-12-20
 - **Baseline:** `main` @ [`ab19fbb`][base], after PRs [#23][pr23], [#24][pr24], [#25][pr25]
 - **Scope:** the 18 issues open at the baseline
-- **Updated:** 2026-12-20. The ten issues marked for closing are closed; the Action column links to each closing comment. #8 and #14 are fixed on branch `bar/itu_lee_updates_2026march` (pushed, no pull request yet); before and after: [older-templates report](https://github.com/ondes/Template-Latex-ITU-Thesis/blob/evidence-2026-12-20/maintenance/2026-12-20_older-templates-fixes-before-after.md) (on tag `evidence-2026-12-20`).
+- **Updated:** 2026-12-20. The ten issues marked for closing are closed; the Action column links to each closing comment. #8 and #14 are fixed on branch `bar/itu_lee_updates_2026march` (pull request [#26](https://github.com/ondes/Template-Latex-ITU-Thesis/pull/26), closed on merge); before and after: [older-templates report](https://github.com/ondes/Template-Latex-ITU-Thesis/blob/evidence-2026-12-20/maintenance/2026-12-20_older-templates-fixes-before-after.md) (on tag `evidence-2026-12-20`).
 - **Related:** [LEE 2026 update plan](2026-12-20_lee-2026-update-plan.md) (groups G1–G8 referenced below)
 
 ## Result

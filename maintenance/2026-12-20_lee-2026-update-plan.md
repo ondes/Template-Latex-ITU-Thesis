@@ -3,7 +3,7 @@
 - **Date:** 2026-12-20
 - **Branch:** `bar/itu_lee_updates_2026march`
 - **Baseline:** `main` @ [`ab19fbb`][base]
-- **Status:** in progress on this branch, no pull request yet. Recommendations D1(a), D2 and D3 are applied; section 9 lists the commits and what is still open.
+- **Status:** in progress on this branch, pull request [#26](https://github.com/ondes/Template-Latex-ITU-Thesis/pull/26). Recommendations D1(a), D2 and D3 are applied; section 9 lists the commits and what is still open.
 - **Updated:** 2026-12-20, after ten issues were closed (section 5) and after the audit fixes in `Template-Thesis-2026` (section 9).
 - **Related:** [open issues review](2026-12-20_open-issues-review.md); [audit of the official template against the manual](2026-12-20_manual-vs-official-template-audit.md) (IDs A1–A28 below)
 
@@ -110,7 +110,7 @@ APA 7 conformance of our `.bst` output was not checked.
 - **Licence:** this repository has no licence file. **O**'s MIT notice is kept in `Template-Thesis-2026/LICENSE`. A licence for the rest is *open*.
 - **README:** *done* — links, status note, and a table that starts with the choice of folder (`4273d56`). `Template-Thesis` and `Template-Thesis-V2` have their own READMEs (`9a1714f`, `f13a539`).
 - **Sample PDFs:** *done* for all templates; the TT PDFs were stale after [#24][pr24] and [#25][pr25]. `folder_summary.pdf` is *removed* (`c06161e`): its generator was never in the repository; the root README carries what it added.
-- **Checks on pull requests:** *done* — [`maintenance/checks/run.sh`](checks/run.sh) builds every template in both languages and runs the heading, list and citation tests (32 checks); [`.github/workflows/checks.yml`](../.github/workflows/checks.yml) runs it on pull requests. The workflow has not run yet: no pull request is open.
+- **Checks on pull requests:** *done* — [`maintenance/checks/run.sh`](checks/run.sh) builds every template in both languages and runs the heading, list and citation tests (32 checks); [`.github/workflows/checks.yml`](../.github/workflows/checks.yml) runs it on pull requests. The workflow passed on [#26](https://github.com/ondes/Template-Latex-ITU-Thesis/pull/26) ([run](https://github.com/ondes/Template-Latex-ITU-Thesis/actions/runs/50691143422)).
 
 ## 5. Old issues against this plan
 
@@ -167,7 +167,7 @@ Items 3 and 4 are done on this branch; items 2, 5, 6 and 7 are done in `Template
 
 ## 9. Progress on this branch
 
-Commits are on `bar/itu_lee_updates_2026march`; there is no pull request yet.
+Commits are on `bar/itu_lee_updates_2026march`; pull request [#26](https://github.com/ondes/Template-Latex-ITU-Thesis/pull/26).
 
 | Commit | Change | Plan item |
 |---|---|---|
@@ -230,7 +230,7 @@ Checks, before → after. Headings: stranded as the last line of a page, in a sw
 | V2 | 0, unchanged | 0, unchanged | Turkish: overflows at x.100 → fits |
 
 - Every template builds in English and Turkish with 0 errors and 0 undefined references. Page counts are unchanged, except in the two numeric folders of `Template-Thesis-2026`: 55 → 57, because their sample now lists the 48 example entries of the APA folders. The sample table of `198878b` then adds two pages: 59 in all four.
-- `maintenance/checks/run.sh` repeats these tests: 32 checks pass on `927afbd` and again on `1a9e63c`, in about one minute with `JOBS=8`. Four are new (`check_cite.py`): APA 7 citation forms, author lists and numeric lists of the four folders of `Template-Thesis-2026`. The pull-request workflow has not run yet.
+- `maintenance/checks/run.sh` repeats these tests: 32 checks pass on `927afbd` and again on `1a9e63c`, in about one minute with `JOBS=8`. Four are new (`check_cite.py`): APA 7 citation forms, author lists and numeric lists of the four folders of `Template-Thesis-2026`. The pull-request workflow passed on [#26](https://github.com/ondes/Template-Latex-ITU-Thesis/pull/26).
 - Audit fixes, measured: inner covers centred at 112.5 mm (105.0 before); date of defense at 250.0 mm with four and with seven signature rows (190 with four before); dedication line centre at 148.5 mm (138.0 before); reference list shifted in 13 steps: 0 with a split entry (5 APA, 4 numeric before); "[1], [3]" ("[1,3]" before). The other 23 findings, each with its before → after value: [audit][audit-status].
 - Contents page numbers of all 280 test headings are correct after the fix (7 were wrong in **O** before).
 - Features taken from TT and V2 (`b103994`, `198878b`, `1a9e63c`), measured on the four samples: 0 errors, 0 warnings, 0 overfull boxes. Turkish samples: line breaks change on 4 of 57 pages ("bulunuy-or" → "bulunu-yor"), English samples: none. Long table: caption 31.6 pt below the text and text 36.7 pt below the last row (table float: 31.7 and 36.7); the second page starts with "Table 3.4 (continued): …" and the column headers. Landscape pages 38, 41 and 42 carry the rotation mark; their content is unchanged.
