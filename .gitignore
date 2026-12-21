@@ -1,0 +1,11 @@
+# Local copies of official LEE documents (download from https://lee.itu.edu.tr/belgeler)
+.official_docs/
+
+# Scratch files: scripts, test builds, extractions
+.tmp/
+
+# macOS
+.DS_Store
+
+# Build output of the official-based template
+Template-Thesis-2026/**/out/

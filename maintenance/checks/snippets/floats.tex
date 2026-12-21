@@ -1,0 +1,11 @@
+
+% Stress test: 104 figures and tables in one chapter, so the lists hold three-digit numbers.
+% A list label must not run into its caption. check_pdf.py reads the two lists.
+\clearpage
+\newcount\zzf \zzf=0
+\loop
+\begin{figure}[h]\centering\rule{2cm}{0.5cm}\caption{Stress figure \the\zzf\ with a caption long enough to wrap onto a second line in the list of figures, lorem ipsum dolor sit amet consetetur.}\end{figure}
+\begin{table}[h]\centering\caption{Stress table \the\zzf\ with a caption long enough to wrap onto a second line in the list of tables, lorem ipsum dolor sit amet consetetur.}\begin{tabular}{cc}a&b\end{tabular}\end{table}
+\clearpage
+\advance\zzf by 1
+\ifnum\zzf<104 \repeat

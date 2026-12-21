@@ -592,6 +592,12 @@ LİSTESİ\fi\normalfont}
   \fi}
 
 % section, subsection, subsubsection Settings in TOC  
+% A number wider than its column in the contents or a list (e.g. section "2.10") pushes
+% the title to the right instead of running into it. Numbers that fit are set as before.
+\renewcommand*\numberline[1]{%
+  \setbox\@tempboxa\hbox{#1}%
+  \ifdim\wd\@tempboxa>\@tempdima \box\@tempboxa\hskip 0.25em\relax
+  \else \hb@xt@\@tempdima{#1\hfil}\fi}
 \def\@tocline#1#2#3#4#5{%
   \vskip 1\p@
   \ifnum #1=\c@tocdepth \else
@@ -686,9 +692,15 @@ LİSTESİ\fi\normalfont}
 \renewcommand*\l@subsubsection{\@tocline{3}{3.3em}{3.0em}} 			
 \newcommand*\l@subsubsubsection{\@tocline{4}{4.3em}{4.9em}}         % {4}{4.4em}{4.9em}} - SBÖ
 \def\toclevel@subsubsubsection{4} % Bookmark level for hyperref
-\renewcommand*\l@table{\@lofline{1}{0em}{5.5em}}  					
+% Label column of the lists of tables and figures. It is widened when a label with a
+% three-digit number (e.g. "\c{C}izelge 3.100") would not fit; the colon sits 8pt inside it.
+\newlength{\th@ListLabelWidth}
+\newcommand{\th@SetListLabelWidth}[2]{% #1 usual width, #2 label name
+  \settowidth{\th@ListLabelWidth}{\bfseries #2\ 0.000}\addtolength{\th@ListLabelWidth}{8pt}%
+  \ifdim\th@ListLabelWidth<#1\relax \setlength{\th@ListLabelWidth}{#1}\fi}
+\renewcommand*\l@table{\@lofline{1}{0em}{\th@ListLabelWidth}}  					
 %\renewcommand*\l@figure\l@table									% Removed - SBÖ
-\renewcommand*\l@figure{\@lofline{1}{0em}{6em}}  					% {1}{0em}{5.5em}} - SBÖ
+\renewcommand*\l@figure{\@lofline{1}{0em}{\th@ListLabelWidth}}  					% {1}{0em}{5.5em}} - SBÖ
 
 %========================= WARNINGS IF SOME PARTS ARE MISSING WHEN COMPILED ===========================
 \newcommand*{\th@baslikbir}{
@@ -722,6 +734,9 @@ LİSTESİ\fi\normalfont}
 
 %======================== SECTION, SUBSECTION, AND SUBSUBSECTION SETTINGS ============================
 % Numbered and unnumbered section settings - SBÖ
+% A page break is welcome before a heading, but not directly after another heading:
+% a heading must never be the last line of a page.
+\newcommand{\th@HeadingBreak}{\if@nobreak\nobreak\else\goodbreak\fi}
 \def\section{\@ifstar\unnumberedsection\numberedsection}
 \def\numberedsection{\@ifnextchar[%]
   \numberedsectionwithtwoarguments\numberedsectionwithoneargument}
@@ -732,29 +747,31 @@ LİSTESİ\fi\normalfont}
 \def\numberedsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi  
   \removelastskip
-  \vspace*{12pt}\goodbreak % It was 18pt, but this is before the section spacing, therefore it should be 12pt - SBÖ
+  \vspace*{12pt}\th@HeadingBreak % It was 18pt, but this is before the section spacing, therefore it should be 12pt - SBÖ
   \refstepcounter{section}
-  \noindent
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \th@HdFnt\th@ScSz
   \thesection\;\ 
   #2\quad
-  \endgroup\goodbreak 
+  \endgroup\par\nobreak 
   \vskip 6pt\nobreak   	% Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}}
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}\nobreak
+  \@afterheading}
 \def\unnumberedsectionwithtwoarguments[#1]#2{
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{12pt}\goodbreak
-  \noindent
+  \vspace*{12pt}\th@HeadingBreak
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
   #2\quad
-  \endgroup\goodbreak
+  \endgroup\par\nobreak
   \vskip 6pt\nobreak   	% Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{section}{#1}}
+  \addcontentsline{toc}{section}{#1}\nobreak
+  \@afterheading}
 
 % Numbered and Unnumbered subsection settings - SBÖ    
 \def\subsection{\@ifstar\unnumberedsubsection\numberedsubsection}
@@ -767,29 +784,31 @@ LİSTESİ\fi\normalfont}
 \def\numberedsubsectionwithtwoarguments[#1]#2{%
   \ifhmode\par\fi
   \removelastskip
-   \vspace*{6pt}\goodbreak % It was 12pt, but this is before the section spacing, therefore it should be 6pt - SBÖ
+   \vspace*{6pt}\th@HeadingBreak % It was 12pt, but this is before the section spacing, therefore it should be 6pt - SBÖ
   \refstepcounter{subsection}%
-  \noindent
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \th@HdFnt\th@ScSz
   \thesubsection\;\ 
   #2\quad
-  \endgroup\goodbreak 	% \goodbreak is removed (the below part is added) - SBÖ
+  \endgroup\par\nobreak 	% \goodbreak is removed (the below part is added) - SBÖ
   \vskip 0pt\nobreak   	% Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}}
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}\nobreak
+  \@afterheading}
 \def\unnumberedsubsectionwithtwoarguments[#1]#2{
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{6pt}\goodbreak
-  \noindent
+  \vspace*{6pt}\th@HeadingBreak
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
   #2\quad
-  \endgroup\goodbreak
+  \endgroup\par\nobreak
   \vskip 0pt\nobreak   % Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{subsection}{#1}}
+  \addcontentsline{toc}{subsection}{#1}\nobreak
+  \@afterheading}
 
 % Numbered and Unnumbered subsubsection settings - SBÖ
 \def\subsubsection{\@ifstar\unnumberedsubsubsection\numberedsubsubsection}
@@ -809,41 +828,44 @@ LİSTESİ\fi\normalfont}
 \def\numberedsubsubsectionwithtwoarguments[#1]#2{
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{6pt}\goodbreak
+  \vspace*{6pt}\th@HeadingBreak
   \refstepcounter{subsubsection}
-  \noindent
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \th@HdFnt\th@ScSz
   \thesubsubsection\;\ 
   #2\quad
-  \endgroup\goodbreak
-  \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubsubsection}#1}}
+  \endgroup\par\nobreak
+  \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubsubsection}#1}\nobreak
+  \@afterheading}
 \def\unnumberedsubsubsectionwithtwoarguments[#1]#2{
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{6pt}\goodbreak
-  \noindent
+  \vspace*{6pt}\th@HeadingBreak
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
   #2\quad
-  \endgroup\goodbreak
-  \addcontentsline{toc}{subsubsection}{#1}}
+  \endgroup\par\nobreak
+  \addcontentsline{toc}{subsubsection}{#1}\nobreak
+  \@afterheading}
 
 % Unnumbered subsubsubsection settings - SBÖ
 \def\unnumberedsubsubsubsectionwithtwoarguments[#1]#2{
   \ifhmode\par\fi
   \removelastskip
-  \vspace*{0pt}\goodbreak % It was 6pt, but this is before the section spacing, therefore it should be 0pt - SBÖ
-  \noindent
+  \vspace*{0pt}\th@HeadingBreak % It was 6pt, but this is before the section spacing, therefore it should be 0pt - SBÖ
+  \nobreak\noindent
   \leavevmode
   \begingroup
   \bfseries
   #2\quad
-  \endgroup\goodbreak 
+  \endgroup\par\nobreak 
   \vskip -6pt\nobreak  % Added for spacing after the section title - SBÖ
-  \addcontentsline{toc}{subsubsubsection}{#1}}
+  \addcontentsline{toc}{subsubsubsection}{#1}\nobreak
+  \@afterheading}
 
 % TOC'de part tanımları - SBÖ 
 \def\@part[#1]#2{\ifnum \c@secnumdepth >\m@ne
@@ -1179,6 +1201,7 @@ LİSTESİ\fi\normalfont}
     \addcontentsline{toc}{part}{\bf{\protect\listtablenameToC}}
     \setlength{\th@oldparskip}{\parskip}
     \setlength{\parskip}{\LoTparskip}
+    \th@SetListLabelWidth{5.5em}{\tablename}%
     \@starttoc{lot}
     \setlength{\parskip}{\th@oldparskip}
     \let\numberline\orig@numberline
@@ -1201,6 +1224,7 @@ LİSTESİ\fi\normalfont}
     \addcontentsline{toc}{part}{\bf{\protect\listfigurenameToC}}
     \setlength{\th@oldparskip}{\parskip}
     \setlength{\parskip}{\LoFparskip}
+    \th@SetListLabelWidth{6em}{\figurename}%
     \@starttoc{lof}
     \setlength{\parskip}{\th@oldparskip}
     \let\numberline\orig@numberline

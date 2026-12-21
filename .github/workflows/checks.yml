@@ -1,0 +1,39 @@
+# Builds every template and runs the layout checks in maintenance/checks/.
+name: Template checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    timeout-minutes: 60
+    env:
+      CHECK_WORKDIR: /tmp/template-checks
+      JOBS: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install poppler and python
+        run: apt-get update && apt-get install -y --no-install-recommends poppler-utils python3
+      - name: Build all templates and check the layout
+        run: bash maintenance/checks/run.sh
+      - name: Keep results and logs when a check fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-logs
+          path: |
+            /tmp/template-checks/results/
+            /tmp/template-checks/*/out/*.log
+          retention-days: 7
